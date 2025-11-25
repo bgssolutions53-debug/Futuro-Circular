@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil de Empresa - Futuro Circular</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8fdf8;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #2c5530 0%, #4a8c57 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo::before {
+            content: "♻️";
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #FFB300;
+        }
+
+        .user-menu {
+            position: relative;
+        }
+
+        .user-button {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            background: #FFB300;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 2rem;
+        }
+
+        /* Profile Header */
+        .profile-header {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin-bottom: 2rem;
+            grid-column: 1 / -1;
+        }
+
+        .profile-cover {
+            height: 200px;
+            background: linear-gradient(135deg, #FFB300 0%, #FF8F00 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cover-overlay {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .cover-btn {
+            padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            font-size: 0.9rem;
+            backdrop-filter: blur(10px);
+            transition: background 0.3s ease;
+        }
+
+        .cover-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .company-logo-large {
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #FFB300;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            margin-bottom: -60px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .profile-info {
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+        }
+
+        .company-name {
+            font-size: 2.5rem;
+            color: #2c5530;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .company-subtitle {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .verification-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #d4edda;
+            color: #155724;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2c5530;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Main Grid */
+        .profile-main {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .profile-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* Section Cards */
+        .section-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        .section-header {
+            padding: 1.5rem;
+            background: #f8fdf8;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            color: #2c5530;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .edit-btn {
+            padding: 0.5rem 1rem;
+            background: #FFB300;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.3s ease;
+        }
+
+        .edit-btn:hover {
+            background: #FF8F00;
+        }
+
+        .section-content {
+            padding: 1.5rem;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2c5530;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: border-color 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #2c5530;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* Materials Section */
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .material-item {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .material-item.selected {
+            border-color: #2c5530;
+            background: #f8fdf8;
+        }
+
+        .material-item:hover {
+            border-color: #FFB300;
+            transform: translateY(-2px);
+        }
+
+        .material-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .material-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            color: #2c5530;
+        }
+
+        .material-type {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .material-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #FFB300;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        /* Quick Info Cards */
+        .info-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .info-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-title {
+            font-size: 1.1rem;
+            color: #2c5530;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-value {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Contact Card */
+        .contact-list {
+            list-style: none;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: #f8fdf8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #2c5530;
+        }
+
+        .contact-info h4 {
+            color: #2c5530;
+            margin-bottom: 0.25rem;
+            font-size: 0.9rem;
+        }
+
+        .contact-info p {
+            color: #666;
+            font-size: 0.8rem;
+            margin: 0;
+        }
+
+        /* Rating Stars */
+        .rating-stars {
+            display: flex;
+            gap: 0.25rem;
+            justify-content: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .star {
+            color: #FFB300;
+            font-size: 1.2rem;
+        }
+
+        .star.empty {
+            color: #e0e0e0;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #2c5530;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1a3d1e;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #FFB300;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #FF8F00;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: white;
+            color: #2c5530;
+            border: 2px solid #2c5530;
+        }
+
+        .btn-outline:hover {
+            background: #2c5530;
+            color: white;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            color: #2c5530;
+            font-size: 1.5rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        /* Upload Area */
+        .upload-area {
+            border: 2px dashed #e0e0e0;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            transition: border-color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .upload-area:hover {
+            border-color: #2c5530;
+        }
+
+        .upload-area.dragover {
+            border-color: #FFB300;
+            background: #f8fdf8;
+        }
+
+        /* Success Messages */
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .main-content {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+
+            .profile-stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .materials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="dashboard.html" class="logo">Futuro Circular</a>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="explorar.html">Explorar</a></li>
+                    <li><a href="mensajes.html">Mensajes</a></li>
+                    <li><a href="transacciones.html">Transacciones</a></li>
+                </ul>
+            </nav>
+
+            <div class="user-menu">
+                <div class="user-button">
+                    <div class="user-avatar">CM</div>
+                    <span>Carpintería Moderna</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Profile Header -->
+        <div class="profile-header">
+            <div class="profile-cover">
+                <div class="company-logo-large">🏭</div>
+                <div class="cover-overlay">
+                    <button class="cover-btn" onclick="changeProfilePicture()">📷 Cambiar Logo</button>
+                    <button class="cover-btn" onclick="changeCover()">🖼️ Cambiar Portada</button>
+                </div>
+            </div>
+            
+            <div class="profile-info">
+                <h1 class="company-name">Carpintería Moderna</h1>
+                <p class="company-subtitle">Especialistas en muebles de madera sustentable • Torreón, Coahuila</p>
+                
+                <div class="verification-badge">
+                    ✅ Empresa Verificada
+                </div>
+
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">47</div>
+                        <div class="stat-label">Conexiones</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">34</div>
+                        <div class="stat-label">Intercambios</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">4.8</div>
+                        <div class="stat-label">Rating</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">3</div>
+                        <div class="stat-label">Años Activos</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Profile Content -->
+        <div class="profile-main">
+            <!-- Company Information -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h3 class="section-title">
+                        🏢 Información de la Empresa
+                    </h3>
+                    <button class="edit-btn" onclick="editCompanyInfo()">Editar</button>
+                </div>
+                <div class="section-content">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Nombre de la Empresa</label>
+                            <input type="text" class="form-input" value="Carpintería Moderna" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">RFC</label>
+                            <input type="text" class="form-input" value="CAME850315ABC" readonly>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Sector</label>
+                            <select class="form-input" disabled>
+                                <option value="maderero" selected>Maderero</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Número de Empleados</label>
+                            <select class="form-input" disabled>
+                                <option value="11-50" selected>11-50 empleados</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Dirección</label>
+                        <input type="text" class="form-input" value="Torreón, Coahuila." readonly>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Descripción de la Empresa</label>
+                        <textarea class="form-input form-textarea" readonly>Empresa familiar con más de 20 años de experiencia en la fabricación de muebles de madera de alta calidad. Comprometidos con la sustentabilidad y el aprovechamiento responsable de los recursos naturales.</textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Sitio Web</label>
+                            <input type="url" class="form-input" value="www.carpinteriamoderna.mx" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Tipo de Empresa</label>
+                            <select class="form-input" disabled>
+                                <option value="generador" selected>Generador de Residuos</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Materials Management -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h3 class="section-title">
+                        📦 Materiales que Manejo
+                    </h3>
+                    <button class="edit-btn" onclick="editMaterials()">Gestionar</button>
+                </div>
+                <div class="section-content">
+                    <div class="materials-grid">
+                        <div class="material-item selected">
+                            <div class="material-badge">G</div>
+                            <div class="material-icon">🪵</div>
+                            <div class="material-name">Serrín</div>
+                            <div class="material-type">Genero • 200kg/mes</div>
+                        </div>
+                        
+                        <div class="material-item selected">
+                            <div class="material-badge">G</div>
+                            <div class="material-icon">🌿</div>
+                            <div class="material-name">Viruta</div>
+                            <div class="material-type">Genero • 150kg/mes</div>
+                        </div>
+                        
+                        <div class="material-item selected">
+                            <div class="material-badge">G</div>
+                            <div class="material-icon">📦</div>
+                            <div class="material-name">Tarimas</div>
+                            <div class="material-type">Genero • 20 piezas/mes</div>
+                        </div>
+                        
+                        <div class="material-item">
+                            <div class="material-icon">♻️</div>
+                            <div class="material-name">Contenedores</div>
+                            <div class="material-type">Necesito</div>
+                        </div>
+                        
+                        <div class="material-item">
+                            <div class="material-icon">🔩</div>
+                            <div class="material-name">Metales</div>
+                            <div class="material-type">Disponible</div>
+                        </div>
+                        
+                        <div class="material-item">
+                            <div class="material-icon">➕</div>
+                            <div class="material-name">Agregar</div>
+                            <div class="material-type">Nuevo Material</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h3 class="section-title">
+                        📞 Información de Contacto
+                    </h3>
+                    <button class="edit-btn" onclick="editContact()">Editar</button>
+                </div>
+                <div class="section-content">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Nombre del Contacto</label>
+                            <input type="text" class="form-input" value="Carlos Mendoza" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Cargo</label>
+                            <input type="text" class="form-input" value="Gerente General" readonly>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-input" value="carlos@carpinteriamoderna.mx" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Teléfono</label>
+                            <input type="tel" class="form-input" value="+52 (871) 447-5338" readonly>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="profile-sidebar">
+            <!-- Quick Stats -->
+            <div class="info-card">
+                <div class="info-icon">⭐</div>
+                <div class="info-title">Calificación</div>
+                <div class="rating-stars">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                </div>
+                <div class="info-value">4.8/5 (23 reseñas)</div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon">📍</div>
+                <div class="info-title">Ubicación</div>
+                <div class="info-value">
+                    Torreón, Coahuila<br>
+                    Radio de servicio: 50 km
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon">📅</div>
+                <div class="info-title">Miembro Desde</div>
+                <div class="info-value">Marzo 2022</div>
+            </div>
+
+            <!-- Contact Quick Access -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h3 class="section-title">
+                        📋 Contacto Rápido
+                    </h3>
+                </div>
+                <div class="section-content">
+                    <ul class="contact-list">
+                        <li class="contact-item">
+                            <div class="contact-icon">📧</div>
+                            <div class="contact-info">
+                                <h4>Email Principal</h4>
+                                <p>carlos@carpinteriamoderna.mx</p>
+                            </div>
+                        </li>
+                        <li class="contact-item">
+                            <div class="contact-icon">📱</div>
+                            <div class="contact-info">
+                                <h4>WhatsApp</h4>
+                                <p>+52 871 123 4567</p>
+                            </div>
+                        </li>
+                        <li class="contact-item">
+                            <div class="contact-icon">🌐</div>
+                            <div class="contact-info">
+                                <h4>Sitio Web</h4>
+                                <p>carpinteriamoderna.mx</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="viewPublicProfile()">Ver Perfil Público</button>
+                <button class="btn btn-secondary" onclick="shareProfile()">Compartir Perfil</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Editar Información</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="modalContent">
+                <!-- Dynamic content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div class="modal" id="uploadModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Subir Imagen</h3>
+                <button class="close-btn" onclick="closeUploadModal()">&times;</button>
+            </div>
+            <div class="upload-area" id="uploadArea">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">📁</div>
+                <h4>Arrastra tu imagen aquí</h4>
+                <p>o haz clic para seleccionar</p>
+                <p style="font-size: 0.8rem; color: #666; margin-top: 0.5rem;">
+                    Formatos: JPG, PNG • Máximo 5MB
+                </p>
+            </div>
+            <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                <button class="btn btn-outline" style="flex: 1;" onclick="closeUploadModal()">Cancelar</button>
+                <button class="btn btn-primary" style="flex: 1;" onclick="uploadImage()">Subir</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Success message display
+        function showSuccess(message) {
+            const successDiv = document.createElement('div');
+            successDiv.className = 'success-message';
+            successDiv.textContent = message;
+            successDiv.style.display = 'block';
+            
+            document.querySelector('.profile-main').prepend(successDiv);
+            
+            setTimeout(() => {
+                successDiv.remove();
+            }, 3000);
+        }
+
+        // Edit functions
+        function editCompanyInfo() {
+            document.getElementById('modalTitle').textContent = 'Editar Información de la Empresa';
+            document.getElementById('modalContent').innerHTML = `
+                <form id="editCompanyForm">
+                    <div class="form-group">
+                        <label class="form-label">Descripción de la Empresa</label>
+                        <textarea class="form-input form-textarea" name="description" required>Empresa familiar con más de 20 años de experiencia en la fabricación de muebles de madera de alta calidad. Comprometidos con la sustentabilidad y el aprovechamiento responsable de los recursos naturales.</textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Sitio Web</label>
+                        <input type="url" class="form-input" name="website" value="www.carpinteriamoderna.mx">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Tipo de Empresa</label>
+                        <select class="form-input" name="type" required>
+                            <option value="generador" selected>Generador de Residuos</option>
+                            <option value="reciclador">Empresa de Reciclaje</option>
+                            <option value="ambos">Ambos</option>
+                        </select>
+                    </div>
+                    
+                    <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                        <button type="button" class="btn btn-outline" style="flex: 1;" onclick="closeModal()">Cancelar</button>
+                        <button type="submit" class="btn btn-primary" style="flex: 1;">Guardar Cambios</button>
+                    </div>
+                </form>
+            `;
+            
+            document.getElementById('editModal').style.display = 'flex';
+            
+            document.getElementById('editCompanyForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                showSuccess('Información de empresa actualizada correctamente');
+                closeModal();
+            });
+        }
+
+        function editMaterials() {
+            document.getElementById('modalTitle').textContent = 'Gestionar Materiales';
+            document.getElementById('modalContent').innerHTML = `
+                <div style="margin-bottom: 1.5rem;">
+                    <h4 style="color: #2c5530; margin-bottom: 1rem;">Materiales Seleccionados</h4>
+                    <div class="materials-grid">
+                        <div class="material-item selected">
+                            <div class="material-icon">🪵</div>
+                            <div class="material-name">Serrín</div>
+                            <input type="number" placeholder="kg/mes" style="width: 100%; margin-top: 0.5rem; padding: 0.5rem; border: 1px solid #e0e0e0; border-radius: 5px;" value="200">
+                        </div>
+                        <div class="material-item selected">
+                            <div class="material-icon">🌿</div>
+                            <div class="material-name">Viruta</div>
+                            <input type="number" placeholder="kg/mes" style="width: 100%; margin-top: 0.5rem; padding: 0.5rem; border: 1px solid #e0e0e0; border-radius: 5px;" value="150">
+                        </div>
+                        <div class="material-item selected">
+                            <div class="material-icon">📦</div>
+                            <div class="material-name">Tarimas</div>
+                            <input type="number" placeholder="piezas/mes" style="width: 100%; margin-top: 0.5rem; padding: 0.5rem; border: 1px solid #e0e0e0; border-radius: 5px;" value="20">
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 1.5rem;">
+                    <h4 style="color: #2c5530; margin-bottom: 1rem;">Materiales Disponibles</h4>
+                    <div class="materials-grid">
+                        <div class="material-item" onclick="toggleMaterial(this)">
+                            <div class="material-icon">♻️</div>
+                            <div class="material-name">Plásticos</div>
+                        </div>
+                        <div class="material-item" onclick="toggleMaterial(this)">
+                            <div class="material-icon">🔩</div>
+                            <div class="material-name">Metales</div>
+                        </div>
+                        <div class="material-item" onclick="toggleMaterial(this)">
+                            <div class="material-icon">📄</div>
+                            <div class="material-name">Papel</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="button" class="btn btn-outline" style="flex: 1;" onclick="closeModal()">Cancelar</button>
+                    <button type="button" class="btn btn-primary" style="flex: 1;" onclick="saveMaterials()">Guardar Cambios</button>
+                </div>
+            `;
+            
+            document.getElementById('editModal').style.display = 'flex';
+        }
+
+        function editContact() {
+            document.getElementById('modalTitle').textContent = 'Editar Información de Contacto';
+            document.getElementById('modalContent').innerHTML = `
+                <form id="editContactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Nombre del Contacto</label>
+                            <input type="text" class="form-input" name="contactName" value="Carlos Mendoza" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Cargo</label>
+                            <input type="text" class="form-input" name="position" value="Gerente General" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-input" name="email" value="carlos@carpinteriamoderna.mx" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Teléfono</label>
+                            <input type="tel" class="form-input" name="phone" value="+52 (871) 447-5338" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">WhatsApp (opcional)</label>
+                        <input type="tel" class="form-input" name="whatsapp" value="+52 871 123 4567">
+                    </div>
+                    
+                    <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                        <button type="button" class="btn btn-outline" style="flex: 1;" onclick="closeModal()">Cancelar</button>
+                        <button type="submit" class="btn btn-primary" style="flex: 1;">Guardar Cambios</button>
+                    </div>
+                </form>
+            `;
+            
+            document.getElementById('editModal').style.display = 'flex';
+            
+            document.getElementById('editContactForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                showSuccess('Información de contacto actualizada correctamente');
+                closeModal();
+            });
+        }
+
+        function toggleMaterial(element) {
+            element.classList.toggle('selected');
+        }
+
+        function saveMaterials() {
+            showSuccess('Materiales actualizados correctamente');
+            closeModal();
+        }
+
+        // Image upload functions
+        function changeProfilePicture() {
+            document.getElementById('uploadModal').style.display = 'flex';
+        }
+
+        function changeCover() {
+            document.getElementById('uploadModal').style.display = 'flex';
+        }
+
+        function setupUploadArea() {
+            const uploadArea = document.getElementById('uploadArea');
+            
+            uploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.classList.add('dragover');
+            });
+            
+            uploadArea.addEventListener('dragleave', function(e) {
+                e.preventDefault();
+                this.classList.remove('dragover');
+            });
+            
+            uploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.classList.remove('dragover');
+                
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    handleFileUpload(files[0]);
+                }
+            });
+            
+            uploadArea.addEventListener('click', function() {
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.accept = 'image/*';
+                input.onchange = function(e) {
+                    if (e.target.files.length > 0) {
+                        handleFileUpload(e.target.files[0]);
+                    }
+                };
+                input.click();
+            });
+        }
+
+        function handleFileUpload(file) {
+            if (file.size > 5 * 1024 * 1024) {
+                alert('El archivo es muy grande. Máximo 5MB.');
+                return;
+            }
+            
+            if (!file.type.startsWith('image/')) {
+                alert('Solo se permiten archivos de imagen.');
+                return;
+            }
+            
+            // Preview the image
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = document.createElement('img');
+                img.src = e.target.result;
+                img.style.maxWidth = '200px';
+                img.style.borderRadius = '10px';
+                
+                document.getElementById('uploadArea').innerHTML = '';
+                document.getElementById('uploadArea').appendChild(img);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function uploadImage() {
+            showSuccess('Imagen subida correctamente');
+            closeUploadModal();
+        }
+
+        // Modal functions
+        function closeModal() {
+            document.getElementById('editModal').style.display = 'none';
+        }
+
+        function closeUploadModal() {
+            document.getElementById('uploadModal').style.display = 'none';
+            // Reset upload area
+            document.getElementById('uploadArea').innerHTML = `
+                <div style="font-size: 3rem; margin-bottom: 1rem;">📁</div>
+                <h4>Arrastra tu imagen aquí</h4>
+                <p>o haz clic para seleccionar</p>
+                <p style="font-size: 0.8rem; color: #666; margin-top: 0.5rem;">
+                    Formatos: JPG, PNG • Máximo 5MB
+                </p>
+            `;
+        }
+
+        // Profile actions
+        function viewPublicProfile() {
+            window.open('#', '_blank');
+            alert('Abriendo perfil público - Funcionalidad próximamente');
+        }
+
+        function shareProfile() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Carpintería Moderna - Futuro Circular',
+                    text: 'Conoce a Carpintería Moderna en Futuro Circular',
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(window.location.href);
+                alert('¡Enlace copiado al portapapeles!');
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            setupUploadArea();
+        });
+
+        // Close modals when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal')) {
+                e.target.style.display = 'none';
+            }
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal').forEach(modal => {
+                    modal.style.display = 'none';
+                });
+            }
+        });
+
+        // Auto-save functionality
+        let autoSaveTimeout;
+        function autoSave() {
+            clearTimeout(autoSaveTimeout);
+            autoSaveTimeout = setTimeout(() => {
+                console.log('Auto-saving profile changes...');
+                // In a real app, this would save changes to the server
+            }, 2000);
+        }
+
+        // Add auto-save to all form inputs
+        document.addEventListener('input', function(e) {
+            if (e.target.matches('.form-input')) {
+                autoSave();
+            }
+        });
+    </script>
+</body>
+</html>

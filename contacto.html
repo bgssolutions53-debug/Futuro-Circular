@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Futuro Circular</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #2c5530 0%, #4a8c57 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo::before {
+            content: "♻️";
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #FFB300;
+        }
+        .dropdown {
+            position: relative; 
+            display: inline-block; 
+        }
+
+        .dropdown-content {
+            display: none; 
+            position: absolute; 
+            background-color: #38703d; 
+            min-width: 250px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.3);
+            z-index: 2000; 
+            padding: 0;
+            list-style: none; 
+            top: 100%; 
+            left: 0;
+            border-radius: 0 0 5px 5px;
+            overflow: hidden; 
+        }
+
+        .dropdown-content a {
+            color: white; 
+            padding: 10px 15px;
+            text-decoration: none;
+            display: block; 
+            transition: background-color 0.3s ease;
+            font-weight: 400;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #5d9d61; 
+            color: #FFB300;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block; 
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #FFB300;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #FF8F00;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #2c5530;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #2c5530 0%, #4a8c57 100%);
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 80px 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Contact Grid */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, #2c5530 0%, #4a8c57 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -50px;
+            width: 150px;
+            height: 100%;
+            background: rgba(255,255,255,0.1);
+            transform: skew(-20deg);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2c5530;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #2c5530;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: #2c5530;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: #1a3d1e;
+            transform: translateY(-2px);
+        }
+
+        /* Contact Info Items */
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .contact-details p {
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        /* Map Section */
+        .map-section {
+            background: #f8fdf8;
+            padding: 80px 0;
+        }
+
+        .map-container {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            height: 400px;
+            position: relative;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #2c5530 0%, #4a8c57 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+        .oculto {
+    display: none;
+}
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: #2c5530;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #FFB300;
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .faq-item {
+            background: #f8fdf8;
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid #FFB300;
+        }
+
+        .faq-item h3 {
+            color: #2c5530;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .faq-item p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Support Section */
+        .support-section {
+            background: linear-gradient(135deg, #FFB300 0%, #FF8F00 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .support-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+
+        .support-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .support-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .support-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .support-card p {
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .support-btn {
+            background: white;
+            color: #FFB300;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block; 
+            text-decoration: none;
+        }
+
+        .support-btn:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a3d1e;
+            color: white;
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #a8d5aa;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .support-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* Success Message */
+        .success-message {
+            background: #4CAF50;
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: none;
+            text-align: center;
+        }
+
+        .error-message {
+            background: #f44336;
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: none;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Futuro Circular</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="como-funciona.html">¿Cómo funciona?</a></li>
+                    <li><a href="materiales.html">Materiales</a></li>
+                     <li><a href="circular-economy-carousel (4).html">Proyectos</a></li>
+                                  <li class="dropdown">
+        <a href="#">Biblioteca Ambiental</a>
+        <ul class="dropdown-content">
+             <li><a href="economia-circular-info.html#mia">Manifestación de Impacto Ambiental (MIA)</a></li>
+           <li><a href="economia-circular-info.html#lau">Licencia Ambiental Única (LAU)</a></li>
+           <li><a href="economia-circular-info.html#coa">Cédula de Operación Anual (COA)</a></li>
+        </ul>
+    </li>
+                    <li><a href="economia-circular-info.html">Mision y vision</a></li>
+                    <li><a href="contacto.html" class="active">Contacto</a></li>
+                </ul>
+            </nav>
+            <div class="cta-buttons">
+                <a href="inicio-sesion.html" class="btn btn-secondary">Iniciar Sesión</a>
+                <a href="registro.html" class="btn btn-primary">Registrarse</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Contacto</h1>
+            <p class="hero-subtitle">¿Tienes preguntas? Estamos aquí para ayudarte a transformar tus residuos en oportunidades</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Contact Form -->
+                <div class="contact-form">
+                    <h2 style="color: #2c5530; margin-bottom: 2rem; font-size: 2rem;">Envíanos un Mensaje</h2>
+                    
+                    <div class="success-message" id="successMessage">
+                        ¡Mensaje enviado exitosamente! Te contactaremos pronto.
+                    </div>
+                    
+                    <div class="error-message" id="errorMessage">
+                        Error al enviar el mensaje. Por favor intenta nuevamente.
+                    </div>
+
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nombre">Nombre *</label>
+                                <input type="text" id="nombre" name="nombre" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="apellido">Apellido *</label>
+                                <input type="text" id="apellido" name="apellido" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="telefono">Teléfono</label>
+                                <input type="tel" id="telefono" name="telefono">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="empresa">Empresa</label>
+                                <input type="text" id="empresa" name="empresa">
+                            </div>
+                            <div class="form-group">
+                                <label for="tipo">Tipo de Consulta *</label>
+                                <select id="tipo" name="tipo" required>
+                                    <option value="">Selecciona una opción</option>
+                                    <option value="general">Información general</option>
+                                    <option value="registro">Ayuda con registro</option>
+                                    <option value="materiales">Consulta sobre materiales</option>
+                                    <option value="soporte">Soporte técnico</option>
+                                    <option value="partnership">Alianzas estratégicas</option>
+                                    <option value="otro">Otro</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mensaje">Mensaje *</label>
+                            <textarea id="mensaje" name="mensaje" placeholder="Describe tu consulta o necesidad..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-btn">Enviar Mensaje</button>
+                    </form>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="contact-info">
+                    <h2 style="margin-bottom: 2rem; font-size: 2rem;">Información de Contacto</h2>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-details">
+                            <h3>Dirección</h3>
+                            <p>Torreon Coahuila, México</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-details">
+                            <h3>Teléfono</h3>
+                            <p>+52 (871) 447-5338<br>
+                            Lunes a Viernes<br>
+                            9:00 AM - 6:00 PM</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div class="contact-details">
+                            <h3>Email</h3>
+                            <p>info@futurocircular.mx<br>
+                            soporte@futurocircular.mx<br>
+                            alianzas@futurocircular.mx</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">🌐</div>
+                        <div class="contact-details">
+                            <h3>Redes Sociales</h3>
+                            <p>Síguenos para noticias y actualizaciones<br>
+                            sobre economía circular</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Map Section -->
+    <section class="map-section oculto">
+        <div class="container">
+            <h2 class="section-title">Nuestra Ubicación</h2>
+            <p class="section-subtitle">Visítanos en nuestras oficinas en Torreón, Coahuila</p>
+            
+            <div class="map-container">
+                <div class="map-placeholder">
+                    <div>
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">🗺️</div>
+                        <h3>Mapa Interactivo</h3>
+                        <p>Aquí se integraría Google Maps o similar<br>
+                        mostrando nuestra ubicación exacta</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="preguntas-frecuentes">
+        <div class="container">
+            <h2 class="section-title">Preguntas Frecuentes</h2>
+            <p class="section-subtitle">Encuentra respuestas rápidas a las consultas más comunes</p>
+
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h3>¿Cómo puedo registrar mi empresa?</h3>
+                    <p>El registro es gratuito y sencillo. Solo necesitas completar nuestro formulario con la información básica de tu empresa y los tipos de residuos que manejas.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>¿Qué tipos de residuos aceptan?</h3>
+                    <p>Trabajamos con una amplia variedad de residuos: orgánicos, plásticos, metales, textiles, electrónicos y materiales especiales. Si tu residuo no está listado, consúltanos.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>¿Hay costos por usar la plataforma?</h3>
+                    <p>El registro básico y la búsqueda de conexiones son gratuitos. Ofrecemos planes premium con funcionalidades avanzadas para empresas con alto volumen de operaciones.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>¿Cómo garantizan la calidad de las conexiones?</h3>
+                    <p>Verificamos todas las empresas registradas y tenemos un sistema de calificaciones. Además, proporcionamos herramientas de trazabilidad para seguir todo el proceso.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>¿Operan en toda la República Mexicana?</h3>
+                    <p>Actualmente operamos en las principales ciudades de México, con planes de expansión continua. Consulta disponibilidad en tu región.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>¿Qué soporte ofrecen a las empresas?</h3>
+                    <p>Brindamos soporte técnico, capacitación en economía circular, asesoría en cumplimiento normativo y acompañamiento en todo el proceso.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Section -->
+    <section class="support-section">
+        <div class="container">
+            <h2 style="margin-bottom: 1rem;">¿Necesitas Ayuda Específica?</h2>
+            <p style="font-size: 1.2rem; opacity: 0.9; margin-bottom: 3rem;">Nuestro equipo de expertos está listo para apoyarte</p>
+
+           <div class="support-grid">
+    <div class="support-card">
+        <div class="support-icon">💬</div>
+        <h3>Chat en Vivo</h3>
+        <p>Habla directamente con nuestro equipo de soporte para resolver dudas inmediatas</p>
+        
+        <a 
+            href="https://wa.me/528714475338?text=Hola%2C%20quisiera%20iniciar%20un%20chat%20en%20vivo%20para%20resolver%20una%20duda." 
+            target="_blank"
+            class="support-btn" 
+        >
+            Iniciar Chat
+        </a>
+        </div>
+
+    
+<div class="support-card">
+                    <div class="support-icon">📚</div>
+                   <h3>Centro de Ayuda</h3>
+    <p>Accede a nuestra base de conocimientos con guías detalladas y tutoriales</p>
+    <a 
+        href="preguntas-frecuentes.html" 
+        class="support-btn">Preguntas Frecuentes
+    </a>
+</div>
+
+                <div class="support-card">
+    <div class="support-icon">🤝</div>
+    <h3>Consultoría Personalizada</h3>
+    <p>Agenda una sesión con nuestros expertos en economía circular</p>
+    <a href="/contacto.html" class="support-btn">Agendar Cita</a>
+</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="index.html">Inicio</a>
+                <a href="como-funciona.html">¿Cómo funciona?</a>
+                <a href="materiales.html">Materiales</a>
+                <a href="contacto.html">Contacto</a>
+                <a href="terminos-condiciones.html">Términos y Condiciones</a>
+                <a href="#">Política de Privacidad</a>
+            </div>
+            <p>&copy; 2025 Futuro Circular. Transformando residuos en oportunidades para un México más sustentable.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Validate required fields
+            if (!data.nombre || !data.apellido || !data.email || !data.tipo || !data.mensaje) {
+                showMessage('error', 'Por favor completa todos los campos obligatorios.');
+                return;
+            }
+            
+            // Validate email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(data.email)) {
+                showMessage('error', 'Por favor ingresa un email válido.');
+                return;
+            }
+            
+            // Simulate form submission
+            showMessage('success', '¡Mensaje enviado exitosamente! Te contactaremos pronto.');
+            this.reset();
+            
+            // In a real application, you would send the data to your server
+            console.log('Form data:', data);
+        });
+
+        function showMessage(type, message) {
+            const successDiv = document.getElementById('successMessage');
+            const errorDiv = document.getElementById('errorMessage');
+            
+            // Hide both messages first
+            successDiv.style.display = 'none';
+            errorDiv.style.display = 'none';
+            
+            // Show the appropriate message
+            if (type === 'success') {
+                successDiv.textContent = message;
+                successDiv.style.display = 'block';
+            } else {
+                errorDiv.textContent = message;
+                errorDiv.style.display = 'block';
+            }
+            
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+                successDiv.style.display = 'none';
+                errorDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        // Support buttons functionality
+        document.querySelectorAll('.support-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const cardTitle = this.parentElement.querySelector('h3').textContent;
+                
+                switch(cardTitle) {
+                    case 'Chat en Vivo':
+                        alert('¡Chat en vivo próximamente! Mientras tanto, envíanos un mensaje usando el formulario.');
+                        break;
+                    case 'Centro de Ayuda':
+                        alert('Centro de ayuda en desarrollo. Por ahora, consulta nuestras FAQ o envíanos un mensaje.');
+                        break;
+                    case 'Consultoría Personalizada':
+                        alert('Para agendar una consultoría, envíanos un mensaje seleccionando "Alianzas estratégicas" como tipo de consulta.');
+                        break;
+                    case 'Soporte Telefónico':
+                        alert('Llámanos al +52 (871) 447-5338  de Lunes a Viernes, 9:00 AM - 6:00 PM');
+                        break;
+                }
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(44, 85, 48, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.background = 'linear-gradient(135deg, #2c5530 0%, #4a8c57 100%)';
+                header.style.backdropFilter = 'none';
+            }
+        });
+
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and sections
+        document.querySelectorAll('.contact-form, .contact-info, .faq-item, .support-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Form field animations
+        document.querySelectorAll('input, select, textarea').forEach(field => {
+            field.addEventListener('focus', function() {
+                this.style.transform = 'scale(1.02)';
+            });
+            
+            field.addEventListener('blur', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>

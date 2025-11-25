@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración - Futuro Circular</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8fdf8;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #2c5530 0%, #4a8c57 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo::before {
+            content: "♻️";
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #FFB300;
+        }
+
+        .user-menu {
+            position: relative;
+        }
+
+        .user-button {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            background: #FFB300;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Main Layout */
+        .main-layout {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+        }
+
+        /* Sidebar Navigation */
+        .settings-sidebar {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            padding: 1.5rem 0;
+            height: fit-content;
+            position: sticky;
+            top: 120px;
+        }
+
+        .sidebar-title {
+            padding: 0 1.5rem;
+            font-size: 1.3rem;
+            color: #2c5530;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.25rem;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            color: #666;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-right: 3px solid transparent;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: #f8fdf8;
+            color: #2c5530;
+            border-right-color: #FFB300;
+        }
+
+        .sidebar-icon {
+            font-size: 1.2rem;
+            width: 20px;
+        }
+
+        /* Main Content */
+        .settings-content {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        .content-header {
+            padding: 2rem;
+            background: #f8fdf8;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .content-title {
+            font-size: 2rem;
+            color: #2c5530;
+            margin-bottom: 0.5rem;
+        }
+
+        .content-subtitle {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .content-body {
+            padding: 2rem;
+        }
+
+        /* Settings Sections */
+        .settings-section {
+            display: none;
+            padding-bottom: 2rem;
+        }
+
+        .settings-section.active {
+            display: block;
+        }
+
+        .section-card {
+            background: #f8fdf8;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid #e0e0e0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            color: #2c5530;
+            font-weight: 600;
+        }
+
+        .section-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2c5530;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: border-color 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #2c5530;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: 0.4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: 0.4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #2c5530;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        /* Setting Item */
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+
+        .setting-info h4 {
+            color: #2c5530;
+            margin-bottom: 0.25rem;
+        }
+
+        .setting-info p {
+            color: #666;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: #2c5530;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1a3d1e;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #FFB300;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #FF8F00;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: white;
+            color: #2c5530;
+            border: 2px solid #2c5530;
+        }
+
+        .btn-outline:hover {
+            background: #2c5530;
+            color: white;
+        }
+
+        /* Success/Error Messages */
+        .message {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            color: #2c5530;
+            font-size: 1.5rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        /* Privacy Settings */
+        .privacy-level {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .privacy-option {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .privacy-option.selected {
+            border-color: #2c5530;
+            background: #f8fdf8;
+        }
+
+        .privacy-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Billing Table */
+        .billing-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .billing-table th,
+        .billing-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .billing-table th {
+            background: #f8fdf8;
+            color: #2c5530;
+            font-weight: 600;
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-paid {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .main-layout {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+
+            .settings-sidebar {
+                position: static;
+                margin-bottom: 1rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .privacy-level {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="dashboard.html" class="logo">Futuro Circular</a>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="explorar.html">Explorar</a></li>
+                    <li><a href="mensajes.html">Mensajes</a></li>
+                    <li><a href="transacciones.html">Transacciones</a></li>
+                </ul>
+            </nav>
+
+            <div class="user-menu">
+                <div class="user-button">
+                    <div class="user-avatar">CM</div>
+                    <span>Carpintería Moderna</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+        <!-- Settings Sidebar -->
+        <aside class="settings-sidebar">
+            <h2 class="sidebar-title">Configuración</h2>
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active" onclick="showSection('account')"><span class="sidebar-icon">👤</span> Cuenta</a></li>
+                <li><a href="#" onclick="showSection('notifications')"><span class="sidebar-icon">🔔</span> Notificaciones</a></li>
+                <li><a href="#" onclick="showSection('privacy')"><span class="sidebar-icon">🔒</span> Privacidad</a></li>
+                <li><a href="#" onclick="showSection('preferences')"><span class="sidebar-icon">⚙️</span> Preferencias</a></li>
+                <li><a href="#" onclick="showSection('billing')"><span class="sidebar-icon">💳</span> Facturación</a></li>
+                <li><a href="#" onclick="showSection('security')"><span class="sidebar-icon">🛡️</span> Seguridad</a></li>
+                <li><a href="#" onclick="showSection('data')"><span class="sidebar-icon">📊</span> Mis Datos</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="settings-content">
+            <div class="content-header">
+                <h1 class="content-title" id="contentTitle">Configuración de Cuenta</h1>
+                <p class="content-subtitle" id="contentSubtitle">Gestiona la información de tu cuenta y preferencias</p>
+            </div>
+
+            <div class="content-body">
+                <div class="message" id="messageDiv"></div>
+
+                <!-- Account Section -->
+                <div class="settings-section active" id="account">
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h3 class="section-title">Información Personal</h3>
+                        </div>
+                        <p class="section-description">Actualiza tu información personal y de contacto</p>
+                        
+                        <form id="accountForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Nombre</label>
+                                    <input type="text" class="form-input" value="Carlos" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Apellido</label>
+                                    <input type="text" class="form-input" value="Mendoza" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-input" value="carlos@carpinteriamoderna.mx" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Teléfono</label>
+                                <input type="tel" class="form-input" value="+52 (871) 447-5338">
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                        </form>
+                    </div>
+
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h3 class="section-title">Cambiar Contraseña</h3>
+                        </div>
+                        <p class="section-description">Mantén tu cuenta segura con una contraseña fuerte</p>
+                        
+                        <form id="passwordForm">
+                            <div class="form-group">
+                                <label class="form-label">Contraseña Actual</label>
+                                <input type="password" class="form-input" required>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Nueva Contraseña</label>
+                                    <input type="password" class="form-input" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Confirmar Contraseña</label>
+                                    <input type="password" class="form-input" required>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-secondary">Cambiar Contraseña</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Notifications Section -->
+                <div class="settings-section" id="notifications">
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h3 class="section-title">Notificaciones por Email</h3>
+                        </div>
+                        <p class="section-description">Configura qué notificaciones quieres recibir por email</p>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Nuevas conexiones</h4>
+                                <p>Cuando otra empresa quiera conectar contigo</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Nuevos mensajes</h4>
+                                <p>Cuando recibas mensajes de otras empresas</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Transacciones</h4>
+                                <p>Actualizaciones sobre tus intercambios</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Newsletter</h4>
+                                <p>Noticias y actualizaciones de la plataforma</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h3 class="section-title">Notificaciones Push</h3>
+                        </div>
+                        <p class="section-description">Recibe notificaciones instantáneas en tu navegador</p>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Activar notificaciones push</h4>
+                                <p>Notificaciones en tiempo real en tu escritorio</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Privacy Section -->
+                <div class="settings-section" id="privacy">
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h3 class="section-title">Visibilidad del Perfil</h3>
+                        </div>
+                        <p class="section-description">Controla quién puede ver tu perfil empresarial</p>
+                        
+                        <div class="privacy-level">
+                            <div class="privacy-option selected">
+                                <div class="privacy-icon">🌍</div>
+                                <h4>Público</h4>
+                                <p>Visible para todas las empresas</p>
+                            </div>
+                            <div class="privacy-option">
+                                <div class="privacy-icon">🔒</div>
+                                <h4>Limitado</h4>
+                                <p>Solo empresas verificadas</p>
+                            </div>
+                            <div class="privacy-option">
+                                <div class="privacy-icon">👥</div>
+                                <h4>Privado</h4>
+                                <p>Solo mis conexiones</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h3 class="section-title">Configuración de Búsqueda</h3>
+                        </div>
+                        <p class="section-description">Controla cómo apareces en las búsquedas</p>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Aparecer en búsquedas</h4>
+                                <p>Permite que otras empresas te encuentren</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Mostrar ubicación exacta</h4>
+                                <p>Muestra tu dirección completa a otras empresas</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preferences Section -->
+                <div class="settings-section" id="preferences">
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h3 class="section-title">Preferencias de la Aplicación</h3>
+                        </div>
+                        <p class="section-description">Personaliza tu experiencia en la plataforma</p>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Idioma</label>
+                            <select class="form-input">
+                                <option value="es" selected>Español</option>
+                                <option value="en">English</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Zona Horaria</label>
+                            <select class="form-input">
+                                <option value="America/Mexico_City" selected>Ciudad de México (UTC-6)</option>
+                                <option value="America/Cancun">Cancún (UTC-5)</option>
+                                <option value="America/Tijuana">Tijuana (UTC-8)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Radio de búsqueda por defecto</label>
+                            <select class="form-input">
+                                <option value="25">25 km</option>
+                                <option value="50" selected>50 km</option>
+                                <option value="100">100 km</option>
+                                <option value="200">200 km</option>
+                                <option value="500">500 km</option>
+                            </select>
+                        </div>
+                        
+                        <button class="btn btn-primary">Guardar Preferencias</button>
+                    </div>
+
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h3 class="section-title">Tema de la Interfaz</h3>
+                        </div>
+                        <p class="section-description">Selecciona el tema visual que prefieras</p>
+                        
+                        <div class="privacy-level">
+                            <div class="privacy-option selected">
+                                <div class="privacy-icon">☀️</div>
+                                <h4>Claro</h4>
+                                <p>Tema por defecto</p>
+                            </div>
+                            <div class="privacy-option">
+                                <div class="privacy-icon">🌙</div>
+                                <h4>Oscuro</h4>
+                                <p>Menos fatiga visual</p>
+                            </div>
+                            <div class="privacy-option">
+                                <div class="privacy-icon">🔄</div>
+                                <h4>Auto</h4>
+                                <p>Según el sistema</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Billing Section -->
+                <div class="settings-section" id="billing">
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h3 class="section-title">Plan Actual</h3>
+                        </div>
+                        <p class="section-description">Gestiona tu suscripción y métodos de pago</p>
+                        
+                        <div style="background: #f0f9f0; padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem;">
+                            <h4 style="color: #2c5530; margin-bottom: 0.5rem;">Plan Básico - Gratuito</h4>
+                            <p style="color: #666; margin-bottom: 1rem;">Incluye hasta 5 conexiones por mes y funcionalidades básicas</p>
+                            <button class="btn btn-secondary">Mejorar Plan</button>
+                        </div>
+                        
+                        <h4 style="color: #2c5530; margin-bottom: 1rem;">Historial de Facturación</h4>
+                        <table class="billing-table">
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Descripción</th>
+                                    <th>Monto</th>
+                                    <th>Estado</th>
+                                    <th>Factura</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Jun 2025</td>
+                                    <td>Plan Básico</td>
+                                    <td>$0.00</td>
+                                    <td><span class="status-badge status-paid">Gratis</span></td>
+                                    <td>-</td>
+                                </tr>
+                                <tr>
+                                    <td>May 2025</td>
+                                    <td>Plan Básico</td>
+                                    <td>$0.00</td>
+                                    <td><span class="status-badge status-paid">Gratis</span></td>
+                                    <td>-</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h3 class="section-title">Métodos de Pago</h3>
+                        </div>
+                        <p class="section-description">Administra tus métodos de pago</p>
+                        
+                        <div style="text-align: center; padding: 2rem; color: #666;">
+                            <div style="font-size: 3rem; margin-bottom: 1rem;">💳</div>
+                            <p>No hay métodos de pago configurados</p>
+                            <button class="btn btn-outline" style="margin-top: 1rem;">Agregar Método de Pago</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Section -->
+                <div class="settings-section" id="security">
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h3 class="section-title">Autenticación de Dos Factores</h3>
+                        </div>
+                        <p class="section-description">Agrega una capa extra de seguridad a tu cuenta</p>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Activar 2FA</h4>
+                                <p>Requiere código adicional al iniciar sesión</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div style="margin-top: 1rem;">
+                            <button class="btn btn-outline">Configurar 2FA</button>
+                        </div>
+                    </div>
+
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h3 class="section-title">Sesiones Activas</h3>
+                        </div>
+                        <p class="section-description">Revisa y gestiona tus sesiones activas</p>
+                        
+                        <div style="padding: 1rem; border: 1px solid #e0e0e0; border-radius: 8px; margin-bottom: 1rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <h4 style="color: #2c5530;">🖥️ Navegador Actual</h4>
+                                    <p style="color: #666; font-size: 0.9rem;">Chrome en Windows • Torreón, Coahuila</p>
+                                    <p style="color: #999; font-size: 0.8rem;">Activo ahora</p>
+                                </div>
+                                <span style="color: #4CAF50; font-weight: bold;">Actual</span>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-outline">Ver Todas las Sesiones</button>
+                    </div>
+
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h3 class="section-title">Zona de Peligro</h3>
+                        </div>
+                        <p class="section-description">Acciones irreversibles para tu cuenta</p>
+                        
+                        <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                            <button class="btn btn-outline">Desactivar Cuenta</button>
+                            <button class="btn btn-danger" onclick="showDeleteModal()">Eliminar Cuenta</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Section -->
+                <div class="settings-section" id="data">
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h3 class="section-title">Exportar Datos</h3>
+                        </div>
+                        <p class="section-description">Descarga una copia de todos tus datos</p>
+                        
+                        <div style="margin-bottom: 1rem;">
+                            <h4 style="color: #2c5530; margin-bottom: 0.5rem;">Incluye:</h4>
+                            <ul style="padding-left: 1.5rem; color: #666;">
+                                <li>Información del perfil empresarial</li>
+                                <li>Historial de conexiones</li>
+                                <li>Mensajes y conversaciones</li>
+                                <li>Historial de transacciones</li>
+                                <li>Configuraciones de la cuenta</li>
+                            </ul>
+                        </div>
+                        
+                        <button class="btn btn-primary">Solicitar Exportación</button>
+                    </div>
+
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h3 class="section-title">Uso de Datos</h3>
+                        </div>
+                        <p class="section-description">Estadísticas sobre tu uso de la plataforma</p>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                            <div style="text-align: center; padding: 1rem; background: #f8fdf8; border-radius: 8px;">
+                                <div style="font-size: 1.5rem; font-weight: bold; color: #2c5530;">47</div>
+                                <div style="font-size: 0.9rem; color: #666;">Conexiones</div>
+                            </div>
+                            <div style="text-align: center; padding: 1rem; background: #f8fdf8; border-radius: 8px;">
+                                <div style="font-size: 1.5rem; font-weight: bold; color: #2c5530;">234</div>
+                                <div style="font-size: 0.9rem; color: #666;">Mensajes</div>
+                            </div>
+                            <div style="text-align: center; padding: 1rem; background: #f8fdf8; border-radius: 8px;">
+                                <div style="font-size: 1.5rem; font-weight: bold; color: #2c5530;">34</div>
+                                <div style="font-size: 0.9rem; color: #666;">Transacciones</div>
+                            </div>
+                            <div style="text-align: center; padding: 1rem; background: #f8fdf8; border-radius: 8px;">
+                                <div style="font-size: 1.5rem; font-weight: bold; color: #2c5530;">15 MB</div>
+                                <div style="font-size: 0.9rem; color: #666;">Datos totales</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Delete Account Modal -->
+    <div class="modal" id="deleteModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">⚠️ Eliminar Cuenta</h3>
+                <button class="close-btn" onclick="closeDeleteModal()">&times;</button>
+            </div>
+            <div>
+                <p style="margin-bottom: 1rem; color: #666;">
+                    Esta acción es <strong>irreversible</strong>. Se eliminarán permanentemente:
+                </p>
+                <ul style="margin-bottom: 1.5rem; padding-left: 1.5rem; color: #666;">
+                    <li>Tu perfil empresarial completo</li>
+                    <li>Todas tus conexiones y mensajes</li>
+                    <li>Historial de transacciones</li>
+                    <li>Configuraciones y preferencias</li>
+                </ul>
+                
+                <div style="background: #fff3cd; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                    <p style="color: #856404; margin: 0;">
+                        <strong>Nota:</strong> Las transacciones completadas se mantendrán en el sistema por motivos legales, pero tu información personal será anonimizada.
+                    </p>
+                </div>
+                
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #2c5530;">
+                        Para confirmar, escribe "ELIMINAR" en el campo:
+                    </label>
+                    <input type="text" class="form-input" id="confirmDelete" placeholder="Escribe ELIMINAR">
+                </div>
+                
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn btn-outline" style="flex: 1;" onclick="closeDeleteModal()">Cancelar</button>
+                    <button class="btn btn-danger" style="flex: 1;" onclick="confirmDeleteAccount()" id="deleteBtn" disabled>Eliminar Cuenta</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Current active section
+        let currentSection = 'account';
+
+        // Section titles and descriptions
+        const sectionInfo = {
+            account: {
+                title: 'Configuración de Cuenta',
+                subtitle: 'Gestiona la información de tu cuenta y preferencias'
+            },
+            notifications: {
+                title: 'Notificaciones',
+                subtitle: 'Configura cómo quieres recibir notificaciones'
+            },
+            privacy: {
+                title: 'Privacidad y Seguridad',
+                subtitle: 'Controla quién puede ver tu información'
+            },
+            preferences: {
+                title: 'Preferencias',
+                subtitle: 'Personaliza tu experiencia en la plataforma'
+            },
+            billing: {
+                title: 'Facturación y Suscripción',
+                subtitle: 'Gestiona tu plan y métodos de pago'
+            },
+            security: {
+                title: 'Seguridad',
+                subtitle: 'Protege tu cuenta con configuraciones avanzadas'
+            },
+            data: {
+                title: 'Mis Datos',
+                subtitle: 'Controla y exporta tus datos personales'
+            }
+        };
+
+        // Show section function
+        function showSection(section) {
+            // Hide all sections
+            document.querySelectorAll('.settings-section').forEach(s => {
+                s.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(section).classList.add('active');
+            
+            // Update sidebar
+            document.querySelectorAll('.sidebar-menu a').forEach(a => {
+                a.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update header
+            const info = sectionInfo[section];
+            document.getElementById('contentTitle').textContent = info.title;
+            document.getElementById('contentSubtitle').textContent = info.subtitle;
+            
+            currentSection = section;
+        }
+
+        // Privacy options
+        document.querySelectorAll('.privacy-option').forEach(option => {
+            option.addEventListener('click', function() {
+                this.parentElement.querySelectorAll('.privacy-option').forEach(o => {
+                    o.classList.remove('selected');
+                });
+                this.classList.add('selected');
+            });
+        });
+
+        // Form submissions
+        document.getElementById('accountForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showMessage('success', 'Información de cuenta actualizada correctamente');
+        });
+
+        document.getElementById('passwordForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showMessage('success', 'Contraseña cambiada exitosamente');
+            this.reset();
+        });
+
+        // Show message function
+        function showMessage(type, message) {
+            const messageDiv = document.getElementById('messageDiv');
+            messageDiv.className = `message ${type}`;
+            messageDiv.textContent = message;
+            messageDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        // Delete account modal
+        function showDeleteModal() {
+            document.getElementById('deleteModal').style.display = 'flex';
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').style.display = 'none';
+            document.getElementById('confirmDelete').value = '';
+            document.getElementById('deleteBtn').disabled = true;
+        }
+
+        // Enable delete button when confirmation text is entered
+        document.getElementById('confirmDelete').addEventListener('input', function() {
+            const deleteBtn = document.getElementById('deleteBtn');
+            deleteBtn.disabled = this.value !== 'ELIMINAR';
+        });
+
+        function confirmDeleteAccount() {
+            alert('Cuenta eliminada - Esta funcionalidad sería implementada en la aplicación real');
+            closeDeleteModal();
+        }
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal')) {
+                e.target.style.display = 'none';
+            }
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal').forEach(modal => {
+                    modal.style.display = 'none';
+                });
+            }
+        });
+
+        // Auto-save preferences
+        document.querySelectorAll('select.form-input, input[type="checkbox"]').forEach(input => {
+            input.addEventListener('change', function() {
+                // Simulate auto-save
+                console.log('Auto-saving preference:', this.name || this.id, this.value || this.checked);
+                
+                // Show brief success message
+                const originalBg = this.style.backgroundColor;
+                this.style.backgroundColor = '#d4edda';
+                setTimeout(() => {
+                    this.style.backgroundColor = originalBg;
+                }, 1000);
+            });
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if browser supports notifications
+            if ('Notification' in window) {
+                if (Notification.permission === 'default') {
+                    // Request permission when user tries to enable push notifications
+                    document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                        checkbox.addEventListener('change', function() {
+                            if (this.checked && this.closest('.setting-item').textContent.includes('push')) {
+                                Notification.requestPermission();
+                            }
+                        });
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+</html>

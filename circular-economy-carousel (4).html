@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyectos de Economía Circular - Futuro Circular</title>
+    <meta name="description" content="Conoce más proyectos de Economía Circular en la Región Lagunera">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♻️</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8fdf8;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c5530 0%, #4a8c57 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo::before {
+            content: "♻️";
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #FFB300;
+        }
+
+          .dropdown {
+            position: relative; 
+            display: inline-block; 
+        }
+
+        .dropdown-content {
+            display: none; 
+            position: absolute; 
+            background-color: #38703d; 
+            min-width: 250px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.3);
+            z-index: 2000; 
+            padding: 0;
+            list-style: none; 
+            top: 100%; 
+            left: 0;
+            border-radius: 0 0 5px 5px;
+            overflow: hidden; 
+        }
+
+        .dropdown-content a {
+            color: white; 
+            padding: 10px 15px;
+            text-decoration: none;
+            display: block; 
+            transition: background-color 0.3s ease;
+            font-weight: 400;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #5d9d61; 
+            color: #FFB300;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block; 
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: #2c5530;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: #FFB300;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #FF8F00;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #4a8c57;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #2c5530;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+            padding: 0.4rem 0.8rem;
+            font-size: 0.85rem;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #2c5530 0%, #4a8c57 50%, #6ba572 100%);
+            color: white;
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: visible;
+        }
+
+        .hero-cartoon {
+            position: absolute;
+            bottom: -80px;
+            right: 10%;
+            width: 180px;
+            height: auto;
+            z-index: 100;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .content-section {
+            max-width: 1400px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .info-box {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border: 1px solid rgba(44, 85, 48, 0.1);
+            margin-bottom: 3rem;
+        }
+
+        .info-box h2 {
+            color: #2c5530;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-box p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .add-project-banner {
+            background: linear-gradient(135deg, #f8fdf8, #e8f5e8);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            border-left: 4px solid #FFB300;
+            text-align: center;
+        }
+
+        .add-project-banner h3 {
+            color: #2c5530;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        /* CARRUSEL MEJORADO */
+        .projects-carousel {
+            margin-top: 3rem;
+            position: relative;
+        }
+
+        .carousel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .carousel-header h2 {
+            color: #2c5530;
+            font-size: 2rem;
+        }
+
+        .carousel-wrapper {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .carousel-container {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scroll-snap-type: x mandatory;
+            padding: 0 0.5rem;
+            scrollbar-width: thin;
+            scrollbar-color: #4a8c57 #e0e0e0;
+        }
+
+        .carousel-container::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .carousel-container::-webkit-scrollbar-track {
+            background: #e0e0e0;
+            border-radius: 10px;
+        }
+
+        .carousel-container::-webkit-scrollbar-thumb {
+            background: #4a8c57;
+            border-radius: 10px;
+        }
+
+        .carousel-container::-webkit-scrollbar-thumb:hover {
+            background: #2c5530;
+        }
+
+        .project-card {
+            background: linear-gradient(135deg, #f8fdf8, #e8f5e8);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(44, 85, 48, 0.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            min-width: 100%;
+            max-width: 100%;
+            scroll-snap-align: start;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .carousel-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: white;
+            border: 2px solid #4a8c57;
+            color: #4a8c57;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .carousel-nav-btn:hover {
+            background: #4a8c57;
+            color: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-nav-btn.prev {
+            left: -25px;
+        }
+
+        .carousel-nav-btn.next {
+            right: -25px;
+        }
+
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .indicator-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #d0d0d0;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .indicator-dot:hover {
+            background: #a0a0a0;
+            transform: scale(1.2);
+        }
+
+        .indicator-dot.active {
+            background: #4a8c57;
+            width: 30px;
+            border-radius: 6px;
+        }
+
+        .project-header {
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            position: relative;
+        }
+
+        .project-delete-btn {
+            position: absolute;
+            top: -1rem;
+            right: -1rem;
+            background: #dc3545;
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 5;
+            box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
+        }
+
+        .project-card[data-deletable="true"]:hover .project-delete-btn {
+            display: flex;
+        }
+
+        .project-delete-btn:hover {
+            background: #c82333;
+            transform: scale(1.1);
+        }
+
+        .project-header h2 {
+            color: #2c5530;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .project-badge {
+            background: #FFB300;
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .project-header .author {
+            color: #666;
+            font-style: italic;
+            font-size: 1.1rem;
+        }
+
+        .project-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .project-content p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 1.2rem;
+        }
+
+        .project-section {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .project-section h4 {
+            color: #2c5530;
+            margin-bottom: 0.8rem;
+        }
+
+        .project-images {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .project-image {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .project-image:hover {
+            transform: scale(1.05);
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .image-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, #2c5530 0%, #4a8c57 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 1.5rem;
+        }
+
+        .contact-info p {
+            margin: 0;
+            color: white;
+        }
+
+        .contact-info strong {
+            color: #FFB300;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 2% auto;
+            padding: 0;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            animation: slideDown 0.3s;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #2c5530 0%, #4a8c57 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 1.8rem;
+        }
+
+        .close {
+            color: white;
+            float: right;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .close:hover {
+            color: #FFB300;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #2c5530;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #4a8c57;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .required {
+            color: #dc3545;
+        }
+
+        .icon-selector {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .icon-option {
+            font-size: 2rem;
+            padding: 0.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .icon-option:hover {
+            background: #f0f0f0;
+        }
+
+        .icon-option.selected {
+            border-color: #4a8c57;
+            background: #e8f5e8;
+        }
+
+        .image-upload-area {
+            border: 2px dashed #4a8c57;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .image-upload-area:hover {
+            background: #f8fdf8;
+        }
+
+        .image-preview-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .image-preview {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid #e0e0e0;
+        }
+
+        .image-preview img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .image-preview-caption {
+            padding: 0.5rem;
+            background: #f8fdf8;
+        }
+
+        .image-preview-caption input {
+            width: 100%;
+            padding: 0.4rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 0.85rem;
+        }
+
+        .remove-image {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            z-index: 10;
+        }
+
+        .modal-footer {
+            padding: 1.5rem 2rem;
+            background: #f8fdf8;
+            border-radius: 0 0 20px 20px;
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #2c5530 0%, #4a8c57 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .cta-section h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer {
+            background: #1a3d1e;
+            color: white;
+            padding: 3rem 2rem 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #FFB300;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #FFB300;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            text-align: center;
+            color: #999;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+                    @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-cartoon {
+                width: 120px;
+                bottom: -60px;
+                right: 5%;
+            }
+
+            .project-card {
+                min-width: 100%;
+                max-width: 100%;
+            }
+
+            .project-images {
+                grid-template-columns: 1fr;
+            }
+
+            .carousel-nav-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+
+            .carousel-nav-btn.prev {
+                left: -10px;
+            }
+
+            .carousel-nav-btn.next {
+                right: -10px;
+            }
+
+            .auth-buttons {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .icon-selector {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 5% auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <a href="#" class="logo">Futuro Circular</a>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="como-funciona.html">¿Cómo funciona?</a></li>
+                    <li><a href="materiales.html">Materiales</a></li>
+                     <li><a href="circular-economy-carousel (2).html">Proyectos</a></li>
+                                  <li class="dropdown">
+        <a href="#">Biblioteca Ambiental</a>
+        <ul class="dropdown-content">
+             <li><a href="economia-circular-info.html#mia">Manifestación de Impacto Ambiental (MIA)</a></li>
+           <li><a href="economia-circular-info.html#lau">Licencia Ambiental Única (LAU)</a></li>
+           <li><a href="economia-circular-info.html#coa">Cédula de Operación Anual (COA)</a></li>
+        </ul>
+    </li>
+                    <li><a href="economia-circular-info.html">Mision y vision</a></li>
+                    <li><a href="contacto.html" class="active">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="auth-buttons">
+                <a href="#" class="btn btn-outline">Iniciar Sesión</a>
+                <a href="#" class="btn btn-primary">Registrarse</a>
+            </div>
+
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Proyectos de Economía Circular</h1>
+            <p>Conoce más proyectos de Economía Circular en la Región Lagunera. Promovemos la difusión de iniciativas que impulsan la sostenibilidad, la reutilización de materiales y la innovación ambiental.</p>
+        </div>
+        <img src="public/mona.png" alt="Cartoon character" class="hero-cartoon">
+    </section>
+
+    <section class="content-section">
+        <div class="info-box">
+            <div class="info-content">
+                <h2>📢 Comparte tu proyecto</h2>
+                <p>Esta sección reúne proyectos desarrollados por Emprendedores, Empresas y/o Comunidades que transforman residuos en oportunidades, fortaleciendo el modelo de Economía Circular en la Comarca Lagunera.</p>
+                
+                <p><strong>Cada proyecto aquí presentado comparte una historia de innovación y compromiso ambiental.</strong></p>
+                
+                <p>A través de sus experiencias, los creadores muestran cómo la economía circular puede aplicarse desde el ámbito local para generar impactos positivos en el medio ambiente y la sociedad.</p>
+
+                <div class="add-project-banner">
+                    <h3>
+                        👉 ¿Tienes un proyecto de economía circular?
+                    </h3>
+                    <p style="margin-bottom: 1.5rem;">Regístrate en nuestra plataforma y forma parte de la red Futuro Circular.</p>
+                    
+                    <button onclick="openModal()" class="btn btn-primary">
+                        ✨ Agregar Mi Proyecto
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="projects-carousel">
+            <div class="carousel-header">
+                <h2>🌿 Proyectos de la Comunidad</h2>
+                <button onclick="openModal()" class="btn btn-success">
+                    + Agregar Proyecto
+                </button>
+            </div>
+
+            <div class="carousel-wrapper">
+                <button class="carousel-nav-btn prev" onclick="scrollCarousel(-1)">‹</button>
+                <button class="carousel-nav-btn next" onclick="scrollCarousel(1)">›</button>
+                
+                <div id="carouselContainer" class="carousel-container">
+                    <!-- Proyecto ejemplo 1 -->
+                    <div class="project-card">
+                        <div class="project-header">
+                            <div>
+                                <h2>🐾 Proyecto Wata Craft</h2>
+                                <p class="author">Ing. Raúl Martínez</p>
+                            </div>
+                            <span class="project-badge">Reciclaje de Llantas</span>
+                        </div>
+
+                        <div class="project-content">
+                            <p><strong>Debido al abandono de llantas usadas en la ciudad nos percatamos que es un foco de contaminación sin control y quisimos hacer algo útil y duradero con ese material de llanta.</strong></p>
+                            
+                            <p>Optamos por transformarlo en artículos útiles para el diario vivir.</p>
+
+                            <div class="contact-info">
+                                <p><strong>📧 Contacto:</strong> Si te interesa adquirir el catálogo de productos o unirte a este proyecto contactate al correo: <strong>ingenierormtz@gmail.com</strong></p>
+                            </div>
+                        </div>
+
+                        <div class="project-images">
+                            <div class="project-image">
+                                <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=500" alt="Cama para mascotas">
+                                <div class="image-caption">Cama para mascotas con llantas recicladas</div>
+                            </div>
+                            <div class="project-image">
+                                <img src="https://images.unsplash.com/photo-1628155930542-3c7a64e2c833?w=500" alt="Producto artesanal">
+                                <div class="image-caption">Producto artesanal con llantas</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Proyecto ejemplo 2 -->
+                    <div class="project-card">
+                        <div class="project-header">
+                            <div>
+                                <h2>🌱 EcoCompost Lagunero</h2>
+                                <p class="author">María González</p>
+                            </div>
+                            <span class="project-badge">Compostaje Urbano</span>
+                        </div>
+
+                        <div class="project-content">
+                            <p><strong>Transformamos residuos orgánicos de restaurantes y hogares en abono de alta calidad para agricultura local.</strong></p>
+                            
+                            <p>Nuestro proceso reduce hasta 80% los desechos que terminan en rellenos sanitarios.</p>
+
+                            <div class="contact-info">
+                                <p><strong>📧 Contacto:</strong> ecocompost.laguna@gmail.com</p>
+                            </div>
+                        </div>
+
+                        <div class="project-images">
+                            <div class="project-image">
+                                <img src="https://images.unsplash.com/photo-1591189863430-ab87e120f312?w=500" alt="Compostaje">
+                                <div class="image-caption">Proceso de compostaje comunitario</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Proyecto ejemplo 3 -->
+                    <div class="project-card">
+                        <div class="project-header">
+                            <div>
+                                <h2>💧 Agua Nueva</h2>
+                                <p class="author">Carlos Hernández</p>
+                            </div>
+                            <span class="project-badge">Captación de Agua</span>
+                        </div>
+
+                        <div class="project-content">
+                            <p><strong>Sistema de captación y filtración de agua de lluvia para comunidades rurales de la Comarca Lagunera.</strong></p>
+                            
+                            <p>Hemos instalado más de 50 sistemas que benefician a 200 familias.</p>
+
+                            <div class="contact-info">
+                                <p><strong>📧 Contacto:</strong> aguanueva.laguna@outlook.com</p>
+                            </div>
+                        </div>
+
+                        <div class="project-images">
+                            <div class="project-image">
+                                <img src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?w=500" alt="Captación agua">
+                                <div class="image-caption">Sistema de captación instalado</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-indicators" id="carouselIndicators"></div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h3>¿Quieres ser parte del cambio?</h3>
+            <p>Comparte tu proyecto de economía circular y ayuda a inspirar a más personas en la Comarca Lagunera</p>
+            <button onclick="openModal()" class="btn btn-primary">
+                📝 Compartir Mi Proyecto
+            </button>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <h2>✨ Agregar Nuevo Proyecto</h2>
+            </div>
+            <div class="modal-body">
+                <form id="projectForm">
+                    <div class="form-group">
+                        <label>Nombre del Proyecto <span class="required">*</span></label>
+                        <input type="text" id="projectName" required placeholder="Ej: Proyecto Wata Craft">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Responsable <span class="required">*</span></label>
+                        <input type="text" id="projectAuthor" required placeholder="Ej: Ing. Raúl Martínez">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Icono del Proyecto</label>
+                        <div class="icon-selector">
+                            <div class="icon-option selected" data-icon="♻️" onclick="selectIcon(this)">♻️</div>
+                            <div class="icon-option" data-icon="🌱" onclick="selectIcon(this)">🌱</div>
+                            <div class="icon-option" data-icon="🌿" onclick="selectIcon(this)">🌿</div>
+                            <div class="icon-option" data-icon="🌍" onclick="selectIcon(this)">🌍</div>
+                            <div class="icon-option" data-icon="💚" onclick="selectIcon(this)">💚</div>
+                            <div class="icon-option" data-icon="🔄" onclick="selectIcon(this)">🔄</div>
+                            <div class="icon-option" data-icon="🌳" onclick="selectIcon(this)">🌳</div>
+                            <div class="icon-option" data-icon="☘️" onclick="selectIcon(this)">☘️</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Etiqueta/Badge</label>
+                        <input type="text" id="projectBadge" placeholder="Ej: Reciclaje de Llantas">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Descripción Principal <span class="required">*</span></label>
+                        <textarea id="projectDescription" required placeholder="Describe tu proyecto de economía circular..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Contenido Adicional</label>
+                        <textarea id="projectContent" placeholder="Información adicional sobre el proyecto..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Correo de Contacto</label>
+                        <input type="email" id="projectEmail" placeholder="contacto@ejemplo.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Imágenes del Proyecto (máximo 2) <span class="required">*</span></label>
+                        <div class="image-upload-area" onclick="document.getElementById('imageInput').click()">
+                            <p>📸 Haz clic para seleccionar imágenes</p>
+                            <p style="font-size: 0.9rem; color: #666;">Formatos: JPG, PNG (máximo 2 imágenes)</p>
+                        </div>
+                        <input type="file" id="imageInput" accept="image/*" multiple style="display: none;" onchange="handleImageUpload(event)">
+                        <div id="imagePreviewContainer" class="image-preview-container"></div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+                <button type="button" class="btn btn-success" onclick="submitProject()">🚀 Publicar Proyecto</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Futuro Circular</h3>
+                <p>Transformando residuos en oportunidades para un futuro más sustentable.</p>
+                <div style="margin-top: 1rem;">
+                    <strong>📍 Torreón, Coahuila</strong><br>
+                    <strong>📧 contacto@futurocircular.com</strong><br>
+                    <strong>📞 +52 (871) 447-5338</strong>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Plataforma</h3>
+                <a href="#">Cómo Funciona</a>
+                <a href="#">Beneficios</a>
+                <a href="#">Registrarse</a>
+                <a href="#">Iniciar Sesión</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Soporte</h3>
+                <a href="#">Preguntas Frecuentes</a>
+                <a href="#">Contacto</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <a href="#">Términos de Servicio</a>
+                <a href="#">Política de Privacidad</a>
+                <a href="#">Cookies</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Futuro Circular. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        let selectedIcon = '♻️';
+        let uploadedImages = [];
+        let currentProjectIndex = 0;
+        let projects = [];
+
+        // Cargar proyectos guardados
+        function loadProjects() {
+            const saved = localStorage.getItem('circularProjects');
+            if (saved) {
+                projects = JSON.parse(saved);
+                renderAllProjects();
+            }
+        }
+
+        // Guardar proyectos
+        function saveProjects() {
+            localStorage.setItem('circularProjects', JSON.stringify(projects));
+        }
+
+        // Renderizar todos los proyectos guardados
+        function renderAllProjects() {
+            const container = document.getElementById('carouselContainer');
+            // Mantener solo los proyectos ejemplo (primeros 3)
+            const exampleProjects = Array.from(container.children).slice(0, 3);
+            container.innerHTML = '';
+            
+            // Re-agregar proyectos ejemplo
+            exampleProjects.forEach(project => container.appendChild(project));
+            
+            // Agregar proyectos guardados
+            projects.forEach(project => {
+                container.insertAdjacentHTML('beforeend', createProjectCard(project, true));
+            });
+        }
+
+        // Eliminar proyecto
+        function deleteProject(projectId) {
+            if (confirm('¿Estás seguro de que quieres eliminar este proyecto?')) {
+                // Eliminar del array
+                projects = projects.filter(p => p.id !== projectId);
+                saveProjects();
+                
+                // Eliminar del DOM
+                const projectCard = document.querySelector(`[data-project-id="${projectId}"]`);
+                if (projectCard) {
+                    projectCard.style.opacity = '0';
+                    projectCard.style.transform = 'scale(0.8)';
+                    setTimeout(() => {
+                        projectCard.remove();
+                        updateIndicators();
+                        
+                        // Ajustar índice si es necesario
+                        const container = document.getElementById('carouselContainer');
+                        if (currentProjectIndex >= container.children.length) {
+                            currentProjectIndex = Math.max(0, container.children.length - 1);
+                            scrollToProject(currentProjectIndex);
+                        }
+                    }, 300);
+                }
+                
+                alert('¡Proyecto eliminado exitosamente! 🗑️');
+            }
+        }
+
+        // Inicializar indicadores
+        function initCarousel() {
+            loadProjects();
+            updateIndicators();
+            setupScrollListener();
+        }
+
+        // Crear indicadores dinámicamente
+        function updateIndicators() {
+            const container = document.getElementById('carouselContainer');
+            const indicators = document.getElementById('carouselIndicators');
+            const projectCount = container.children.length;
+            
+            indicators.innerHTML = '';
+            
+            for (let i = 0; i < projectCount; i++) {
+                const dot = document.createElement('button');
+                dot.className = 'indicator-dot';
+                if (i === currentProjectIndex) {
+                    dot.classList.add('active');
+                }
+                dot.onclick = () => scrollToProject(i);
+                indicators.appendChild(dot);
+            }
+        }
+
+        // Scroll a proyecto específico
+        function scrollToProject(index) {
+            const container = document.getElementById('carouselContainer');
+            const cards = container.children;
+            
+            if (index >= 0 && index < cards.length) {
+                cards[index].scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'nearest',
+                    inline: 'start'
+                });
+                currentProjectIndex = index;
+                updateActiveIndicator();
+            }
+        }
+
+        // Actualizar indicador activo
+        function updateActiveIndicator() {
+            const dots = document.querySelectorAll('.indicator-dot');
+            dots.forEach((dot, index) => {
+                if (index === currentProjectIndex) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        // Scroll con botones de navegación
+        function scrollCarousel(direction) {
+            const newIndex = currentProjectIndex + direction;
+            const container = document.getElementById('carouselContainer');
+            const maxIndex = container.children.length - 1;
+            
+            if (newIndex >= 0 && newIndex <= maxIndex) {
+                scrollToProject(newIndex);
+            }
+        }
+
+        // Detectar scroll manual
+        function setupScrollListener() {
+            const container = document.getElementById('carouselContainer');
+            let scrollTimeout;
+            
+            container.addEventListener('scroll', () => {
+                clearTimeout(scrollTimeout);
+                scrollTimeout = setTimeout(() => {
+                    const scrollLeft = container.scrollLeft;
+                    const cardWidth = container.children[0].offsetWidth;
+                    const gap = 32; // 2rem
+                    const newIndex = Math.round(scrollLeft / (cardWidth + gap));
+                    
+                    if (newIndex !== currentProjectIndex) {
+                        currentProjectIndex = newIndex;
+                        updateActiveIndicator();
+                    }
+                }, 100);
+            });
+        }
+
+        function toggleMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function openModal() {
+            document.getElementById('projectModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('projectModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+            document.getElementById('projectForm').reset();
+            uploadedImages = [];
+            document.getElementById('imagePreviewContainer').innerHTML = '';
+        }
+
+        function selectIcon(element) {
+            document.querySelectorAll('.icon-option').forEach(icon => {
+                icon.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            selectedIcon = element.dataset.icon;
+        }
+
+        function handleImageUpload(event) {
+            const files = Array.from(event.target.files);
+            
+            if (uploadedImages.length + files.length > 2) {
+                alert('Solo puedes subir hasta 2 imágenes');
+                return;
+            }
+
+            files.forEach(file => {
+                if (uploadedImages.length < 2) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const imageObj = {
+                            src: e.target.result,
+                            caption: ''
+                        };
+                        uploadedImages.push(imageObj);
+                        renderImagePreviews();
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        function renderImagePreviews() {
+            const container = document.getElementById('imagePreviewContainer');
+            container.innerHTML = '';
+
+            uploadedImages.forEach((image, index) => {
+                const previewDiv = document.createElement('div');
+                previewDiv.className = 'image-preview';
+                previewDiv.innerHTML = `
+                    <button class="btn btn-danger remove-image" onclick="removeImage(${index})">✕</button>
+                    <img src="${image.src}" alt="Preview ${index + 1}">
+                    <div class="image-preview-caption">
+                        <input type="text" placeholder="Descripción de la imagen" 
+                               value="${image.caption}" 
+                               onchange="updateCaption(${index}, this.value)">
+                    </div>
+                `;
+                container.appendChild(previewDiv);
+            });
+        }
+
+        function removeImage(index) {
+            uploadedImages.splice(index, 1);
+            renderImagePreviews();
+        }
+
+        function updateCaption(index, caption) {
+            uploadedImages[index].caption = caption;
+        }
+
+        function submitProject() {
+            const name = document.getElementById('projectName').value.trim();
+            const author = document.getElementById('projectAuthor').value.trim();
+            const description = document.getElementById('projectDescription').value.trim();
+
+            if (!name || !author || !description) {
+                alert('Por favor completa los campos obligatorios (*)');
+                return;
+            }
+
+            if (uploadedImages.length === 0) {
+                alert('Por favor agrega al menos 1 imagen del proyecto');
+                return;
+            }
+
+            const badge = document.getElementById('projectBadge').value.trim();
+            const content = document.getElementById('projectContent').value.trim();
+            const email = document.getElementById('projectEmail').value.trim();
+
+            const newProject = {
+                name,
+                author,
+                icon: selectedIcon,
+                badge,
+                description,
+                content,
+                email,
+                images: uploadedImages,
+                id: Date.now() // ID único
+            };
+
+            // Guardar proyecto
+            projects.push(newProject);
+            saveProjects();
+
+            // Agregar al DOM
+            const container = document.getElementById('carouselContainer');
+            container.insertAdjacentHTML('beforeend', createProjectCard(newProject, true));
+
+            closeModal();
+            
+            // Actualizar indicadores y scroll al nuevo proyecto
+            updateIndicators();
+            setTimeout(() => {
+                const newIndex = container.children.length - 1;
+                scrollToProject(newIndex);
+            }, 100);
+
+            alert('¡Proyecto agregado exitosamente! 🎉');
+        }
+
+        function createProjectCard(project, isDeletable = false) {
+            let imagesHTML = '';
+            if (project.images.length > 0) {
+                imagesHTML = `
+                    <div class="project-images">
+                        ${project.images.slice(0, 2).map(img => `
+                            <div class="project-image">
+                                <img src="${img.src}" alt="${img.caption || 'Imagen del proyecto'}">
+                                ${img.caption ? `<div class="image-caption">${img.caption}</div>` : ''}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            let sectionsHTML = '';
+            
+            if (project.content) {
+                sectionsHTML += `
+                    <div class="project-section">
+                        <h4>📋 Información Adicional</h4>
+                        <p>${project.content}</p>
+                    </div>
+                `;
+            }
+
+            let contactHTML = '';
+            if (project.email) {
+                contactHTML = `
+                    <div class="contact-info">
+                        <p><strong>📧 Contacto:</strong> ${project.email}</p>
+                    </div>
+                `;
+            }
+
+            const deleteButton = isDeletable ? `
+                <button class="project-delete-btn" onclick="deleteProject(${project.id})" title="Eliminar proyecto">
+                    ✕
+                </button>
+            ` : '';
+
+            return `
+                <div class="project-card" data-deletable="${isDeletable}" data-project-id="${project.id || ''}">
+                    ${deleteButton}
+                    <div class="project-header">
+                        <div>
+                            <h2>${project.icon} ${project.name}</h2>
+                            <p class="author">${project.author}</p>
+                        </div>
+                        ${project.badge ? `<span class="project-badge">${project.badge}</span>` : ''}
+                    </div>
+
+                    <div class="project-content">
+                        <p><strong>${project.description}</strong></p>
+                        ${sectionsHTML}
+                        ${contactHTML}
+                    </div>
+
+                    ${imagesHTML}
+                </div>
+            `;
+        }
+
+        // Cerrar modal al hacer clic fuera
+        window.onclick = function(event) {
+            const modal = document.getElementById('projectModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Inicializar carrusel al cargar la página
+        window.onload = function() {
+            initCarousel();
+        }
+    </script>
+</body>
+</html>

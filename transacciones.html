@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transacciones - Futuro Circular</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8fdf8;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #2c5530 0%, #4a8c57 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo::before {
+            content: "♻️";
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #FFB300;
+        }
+
+        .user-menu {
+            position: relative;
+        }
+
+        .user-button {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            background: #FFB300;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* INICIO: Estilos para el Menú Desplegable */
+        .user-dropdown {
+            position: absolute;
+            top: 100%; /* Posiciona debajo del botón */
+            right: 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            min-width: 200px;
+            margin-top: 0.5rem;
+            padding: 0.5rem 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .user-dropdown.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .user-dropdown a {
+            display: block;
+            padding: 0.75rem 1rem;
+            text-decoration: none;
+            color: #333;
+            font-size: 0.9rem;
+            transition: background 0.2s ease;
+        }
+
+        .user-dropdown a:hover {
+            background: #f8fdf8;
+            color: #2c5530;
+        }
+        /* FIN: Estilos para el Menú Desplegable */
+
+
+        /* Main Content */
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 1rem;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            color: #2c5530;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* Filters and Actions */
+        .controls-section {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-select {
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: border-color 0.3s ease;
+            min-width: 150px;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: #2c5530;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-input {
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: border-color 0.3s ease;
+            width: 250px;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #2c5530;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .btn-secondary {
+            background: #FFB300;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #FF8F00;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: white;
+            color: #2c5530;
+            border: 2px solid #2c5530;
+        }
+
+        .btn-outline:hover {
+            background: #2c5530;
+            color: white;
+        }
+
+        /* Transactions List */
+        .transactions-list {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        .transaction-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .transaction-table th, .transaction-table td {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .transaction-table th {
+            background: #e8f5e8;
+            color: #2c5530;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .transaction-table tbody tr:hover {
+            background: #f8fdf8;
+            cursor: pointer;
+        }
+
+        .transaction-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Status Badges */
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            text-transform: capitalize;
+        }
+
+        .status-negociando {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-acordada {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status-en_transito {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        .status-completada {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-cancelada {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Detail/Action Buttons in table */
+        .action-button {
+            padding: 0.5rem 1rem;
+            background: #4a8c57;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: background 0.2s ease;
+        }
+
+        .action-button:hover {
+            background: #2c5530;
+        }
+
+        /* Loading and Empty States */
+        .loading, .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #666;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #2c5530;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .empty-title {
+            font-size: 1.5rem;
+            color: #2c5530;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 700px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 1rem;
+        }
+
+        .modal-title {
+            color: #2c5530;
+            font-size: 1.8rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .modal-section {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #f9f9f9;
+        }
+
+        .modal-section h4 {
+            color: #2c5530;
+            margin-bottom: 0.75rem;
+            font-size: 1.2rem;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .detail-item strong {
+            display: block;
+            margin-bottom: 0.2rem;
+            color: #444;
+            font-size: 0.9rem;
+        }
+
+        .detail-item span {
+            color: #666;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+        }
+
+        .modal .btn {
+            flex: 1;
+            max-width: 200px;
+        }
+        
+        /* New Transaction Info Modal */
+        #newTransactionInfoModal .modal-content {
+            max-width: 500px;
+        }
+        
+        #newTransactionInfoModal p {
+            margin-bottom: 1.5rem;
+        }
+
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .main-content {
+                padding: 1rem;
+            }
+
+            .controls-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filters {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .filter-select, .search-input {
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .action-buttons {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .transaction-table {
+                font-size: 0.85rem;
+            }
+
+            .transaction-table th, .transaction-table td {
+                padding: 0.75rem;
+            }
+            
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-actions {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .modal .btn {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <a href="dashboard.html" class="logo">Futuro Circular</a>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="dasbhoarddd.html">Dashboard</a></li>
+                    <li><a href="explorar.html">Explorar</a></li>
+                    <li><a href="mensajes.html">Mensajes</a></li>
+                    <li><a href="transacciones.html" class="active">Transacciones</a></li>
+                    <li><a href="publicar_residuos.html">Publicar</a></li>
+                </ul>
+            </nav>
+
+            <div class="user-menu" id="userMenu">
+                <div class="user-button" onclick="toggleMenu()">
+                    <div class="user-avatar" id="userAvatar">CM</div>
+                    <span id="userName">Mi empresa</span>
+                </div>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="perfil-empresa.html">Configurar Perfil</a>
+                    <a href="index.html">Cerrar Sesión</a>
+                </div>
+            </div>
+            </div>
+    </header>
+
+    <div class="main-content">
+        <div class="page-header">
+            <h1 class="page-title">Historial de Transacciones</h1>
+            <p class="page-subtitle">Gestiona y revisa todas tus transacciones de materiales circulares</p>
+        </div>
+
+        <div class="controls-section">
+            <div class="filters">
+                <select class="filter-select" id="typeFilter">
+                    <option value="">Mostrar todo</option>
+                    <option value="compra">Comprador</option>
+                    <option value="venta">Vendedor</option>
+                </select>
+
+                <select class="filter-select" id="stateFilter">
+                    <option value="">Todos los estados</option>
+                    <option value="negociando">Negociando</option>
+                    <option value="acordada">Acordada</option>
+                    <option value="en_transito">En Tránsito</option>
+                    <option value="completada">Completada</option>
+                    <option value="cancelada">Cancelada</option>
+                </select>
+                
+                <select class="filter-select" id="materialFilter">
+                    <option value="">Todos los materiales</option>
+                </select>
+                
+                <select class="filter-select" id="timeFilter">
+                    <option value="">Todo el tiempo</option>
+                    <option value="week">Esta semana</option>
+                    <option value="month">Este mes</option>
+                    <option value="quarter">Este trimestre</option>
+                    <option value="year">Este año</option>
+                </select>
+            </div>
+
+            <div class="search-box">
+                <input type="text" class="search-input" placeholder="Buscar transacciones..." id="searchInput">
+                <span class="search-icon">🔍</span>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-outline" onclick="exportTransactions()">📊 Exportar</button>
+                <button class="btn btn-secondary" onclick="showNewTransactionInfo()">+ Nueva Transacción</button>
+            </div>
+        </div>
+
+        <div class="transactions-list" id="transactionsList">
+            <div class="loading">
+                <div class="spinner"></div>
+                Cargando transacciones...
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="newTransactionInfoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Iniciar una Nueva Transacción</h3>
+                <button class="close-btn" onclick="closeModal('newTransactionInfoModal')">&times;</button>
+            </div>
+            <p>Para crear una nueva transacción, primero debes haber establecido una conexión (en estado 'Aceptada') con otra empresa a través de la sección **Explorar** o **Mensajes**.</p>
+            <p>Si ya tienes una conexión activa, ve a la conversación de **Mensajes** con esa empresa y utiliza el botón **'Nueva Transacción'** desde el chat.</p>
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="closeModal('newTransactionInfoModal')">Entendido</button>
+                <a href="mensajes.html" class="btn btn-secondary">Ir a Mensajes</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="transactionDetailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Detalle de Transacción #<span id="transactionIdDisplay"></span></h3>
+                <button class="close-btn" onclick="closeModal('transactionDetailModal')">&times;</button>
+            </div>
+            
+            <div class="modal-body" id="transactionModalBody">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    Cargando detalles...
+                </div>
+            </div>
+            
+            <div class="modal-actions" id="transactionModalActions">
+                </div>
+        </div>
+    </div>
+    
+    <script>
+        // API Base URL
+        const API_BASE = '/api';
+        
+        // Global variables
+        let currentTransactions = [];
+        let allMaterials = [];
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserInfo();
+            loadMaterials().then(loadTransactions);
+            setupEventListeners();
+        });
+
+        // Load user info
+        async function loadUserInfo() {
+            try {
+                const response = await fetch(`${API_BASE}/dashboard/get_user_info.php`, {
+                    credentials: 'include'
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    if (result.success) {
+                        updateUserInfo(result.user_info);
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading user info:', error);
+            }
+        }
+
+        // Update user info in header
+        function updateUserInfo(userInfo) {
+            document.getElementById('userName').textContent = userInfo.empresa_nombre;
+            
+            // Create avatar from company name
+            const avatar = userInfo.empresa_nombre.split(' ').map(word => word[0]).join('').substr(0, 2).toUpperCase();
+            document.getElementById('userAvatar').textContent = avatar;
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            document.getElementById('typeFilter').addEventListener('change', filterTransactions);
+            document.getElementById('stateFilter').addEventListener('change', filterTransactions);
+            document.getElementById('materialFilter').addEventListener('change', filterTransactions);
+            document.getElementById('timeFilter').addEventListener('change', filterTransactions);
+            document.getElementById('searchInput').addEventListener('input', filterTransactions);
+        }
+
+        // Load materials and populate filter
+        async function loadMaterials() {
+            try {
+                const response = await fetch(`${API_BASE}/materiales/get_all.php`);
+                const result = await response.json();
+                
+                if (result.success) {
+                    allMaterials = result.categorias.flatMap(cat => 
+                        cat.materiales.map(mat => ({
+                            id: mat.id,
+                            nombre: mat.nombre
+                        }))
+                    );
+                    
+                    const materialFilter = document.getElementById('materialFilter');
+                    allMaterials.forEach(material => {
+                        const option = document.createElement('option');
+                        option.value = material.id;
+                        option.textContent = material.nombre;
+                        materialFilter.appendChild(option);
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading materials:', error);
+            }
+        }
+
+        // Load transactions
+        async function loadTransactions() {
+            try {
+                const response = await fetch(`${API_BASE}/transacciones/get_all.php`, {
+                    credentials: 'include'
+                });
+
+                if (response.status === 401) {
+                    window.location.href = '/index.html';
+                    return;
+                }
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    currentTransactions = result.transacciones;
+                    displayTransactions(currentTransactions);
+                } else {
+                    showError('Error cargando transacciones: ' + result.error);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showError('Error de conexión');
+            }
+        }
+
+        // Filter transactions
+        function filterTransactions() {
+            const type = document.getElementById('typeFilter').value;
+            const state = document.getElementById('stateFilter').value;
+            const materialId = document.getElementById('materialFilter').value;
+            const timeFrame = document.getElementById('timeFilter').value;
+            const search = document.getElementById('searchInput').value.toLowerCase();
+
+            const filtered = currentTransactions.filter(t => {
+                // Type filter
+                const isTypeMatch = !type || t.tipo === type;
+                
+                // State filter
+                const isStateMatch = !state || t.estado === state;
+                
+                // Material filter
+                const isMaterialMatch = !materialId || t.material_id == materialId;
+
+                // Time filter
+                const isTimeMatch = !timeFrame || checkTimeFrame(t.fecha_creacion, timeFrame);
+                
+                // Search filter (by ID, material name, or counterparty)
+                const isSearchMatch = search.length < 3 || 
+                                      String(t.id).includes(search) ||
+                                      t.material_nombre.toLowerCase().includes(search) ||
+                                      t.empresa_contraparte.toLowerCase().includes(search);
+
+                return isTypeMatch && isStateMatch && isMaterialMatch && isTimeMatch && isSearchMatch;
+            });
+
+            displayTransactions(filtered);
+        }
+
+        // Display transactions
+        function displayTransactions(transactions) {
+            const container = document.getElementById('transactionsList');
+            
+            if (transactions.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">🗃️</div>
+                        <div class="empty-title">No hay transacciones</div>
+                        <p>Ajusta los filtros de búsqueda o crea una nueva transacción.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const tableRows = transactions.map(t => `
+                <tr onclick="showTransactionDetailsModal(${t.id})">
+                    <td>#${t.id}</td>
+                    <td>${t.material_nombre}</td>
+                    <td>${t.empresa_contraparte}</td>
+                    <td>${t.tipo === 'compra' ? 'Comprador' : 'Vendedor'}</td>
+                    <td>${t.cantidad} ${t.unidad_medida}</td>
+                    <td>${formatCurrency(t.monto_total)}</td>
+                    <td><span class="status-badge status-${t.estado}">${getStatusText(t.estado)}</span></td>
+                    <td>${formatDate(t.fecha_creacion)}</td>
+                    <td>
+                        <button class="action-button" onclick="event.stopPropagation(); showTransactionDetailsModal(${t.id});">Ver Detalle</button>
+                    </td>
+                </tr>
+            `).join('');
+
+            container.innerHTML = `
+                <table class="transaction-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Material</th>
+                            <th>Contraparte</th>
+                            <th>Rol</th>
+                            <th>Cantidad</th>
+                            <th>Total</th>
+                            <th>Estado</th>
+                            <th>Fecha</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${tableRows}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        // Show transaction details modal
+        async function showTransactionDetailsModal(transactionId) {
+            const modal = document.getElementById('transactionDetailModal');
+            document.getElementById('transactionIdDisplay').textContent = transactionId;
+            const body = document.getElementById('transactionModalBody');
+            const actions = document.getElementById('transactionModalActions');
+            
+            body.innerHTML = `<div class="loading"><div class="spinner"></div>Cargando detalles...</div>`;
+            actions.innerHTML = '';
+            modal.style.display = 'flex';
+
+            try {
+                const response = await fetch(`${API_BASE}/transacciones/get_by_id.php?id=${transactionId}`, {
+                    credentials: 'include'
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    const t = result.transaccion;
+                    
+                    body.innerHTML = `
+                        <div class="modal-section">
+                            <h4 style="margin-top: 0;">Resumen</h4>
+                            <div class="detail-grid">
+                                <div class="detail-item">
+                                    <strong>Estado:</strong>
+                                    <span class="status-badge status-${t.estado}">${getStatusText(t.estado)}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Rol:</strong>
+                                    <span>${t.tipo === 'compra' ? 'Comprador' : 'Vendedor'}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Material:</strong>
+                                    <span>${t.material_nombre}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Contraparte:</strong>
+                                    <span>${t.empresa_contraparte}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modal-section">
+                            <h4>Detalles Financieros</h4>
+                            <div class="detail-grid">
+                                <div class="detail-item">
+                                    <strong>Cantidad:</strong>
+                                    <span>${t.cantidad} ${t.unidad_medida}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Precio Unitario:</strong>
+                                    <span>${formatCurrency(t.precio_unitario)} / ${t.unidad_medida}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Total:</strong>
+                                    <span>${formatCurrency(t.monto_total)}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Fecha de Creación:</strong>
+                                    <span>${formatDate(t.fecha_creacion)}</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        ${t.notas ? `
+                        <div class="modal-section">
+                            <h4>Notas Adicionales</h4>
+                            <p style="color: #666;">${t.notas}</p>
+                        </div>
+                        ` : ''}
+                    `;
+                    
+                    // Dynamic Actions
+                    actions.innerHTML = `
+                        <button class="btn btn-outline" onclick="closeModal('transactionDetailModal')">Cerrar</button>
+                        ${getDynamicActionButtons(t)}
+                    `;
+
+                } else {
+                    body.innerHTML = `<div class="empty-state">Error: ${result.error}</div>`;
+                }
+
+            } catch (error) {
+                console.error('Error:', error);
+                body.innerHTML = `<div class="empty-state">Error de conexión al cargar el detalle.</div>`;
+            }
+        }
+
+        // Helper to determine dynamic action buttons
+        function getDynamicActionButtons(t) {
+            let buttons = '';
+            
+            if (t.estado === 'negociando') {
+                if (t.tipo === 'compra') { // Buyer can propose/cancel
+                    buttons += `<button class="btn btn-secondary" onclick="updateTransactionState(${t.id}, 'acordada')">✔️ Acordar Precio</button>`;
+                } else { // Seller can approve/reject
+                    buttons += `<button class="btn btn-secondary" onclick="updateTransactionState(${t.id}, 'acordada')">✔️ Aprobar</button>`;
+                }
+                buttons += `<button class="btn btn-primary" style="background: #e74c3c;" onclick="updateTransactionState(${t.id}, 'cancelada')">❌ Cancelar</button>`;
+            } else if (t.estado === 'acordada' && t.tipo === 'compra') {
+                 buttons += `<button class="btn btn-secondary" onclick="updateTransactionState(${t.id}, 'en_transito')">📦 Enviar</button>`;
+            } else if (t.estado === 'en_transito' && t.tipo === 'venta') {
+                 buttons += `<button class="btn btn-secondary" onclick="updateTransactionState(${t.id}, 'completada')">🎉 Recibido</button>`;
+            }
+
+            return buttons;
+        }
+
+        // Update transaction state
+        async function updateTransactionState(transactionId, newState) {
+            if (!confirm(`¿Estás seguro de cambiar el estado de la transacción #${transactionId} a '${getStatusText(newState)}'?`)) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}/transacciones/update_state.php`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ id: transactionId, estado: newState })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    alert('Estado de la transacción actualizado exitosamente.');
+                    closeModal('transactionDetailModal');
+                    loadTransactions(); // Reload data
+                } else {
+                    alert('Error al actualizar el estado: ' + result.error);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error de conexión al actualizar el estado.');
+            }
+        }
+
+        // Show info modal about creating new transaction
+        function showNewTransactionInfo() {
+            document.getElementById('newTransactionInfoModal').style.display = 'flex';
+        }
+
+        // Export transactions (Placeholder)
+        function exportTransactions() {
+            alert('Funcionalidad de exportación de datos en desarrollo.');
+        }
+
+        // Utility functions
+        function getStatusText(status) {
+            const statusMap = {
+                'negociando': 'Negociando',
+                'acordada': 'Acordada',
+                'en_transito': 'En Tránsito',
+                'completada': 'Completada',
+                'cancelada': 'Cancelada'
+            };
+            return statusMap[status] || status;
+        }
+
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: '2-digit', day: '2-digit' };
+            return new Date(dateString).toLocaleDateString('es-ES', options);
+        }
+
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('es-MX', {
+                style: 'currency',
+                currency: 'MXN'
+            }).format(amount);
+        }
+        
+        function checkTimeFrame(dateString, timeFrame) {
+            const date = new Date(dateString);
+            const now = new Date();
+            let startOfPeriod;
+
+            switch (timeFrame) {
+                case 'week':
+                    startOfPeriod = new Date(now.setDate(now.getDate() - now.getDay()));
+                    break;
+                case 'month':
+                    startOfPeriod = new Date(now.getFullYear(), now.getMonth(), 1);
+                    break;
+                case 'quarter':
+                    const currentMonth = now.getMonth();
+                    const startMonth = currentMonth - (currentMonth % 3);
+                    startOfPeriod = new Date(now.getFullYear(), startMonth, 1);
+                    break;
+                case 'year':
+                    startOfPeriod = new Date(now.getFullYear(), 0, 1);
+                    break;
+                default:
+                    return true;
+            }
+
+            return date >= startOfPeriod;
+        }
+
+        function showError(message) {
+            const container = document.getElementById('transactionsList');
+            container.innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-icon">❌</div>
+                    <div class="empty-title">Error</div>
+                    <p>${message}</p>
+                </div>
+            `;
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // INICIO: Funciones para el Menú Desplegable
+        function toggleMenu() {
+            document.getElementById('userDropdown').classList.toggle('show');
+        }
+
+        // Close modals and user menu when clicking outside
+        window.addEventListener('click', function(e) {
+            // Close modals when clicking outside the content
+            document.querySelectorAll('.modal').forEach(modal => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+
+            // Close user menu when clicking outside
+            const userMenu = document.getElementById('userMenu');
+            const userDropdown = document.getElementById('userDropdown');
+            
+            if (userMenu && userDropdown && !userMenu.contains(e.target)) {
+                userDropdown.classList.remove('show');
+            }
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                // Close any open modal
+                document.querySelectorAll('.modal').forEach(modal => {
+                    modal.style.display = 'none';
+                });
+                
+                // Close user menu on escape
+                document.getElementById('userDropdown')?.classList.remove('show');
+            }
+        });
+        // FIN: Funciones para el Menú Desplegable
+    </script>
+</body>
+</html>

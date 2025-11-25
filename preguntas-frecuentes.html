@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preguntas Frecuentes - Futuro Circular</title>
+    <meta name="description" content="Encuentra respuestas a las preguntas más frecuentes sobre Futuro Circular">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♻️</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8fdf8;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #2c5530 0%, #4a8c57 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo::before {
+            content: "♻️";
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #FFB300;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: #2c5530;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: #FFB300;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #FF8F00;
+            transform: translateY(-2px);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #3b7642;
+            min-width: 280px;
+            box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+            z-index: 1;
+            padding: 0.5rem 0;
+            border-radius: 5px;
+            top: 100%;
+            left: 0;
+            list-style: none;
+        }
+
+        .dropdown-content a {
+            color: white;
+            padding: 10px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+            white-space: nowrap;
+            font-weight: 400;
+            font-size: 0.95rem;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #2c5530;
+            color: #FFB300;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #2c5530 0%, #4a8c57 50%, #6ba572 100%);
+            color: white;
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="20" cy="20" r="1" fill="rgba(255,255,255,0.05)"/><circle cx="80" cy="30" r="1.5" fill="rgba(255,255,255,0.08)"/></svg>');
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Content Section */
+        .content-section {
+            max-width: 1000px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .faq-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border: 1px solid rgba(44, 85, 48, 0.1);
+        }
+
+        .faq-item {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .faq-question {
+            color: #2c5530;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .question-number {
+            background: #FFB300;
+            color: white;
+            min-width: 35px;
+            height: 35px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .faq-answer {
+            color: #666;
+            line-height: 1.8;
+            padding-left: 2.8rem;
+        }
+
+        .faq-answer p {
+            margin-bottom: 0.8rem;
+        }
+
+        .faq-answer ul {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .faq-answer li {
+            margin-bottom: 0.5rem;
+            color: #666;
+        }
+
+        .faq-answer strong {
+            color: #2c5530;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #f8fdf8, #e8f5e8);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid #4a8c57;
+            margin: 1rem 0;
+        }
+
+        .contact-cta {
+            background: linear-gradient(135deg, #2c5530 0%, #4a8c57 100%);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .contact-cta h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-cta p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a3d1e;
+            color: white;
+            padding: 3rem 2rem 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #FFB300;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #FFB300;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            text-align: center;
+            color: #999;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .faq-container {
+                padding: 2rem 1.5rem;
+            }
+
+            .faq-answer {
+                padding-left: 0;
+            }
+
+            .auth-buttons {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .auth-buttons .btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Futuro Circular</a>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="como-funciona.html">¿Cómo funciona?</a></li>
+                    <li><a href="materiales.html">Materiales</a></li>
+                    <li><a href="circular-economy-carousel (4).html">Proyectos</a></li>
+                    <li class="dropdown">
+                        <a href="#">Biblioteca Ambiental</a>
+                        <ul class="dropdown-content">
+                            <li><a href="economia-circular-info.html#mia">Manifestación de Impacto Ambiental (MIA)</a></li>
+                            <li><a href="economia-circular-info.html#lau">Licencia Ambiental Única (LAU)</a></li>
+                            <li><a href="economia-circular-info.html#coa">Cédula de Operación Anual (COA)</a></li>
+                        </ul>
+                    </li>
+                     <li><a href="economia-circular-info.html">Mision y vision</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="auth-buttons">
+                <a href="#" class="btn btn-outline">Iniciar Sesión</a>
+                <a href="#" class="btn btn-primary">Registrarse</a>
+            </div>
+
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>❓ Preguntas Frecuentes</h1>
+            <p>Respuestas a las dudas más comunes sobre nuestra plataforma de economía circular</p>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="content-section">
+        <div class="faq-container">
+            <!-- FAQ 1 -->
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="question-number">1</span>
+                    <span>¿Qué es Futuro Circular?</span>
+                </div>
+                <div class="faq-answer">
+                    <p><strong>Futuro Circular</strong> es una plataforma digital creada para promover la <strong>economía circular en la región de la Comarca Lagunera</strong>, facilitando el intercambio de residuos de manejo especial, materiales reutilizables y contactos entre empresas, consultores y emprendedores ambientales.</p>
+                </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="question-number">2</span>
+                    <span>¿Quiénes pueden registrarse en la plataforma?</span>
+                </div>
+                <div class="faq-answer">
+                    <p>La plataforma está abierta a:</p>
+                    <ul>
+                        <li>Empresas generadoras de residuos de manejo especial</li>
+                        <li>Empresas que utilicen residuos en su economía circular</li>
+                        <li>Consultores y gestores ambientales</li>
+                        <li>Instituciones educativas e investigadores interesados en la sostenibilidad</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="question-number">3</span>
+                    <span>¿Qué beneficios ofrece registrarse?</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Al registrarte, puedes:</p>
+                    <ul>
+                        <li>Publicar tus residuos o materiales disponibles para intercambio</li>
+                        <li>Contactar con empresas u organizaciones que puedan utilizarlos</li>
+                        <li>Acceder a recursos, guías y contactos profesionales del sector</li>
+                        <li>Difundir tu proyecto, empresa u organización</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="question-number">4</span>
+                    <span>¿Tiene algún costo usar la plataforma?</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Durante la <strong>fase piloto</strong>, el uso de Futuro Circular es completamente <strong>gratuito</strong>.</p>
+                    <p>En futuras etapas, se evaluará la posibilidad de una <strong>membresía</strong> destinada al mantenimiento y mejora continua de la plataforma.</p>
+                </div>
+            </div>
+
+            <!-- FAQ 5 -->
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="question-number">5</span>
+                    <span>¿Qué tipo de residuos se pueden intercambiar?</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Se permiten <strong>residuos de manejo especial</strong> como:</p>
+                    <ul>
+                        <li>Plásticos industriales y de embalaje</li>
+                        <li>Metales</li>
+                        <li>Llantas usadas</li>
+                        <li>Papel, cartón y material de construcción reutilizable</li>
+                        <li>Cada registro es válido para asegurar el cumplimiento de su <strong>normativas ambientales aplicables</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- FAQ 6 -->
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="question-number">6</span>
+                    <span>¿Cómo puedo difundir mi proyecto de economía circular?</span>
+                </div>
+                <div class="faq-answer">
+                    <p>En la pestaña <strong>"proyectos de economía circular"</strong> puedes registrar tu iniciativa llenando un formulario con:</p>
+                    <ul>
+                        <li>Nombre del proyecto</li>
+                        <li>Descripción y testimonio</li>
+                        <li>Fotografías</li>
+                        <li>Datos de contacto</li>
+                    </ul>
+                    <p>Una vez validado, tu proyecto será publicado en el sitio web para que más personas lo conozcan.</p>
+                </div>
+            </div>
+
+            <!-- FAQ 7 -->
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="question-number">7</span>
+                    <span>¿Puedo contactar a otras empresas o proyectos directamente?</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Sí, al ingresar a un proyecto, podrás tener un correo directo a través del botón <strong>"Contactar"</strong> en tu.</p>
+                </div>
+            </div>
+
+            <!-- FAQ 8 -->
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="question-number">8</span>
+                    <span>¿Cómo se asegura la confidencialidad de la información?</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Los datos personales y empresariales proporcionados son utilizados únicamente con fines de vinculación y difusión de proyectos sostenibles.</p>
+                </div>
+            </div>
+
+            <!-- FAQ 9 -->
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="question-number">9</span>
+                    <span>¿Qué significa la economía circular?</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="highlight-box">
+                        <p>La economía circular promueve <strong>reducir, reparar, reutilizar y reciclar</strong> en un uso de mayor tiempo posible, reducir residuos, generar valor y partir de materiales que tradicionalmente se desechan.</p>
+                        <p>En lugar de "usar y tirar", la economía circular promueve <strong>reutilizar, reparar, reciclar y compartir</strong>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ 10 -->
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="question-number">10</span>
+                    <span>¿Cómo puedo participar si no tengo un proyecto pero quiero contribuir?</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Puedes registrarte como <strong>usuario observador</strong> para conocer proyectos y oportunidades.</p>
+                    <p>Únete como:</p>
+                    <ul>
+                        <li><strong>Empresa generadora</strong> de residuos</li>
+                        <li><strong>Empresa receptora</strong> de residuos</li>
+                        <li><strong>Transportista</strong> de residuos</li>
+                    </ul>
+                    <p>También puedes:</p>
+                    <ul>
+                        <li>Ubicar empresas que reciben residuos que puedes generar en tu casa en tu día a día</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact CTA -->
+        <div class="contact-cta">
+            <h3>¿No encontraste tu respuesta?</h3>
+            <p>Contáctanos y con gusto te ayudaremos a resolver tus dudas</p>
+            <a href="contacto.html" class="btn btn-primary">📧 Contactar Soporte</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Futuro Circular</h3>
+                <p>Transformando residuos en oportunidades para un futuro más sustentable.</p>
+                <div style="margin-top: 1rem;">
+                    <strong>📍 Torreón, Coahuila</strong><br>
+                    <strong>📧 contacto@futurocircular.com</strong><br>
+                    <strong>📞 +52 (871) 447-5338</strong>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Plataforma</h3>
+                <a href="index.html#como-funciona">Cómo Funciona</a>
+                <a href="index.html#beneficios">Beneficios</a>
+                <a href="#">Registrarse</a>
+                <a href="#">Iniciar Sesión</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Soporte</h3>
+                <a href="preguntas-frecuentes.html">Preguntas Frecuentes</a>
+                <a href="contacto.html">Contacto</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <a href="terminos-condiciones.html">Términos de Servicio</a>
+                <a href="#">Política de Privacidad</a>
+                <a href="#">Cookies</a>
+                <a href="#">Transparencia</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Futuro Circular. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

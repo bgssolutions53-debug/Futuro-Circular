@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Futuro Circular</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f8fdf8 0%, #e8f5e8 100%);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #2c5530 0%, #4a8c57 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo::before {
+            content: "♻️";
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #FFB300;
+        }
+        .dropdown {
+        position: relative; 
+        display: inline-block;
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        background-color: #4a8c57;
+        min-width: 250px;
+        box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+        z-index: 1001; 
+        padding: 0.5rem 0;
+        border-radius: 0 0 5px 5px; 
+        list-style: none;
+        top: 100%; 
+        left: 0;
+    }
+
+    .dropdown-content li {
+        padding: 0; 
+    }
+    
+    .dropdown-content a {
+        color: white;
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block; 
+        text-align: left;
+        font-weight: 400; 
+    }
+
+    .dropdown-content a:hover {
+        background-color: #2c5530; 
+        color: #FFB300;
+    }
+
+    .dropdown:hover .dropdown-content {
+        display: block; 
+    }
+    .dropdown:hover > a {
+        color: #FFB300; 
+    }
+
+        .register-link {
+            color: #FFB300;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .register-link:hover {
+            color: white;
+        }
+
+        /* Main Container */
+        .main-container {
+            margin-top: 100px;
+            padding: 2rem 0;
+            min-height: calc(100vh - 100px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            width: 100%;
+        }
+
+        /* Login Grid */
+        .login-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        /* Welcome Panel */
+        .welcome-panel {
+            background: linear-gradient(135deg, #2c5530 0%, #4a8c57 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .welcome-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -50px;
+            width: 150px;
+            height: 100%;
+            background: rgba(255,255,255,0.1);
+            transform: skew(-20deg);
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .welcome-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .welcome-panel h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .welcome-panel p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .feature-list {
+            margin-bottom: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .feature-icon {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+        }
+
+        /* Login Form */
+        .login-form {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .form-header h2 {
+            color: #2c5530;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-header p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2c5530;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #2c5530;
+            transform: scale(1.02);
+        }
+
+        .password-container {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+        }
+
+        .checkbox-group label {
+            margin-bottom: 0;
+            font-weight: normal;
+            font-size: 0.9rem;
+        }
+
+        .forgot-password {
+            color: #FFB300;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .forgot-password:hover {
+            color: #FF8F00;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: #2c5530;
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: #1a3d1e;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #FFB300;
+            color: white;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .btn-secondary:hover {
+            background: #FF8F00;
+            transform: translateY(-2px);
+        }
+
+        /* Social Login */
+        .social-login {
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .social-divider {
+            position: relative;
+            margin: 2rem 0;
+            text-align: center;
+            color: #666;
+        }
+
+        .social-divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #e0e0e0;
+        }
+
+        .social-divider span {
+            background: white;
+            padding: 0 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .social-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-btn {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+
+        .social-btn:hover {
+            border-color: #2c5530;
+            transform: translateY(-2px);
+        }
+
+        .social-btn.google {
+            color: #db4437;
+        }
+
+        .social-btn.microsoft {
+            color: #0078d4;
+        }
+
+        /* Register Prompt */
+        .register-prompt {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .register-prompt p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .register-prompt a {
+            color: #FFB300;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .register-prompt a:hover {
+            color: #FF8F00;
+        }
+
+        /* Success/Error Messages */
+        .message {
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            text-align: center;
+            display: none;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Loading */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .spinner {
+            width: 30px;
+            height: 30px;
+            border: 3px solid #e0e0e0;
+            border-top: 3px solid #2c5530;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .login-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .welcome-panel {
+                order: 2;
+            }
+
+            .login-form {
+                order: 1;
+            }
+
+            .social-buttons {
+                flex-direction: column;
+            }
+
+            .form-options {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* Floating elements */
+        .floating-icon {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .floating-icon:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+        .floating-icon:nth-child(2) { top: 60%; right: 15%; animation-delay: 2s; }
+        .floating-icon:nth-child(3) { bottom: 20%; left: 20%; animation-delay: 4s; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Futuro Circular</a>
+           <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="como-funciona.html">¿Cómo funciona?</a></li>
+                    <li><a href="materiales.html" class="active">Materiales</a></li>
+                     <li><a href="circular-economy-carousel (4).html">Proyectos</a></li>
+                    <li class="dropdown">
+        <a href="#">Biblioteca Ambiental</a>
+        <ul class="dropdown-content">
+           <li><a href="economia-circular-info.html#mia">Manifestación de Impacto Ambiental (MIA)</a></li>
+           <li><a href="economia-circular-info.html#lau">Licencia Ambiental Única (LAU)</a></li>
+           <li><a href="economia-circular-info.html#coa">Cédula de Operación Anual (COA)</a></li>
+        </ul>
+    </li>
+                     <li><a href="economia-circular-info.html">Mision y vision</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+            <div>
+                <a href="registro.html" class="register-link">¿No tienes cuenta? Regístrate</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <div class="floating-icon">♻️</div>
+        <div class="floating-icon">🌱</div>
+        <div class="floating-icon">🌍</div>
+        
+        <div class="container">
+            <div class="login-grid">
+                <!-- Welcome Panel -->
+                <div class="welcome-panel animate-fade-in">
+                    <div class="welcome-content">
+                        <div class="welcome-icon">🎯</div>
+                        <h2>¡Bienvenido de Vuelta!</h2>
+                        <p>Accede a tu cuenta y continúa transformando residuos en oportunidades de negocio sostenibles.</p>
+
+                        <div class="feature-list">
+                            <div class="feature-item">
+                                <div class="feature-icon">📊</div>
+                                <div>
+                                    <strong>Dashboard Personalizado</strong><br>
+                                    Monitorea tus conexiones y estadísticas
+                                </div>
+                            </div>
+
+                            <div class="feature-item">
+                                <div class="feature-icon">🤝</div>
+                                <div>
+                                    <strong>Nuevas Oportunidades</strong><br>
+                                    Encuentra empresas compatibles diariamente
+                                </div>
+                            </div>
+
+                            <div class="feature-item">
+                                <div class="feature-icon">💰</div>
+                                <div>
+                                    <strong>Maximiza Ganancias</strong><br>
+                                    Convierte tus residuos en ingresos
+                                </div>
+                            </div>
+
+                            <div class="feature-item">
+                                <div class="feature-icon">🌱</div>
+                                <div>
+                                    <strong>Impacto Ambiental</strong><br>
+                                    Rastrea tu contribución al planeta
+                                </div>
+                            </div>
+                        </div>
+
+                        <p style="opacity: 0.8; font-size: 0.9rem;">
+                            Únete a más de 500 empresas que ya están transformando la economía circular en México
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Login Form -->
+                <div class="login-form animate-fade-in">
+                    <div class="form-header">
+                        <h2>Iniciar Sesión</h2>
+                        <p>Accede a tu cuenta empresarial</p>
+                    </div>
+
+                    <div class="message" id="messageDiv"></div>
+                    <div class="loading" id="loadingDiv">
+                        <div class="spinner"></div>
+                        <p>Iniciando sesión...</p>
+                    </div>
+
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" placeholder="empresa@ejemplo.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Contraseña *</label>
+                            <div class="password-container">
+                                <input type="password" id="password" name="password" placeholder="••••••••" required>
+                                <button type="button" class="password-toggle" onclick="togglePassword()">👁️</button>
+                            </div>
+                        </div>
+
+                        <div class="form-options">
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="remember" name="remember">
+                                <label for="remember">Recordarme</label>
+                            </div>
+                            <a href="login_recuperacion (3).html" class="forgot-password">¿Olvidaste tu contraseña?</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+                    </form>
+
+                    <!-- Social Login -->
+                    <div class="social-login">
+                        <div class="social-divider">
+                            <span>O continúa con</span>
+                        </div>
+
+                        <div class="social-buttons">
+                            <button class="social-btn google" onclick="loginWithGoogle()">
+                                <span>🔍</span>
+                                Google
+                            </button>
+                            <button class="social-btn microsoft" onclick="loginWithMicrosoft()">
+                                <span>🏢</span>
+                                Microsoft
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Register Prompt -->
+                    <div class="register-prompt">
+                        <p>¿No tienes una cuenta?</p>
+                        <a href="registro.html" class="btn btn-secondary">Crear Cuenta Empresarial</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Form submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Basic validation
+            if (!email || !password) {
+                showMessage('error', 'Por favor completa todos los campos.');
+                return;
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showMessage('error', 'Por favor ingresa un email válido.');
+                return;
+            }
+            
+            // Show loading
+            document.getElementById('loadingDiv').style.display = 'block';
+            
+            // Simulate login process
+            setTimeout(() => {
+                document.getElementById('loadingDiv').style.display = 'none';
+                
+                // Simulate successful login
+                if (email && password.length >= 6) {
+                    showMessage('success', '¡Bienvenido! Redirigiendo a tu dashboard...');
+                    
+                    // In a real application, you would redirect to the dashboard
+                    setTimeout(() => {
+                        // window.location.href = 'dashboard.html';
+                        alert('¡Login exitoso! En una aplicación real, serías redirigido al dashboard.');
+                    }, 2000);
+                } else {
+                    showMessage('error', 'Credenciales incorrectas. Verifica tu email y contraseña.');
+                }
+            }, 2000);
+        });
+
+        function showMessage(type, message) {
+            const messageDiv = document.getElementById('messageDiv');
+            messageDiv.className = `message ${type}`;
+            messageDiv.textContent = message;
+            messageDiv.style.display = 'block';
+            
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        // Password toggle
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const toggleBtn = document.querySelector('.password-toggle');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleBtn.textContent = '🙈';
+            } else {
+                passwordInput.type = 'password';
+                toggleBtn.textContent = '👁️';
+            }
+        }
+
+        // Social login functions
+        function loginWithGoogle() {
+            alert('Función de Google OAuth en desarrollo. En una aplicación real, se integraría con Google Sign-In.');
+        }
+
+        function loginWithMicrosoft() {
+            alert('Función de Microsoft OAuth en desarrollo. En una aplicación real, se integraría con Microsoft Identity Platform.');
+        };
+
+        // Real-time validation
+        document.querySelectorAll('input').forEach(field => {
+            field.addEventListener('blur', function() {
+                if (this.hasAttribute('required') && !this.value.trim()) {
+                    this.style.borderColor = '#f44336';
+                } else {
+                    this.style.borderColor = '#e0e0e0';
+                }
+            });
+
+            field.addEventListener('input', function() {
+                if (this.style.borderColor === 'rgb(244, 67, 54)') {
+                    this.style.borderColor = '#e0e0e0';
+                }
+            });
+        });
+
+        // Smooth animations
+        document.querySelectorAll('input').forEach(field => {
+            field.addEventListener('focus', function() {
+                this.style.transform = 'scale(1.02)';
+            });
+            
+            field.addEventListener('blur', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+
+        // Auto-focus on email field
+        window.addEventListener('load', function() {
+            document.getElementById('email').focus();
+        });
+    </script>
+</body>
+</html>

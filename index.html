@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futuro Circular - Plataforma de Intercambio Sustentable</title>
+    <meta name="description" content="Conecta empresas para intercambiar materiales reciclables y residuos. Transforma desechos en oportunidades de negocio.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♻</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8fdf8;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c5530 0%, #4a8c57 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo::before {
+            content: "♻";
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #FFB300;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: #2c5530;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: #FFB300;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #FF8F00;
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #2c5530 0%, #4a8c57 50%, #6ba572 100%);
+            color: white;
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="20" cy="20" r="1" fill="rgba(255,255,255,0.05)"/><circle cx="80" cy="30" r="1.5" fill="rgba(255,255,255,0.08)"/></svg>');
+        }
+        
+       
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        .cartoon-wrapper {
+            position: absolute;
+            top: 10px; /* CAMBIADO: Antes era bottom: -20px. Ahora usa top para posicionarse en la nueva sección. */
+            right: 50px; 
+            transform: none; 
+            z-index: 100;
+        }
+
+        .cartoon-wrapper img {
+            width: 220px;
+            height: auto;
+            display: block;
+        }   
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, #fff, #FFB300);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .btn-cta {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* --- ESTILOS CALCULADORA --- */
+        .hero-calculator {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 3rem auto 0;
+            max-width: 1000px;
+            display: flex;
+            flex-direction: row;
+            align-items: stretch;
+            gap: 2rem;
+            text-align: left;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .calc-content {
+            flex: 1.2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .calc-content h3 {
+            color: #FFB300;
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .calc-breakdown {
+            background: rgba(0,0,0,0.2);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+   
+        .calc-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .calc-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .calc-row.total {
+            font-weight: bold;
+            color: #FFB300;
+            font-size: 1.1rem;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            padding-top: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .calc-source-link {
+            font-size: 0.8rem;
+            color: #d1e7dd;
+            text-decoration: underline;
+            margin-top: 0.5rem;
+            display: inline-block;
+        }
+        .calc-source-link:hover { color: white; }
+
+        .calc-input-area {
+            flex: 1;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .calc-input-group label {
+            display: block;
+            color: #2c5530;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .calc-input-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #333;
+            font-weight: bold;
+        }
+        
+        .calc-input-group input:focus {
+            outline: none;
+            border-color: #FFB300;
+        }
+
+        .calc-result {
+            background: #2c5530;
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .calc-result-label { font-size: 0.9rem; opacity: 0.9; display: block; margin-bottom: 0.2rem;}
+        .calc-result-value { font-size: 1.8rem; font-weight: bold; color: #FFB300; display: block; }
+        .calc-result-sub { font-size: 0.75rem; opacity: 0.8; font-style: italic; }
+
+        /* --- FIN ESTILOS CALCULADORA --- */
+
+        .features {
+            padding: 5rem 2rem;
+            background: white;
+            position: relative; /* AÑADIDO: Necesario para que .cartoon-wrapper se posicione respecto a esta sección. */
+        }
+
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #2c5530;
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: #f8fdf8;
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(44, 85, 48, 0.1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            color: #2c5530;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .how-it-works {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #f8fdf8 0%, #e8f5e8 100%);
+        }
+
+        .how-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .step-number {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #FFB300, #FF8F00);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .step-icon {
+            font-size: 2.5rem;
+            margin: 1rem 0;
+        }
+
+        .benefits {
+            padding: 5rem 2rem;
+            background: white;
+        }
+
+        .benefits-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .benefits-content h2 {
+            font-size: 2.5rem;
+            color: #2c5530;
+            margin-bottom: 1.5rem;
+        }
+
+        .benefits-list {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .benefits-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .benefit-icon {
+            background: #e8f5e8;
+            color: #2c5530;
+            padding: 0.5rem;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .benefits-visual {
+            background: linear-gradient(135deg, #e8f5e8, #d4f0d4);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .impact-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .impact-stat {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .impact-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2c5530;
+        }
+
+        .impact-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #2c5530 0%, #4a8c57 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .cta-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none; 
+            position: absolute;
+            background-color: #3b7642; 
+            min-width: 280px;
+            box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+            z-index: 1;
+            padding: 0.5rem 0;
+            border-radius: 5px;
+            top: 100%; 
+            left: 0;
+            list-style: none; 
+        }
+
+        .dropdown-content a {
+            color: white; 
+            padding: 10px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+            white-space: nowrap;
+            font-weight: 400; 
+            font-size: 0.95rem;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #2c5530; 
+            color: #FFB300;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block; 
+        }
+
+        .footer {
+            background: #1a3d1e;
+            color: white;
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #FFB300;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #FFB300;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            text-align: center;
+            color: #999;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-calculator {
+                flex-direction: column;
+                text-align: center;
+                gap: 1.5rem;
+            }
+            .calc-content { text-align: center; }
+            .calc-breakdown { text-align: left; }
+            .calc-input-area { width: 100%; }
+
+            .benefits-container {
+                grid-template-columns: 1fr;
+            }
+
+            .auth-buttons {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .auth-buttons .btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .cartoon-wrapper {
+                right: 20px;
+            }
+            
+            .cartoon-wrapper img {
+                width: 180px; 
+                /* bottom: -10px; */ 
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            color: #2c5530;
+            font-size: 1.5rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2c5530;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #2c5530;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .alert {
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <a href="#" class="logo">Futuro Circular</a>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="como-funciona.html">Cómo Funciona</a></li>
+                    <li><a href="materiales.html">Materiales</a></li>
+                    <li><a href="circular-economy-carousel (4).html">Proyectos</a></li>
+                    <li class="dropdown">
+                        <a href="#">Biblioteca Ambiental</a>
+                        <ul class="dropdown-content">
+                            <li><a href="economia-circular-info.html#mia">Manifestación de Impacto Ambiental (MIA)</a></li>
+                            <li><a href="economia-circular-info.html#lau">Licencia Ambiental Única (LAU)</a></li>
+                            <li><a href="economia-circular-info.html#coa">Cédula de Operación Anual (COA)</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="economia-circular-info.html">Mision y vision</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="auth-buttons">
+                <a href="#" class="btn btn-outline" onclick="showLoginModal()">Iniciar Sesión</a>
+                <a href="#" class="btn btn-primary" onclick="showRegisterModal()">Registrarse</a>
+            </div>
+
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        </div>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="hero-content fade-in-up">
+            <h1>Transforma Residuos en Oportunidades</h1>
+            <p>Conecta tu empresa con otras organizaciones para intercambiar materiales reciclables. 
+               Reduce costos, genera ingresos y contribuye a un futuro más sustentable.</p>
+            
+            <div class="cta-buttons">
+                <a href="#" class="btn btn-primary btn-cta" onclick="showRegisterModal()">
+                    🚀 Comenzar Ahora
+                </a>
+                <a href="#como-funciona" class="btn btn-outline btn-cta">
+                    📹 Ver Cómo Funciona
+                </a>
+            </div>
+
+            <div class="hero-calculator">
+                <div class="calc-content">
+                    <h3>Calculadora de Costos de Manejo Convencional</h3>
+                    <div class="calc-breakdown">
+                        <p style="margin-bottom:0.5rem; font-size:0.8rem; opacity:0.8;">DATOS BASE (MUNICIPIO DE TORREÓN / PASA 2021):</p>
+                        <div class="calc-row">
+                            <span>Traslado al relleno sanitario:</span>
+                            <strong>$611.70 / Ton</strong>
+                        </div>
+                        <div class="calc-row">
+                            <span>Disposición Final:</span>
+                            <strong>$208.56 / Ton</strong>
+                        </div>
+                        <div class="calc-row total">
+                            <span>COSTO TOTAL POR TONELADA:</span>
+                            <strong>$820.26 MXN</strong>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.9rem; margin: 0;">Estos valores están predefinidos. Ingresa tus toneladas para ver el costo anual.</p>
+                    <a href="https://laplazapublica.com/aumenta-torreon-pago-a-pasa-por-recoleccion-de-basura/" target="_blank" class="calc-source-link">Fuente: La Plaza Pública (Ver artículo original)</a>
+                </div>
+                
+                <div class="calc-input-area">
+                    <div class="calc-input-group">
+                        <label for="tonsInput">Toneladas generadas al año (T):</label>
+                        <input type="number" id="tonsInput" placeholder="Ej. 100" min="0" step="0.01">
+                    </div>
+                    <div class="calc-result">
+                        <span class="calc-result-label">Costo Total Anual con Manejo Convencional:</span>
+                        <span class="calc-result-value" id="annualCostResult">$0.00 MXN</span>
+                        <span class="calc-result-sub">(Calculado automáticamente: Toneladas × $820.26)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </section>
+
+    <section class="features">
+        <div class="cartoon-wrapper">
+            <img src="public/mona-inicio.png" alt="Personaje de cartoon sentado en el borde">
+        </div>
+        
+        <div class="features-container">
+            <div class="section-title">
+                <h2>¿Por qué elegir Futuro Circular?</h2>
+                <p>Nuestra plataforma facilita conexiones inteligentes entre empresas para maximizar el valor de los materiales reciclables</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Matching Inteligente</h3>
+                    <p>Algoritmo avanzado que conecta empresas basándose en ubicación, materiales y necesidades específicas.</p>
+                </div>
+
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">💰</div>
+                    <h3>Genera Ingresos</h3>
+                    <p>Convierte tus residuos en una fuente de ingresos vendiendo materiales a empresas que los necesitan.</p>
+                </div>
+
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">📊</div>
+                    <h3>Dashboard Completo</h3>
+                    <p>Gestiona todas tus transacciones, conexiones y estadísticas desde un panel intuitivo y completo.</p>
+                </div>
+
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Transacciones Seguras</h3>
+                    <p>Sistema de verificación de empresas y seguimiento de transacciones para garantizar confianza mutua.</p>
+                </div>
+
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Impacto Ambiental</h3>
+                    <p>Mide y visualiza tu contribución al medio ambiente con métricas de CO₂ evitado y residuos reducidos.</p>
+                </div>
+
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">📱</div>
+                    <h3>Fácil de Usar</h3>
+                    <p>Interfaz intuitiva diseñada para que cualquier empresa pueda comenzar a intercambiar materiales rápidamente.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works" id="como-funciona">
+        <div class="how-container">
+            <div class="section-title">
+                <h2>Cómo Funciona</h2>
+                <p>En solo 4 pasos simples puedes comenzar a transformar tus residuos en oportunidades</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card fade-in-up">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">📝</div>
+                    <h3>Regístrate</h3>
+                    <p>Crea tu perfil empresarial y especifica qué materiales generas o necesitas.</p>
+                </div>
+
+                <div class="step-card fade-in-up">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">🔍</div>
+                    <h3>Encuentra Matches</h3>
+                    <p>Nuestro algoritmo identifica empresas compatibles en tu área geográfica.</p>
+                </div>
+
+                <div class="step-card fade-in-up">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">💬</div>
+                    <h3>Conecta y Negocia</h3>
+                    <p>Inicia conversaciones, negocia precios y acuerda términos de intercambio.</p>
+                </div>
+
+                <div class="step-card fade-in-up">
+                    <div class="step-number">4</div>
+                    <div class="step-icon">🚚</div>
+                    <h3>Intercambia</h3>
+                    <p>Coordina la logística y completa la transacción de manera segura.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="benefits" id="beneficios">
+        <div class="benefits-container">
+            <div class="benefits-content">
+                <h2>Beneficios Reales para tu Empresa</h2>
+                <p>Únete a la economía circular y experimenta beneficios tangibles desde el primer día.</p>
+                
+                <ul class="benefits-list">
+                    <li>
+                        <div class="benefit-icon">💰</div>
+                        <div>
+                            <strong>Reduce Costos Operativos</strong><br>
+                            Elimina gastos de disposición de residuos y encuentra materias primas más baratas.
+                        </div>
+                    </li>
+                    <li>
+                        <div class="benefit-icon">🌱</div>
+                        <div>
+                            <strong>Mejora tu Imagen Corporativa</strong><br>
+                            Demuestra compromiso ambiental y atrae clientes conscientes del medio ambiente.
+                        </div>
+                    </li>
+                    <li>
+                        <div class="benefit-icon">📈</div>
+                        <div>
+                            <strong>Nuevas Fuentes de Ingresos</strong><br>
+                            Convierte residuos en ingresos adicionales para tu empresa.
+                        </div>
+                    </li>
+                    <li>
+                        <div class="benefit-icon">🤝</div>
+                        <div>
+                            <strong>Red de Contactos</strong><br>
+                            Construye relaciones comerciales duraderas con otras empresas.
+                        </div>
+                    </li>
+                </ul>
+
+                <a href="#" class="btn btn-primary" onclick="showRegisterModal()">
+                    Comenzar Ahora
+                </a>
+            </div>
+
+            <div class="benefits-visual">
+                <h3 style="color: #2c5530; margin-bottom: 2rem;">Impacto Real</h3>
+                <h4 style="color: #2c5530; margin-bottom: 2rem;">Contribuye a fortalecer la red de economía circular en la Comarca Lagunera</h4>
+                <h4 style="color: #2c5530; margin-bottom: 2rem;">Conoce de proyectos de Economía circular en la región</h4>
+                <h4 style="color: #2c5530; margin-bottom: 2rem;">Crea tu red de intercambio de residuos industriales de manejo especial</h4>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="cta-container">
+            <h2>¿Listo para Comenzar?</h2>
+            <p>Únete a cientos de empresas que ya están transformando sus residuos en oportunidades de negocio.</p>
+            <a href="#" class="btn btn-primary btn-cta" onclick="showRegisterModal()">
+                Registrar mi Empresa Gratis
+            </a>
+        </div>
+    </section>
+
+    <footer class="footer" id="contacto">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Futuro Circular</h3>
+                <p>Transformando residuos en oportunidades para un futuro más sustentable.</p>
+                <div style="margin-top: 1rem;">
+                    <strong>📍 Torreón, Coahuila</strong><br>
+                    <strong>📧 contacto@futurocircular.com</strong><br>
+                    <strong>📞 +52 (871) 447-5338 </strong>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Plataforma</h3>
+                <a href="#como-funciona">Cómo Funciona</a>
+                <a href="#beneficios">Beneficios</a>
+                <a href="#" onclick="showRegisterModal()">Registrarse</a>
+                <a href="#" onclick="showLoginModal()">Iniciar Sesión</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Soporte</h3>
+                <a href="preguntas-frecuentes.html">Preguntas Frecuentes</a>
+                <a href="#">Contacto</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <a href="terminos-condiciones.html">Términos de Servicio</a>
+                <a href="#">Política de Privacidad</a>
+                <a href="#">Cookies</a>
+                <a href="#">Transparencia</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Futuro Circular. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Iniciar Sesión</h3>
+                <button class="close-btn" onclick="closeModal('loginModal')">&times;</button>
+            </div>
+            <div id="loginAlert"></div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Contraseña</label>
+                    <input type="password" id="loginPassword" name="password" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" style="flex: 1;" onclick="closeModal('loginModal')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Iniciar Sesión</button>
+                </div>
+            </form>
+            <div style="text-align: center; margin-top: 1rem;">
+                <p>¿No tienes cuenta? <a href="#" onclick="closeModal('loginModal'); showRegisterModal();" style="color: #2c5530; font-weight: 600;">Regístrate aquí</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Registrar Empresa</h3>
+                <button class="close-btn" onclick="closeModal('registerModal')">&times;</button>
+            </div>
+            <div id="registerAlert"></div>
+            <form id="registerForm">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="apellido">Apellido</label>
+                        <input type="text" id="apellido" name="apellido" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="telefono">Teléfono</label>
+                    <input type="tel" id="telefono" name="telefono">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" name="password" required minlength="6">
+                </div>
+                
+                <div class="form-group">
+                    <label for="empresaNombre">Nombre de la Empresa</label>
+                    <input type="text" id="empresaNombre" name="empresaNombre" required>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label for="rfc">RFC</label>
+                        <input type="text" id="rfc" name="rfc" required maxlength="13">
+                    </div>
+                    <div class="form-group">
+                        <label for="sector">Sector</label>
+                        <select id="sector" name="sector" required>
+                            <option value="">Seleccionar</option>
+                            <option value="manufactura">Manufactura</option>
+                            <option value="construccion">Construcción</option>
+                            <option value="alimentario">Alimentario</option>
+                            <option value="textil">Textil</option>
+                            <option value="automotriz">Automotriz</option>
+                            <option value="electronico">Electrónico</option>
+                            <option value="quimico">Químico</option>
+                            <option value="maderero">Maderero</option>
+                            <option value="otros">Otros</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="direccion">Dirección</label>
+                    <input type="text" id="direccion" name="direccion" required>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label for="ciudad">Ciudad</label>
+                        <input type="text" id="ciudad" name="ciudad" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="estado">Estado</label>
+                        <select id="estado" name="estado" required>
+                            <option value="">Seleccionar</option>
+                            <option value="Durango">Durango</option>
+                            <option value="Coahuila">Coahuila</option>
+                            <option value="Chihuahua">Chihuahua</option>
+                            <option value="Zacatecas">Zacatecas</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label for="empleados">Número de Empleados</label>
+                        <select id="empleados" name="empleados" required>
+                            <option value="">Seleccionar</option>
+                            <option value="1-10">1-10</option>
+                            <option value="11-50">11-50</option>
+                            <option value="51-200">51-200</option>
+                            <option value="201-500">201-500</option>
+                            <option value="500+">500+</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="tipoEmpresa">Tipo de Empresa</label>
+                        <select id="tipoEmpresa" name="tipoEmpresa" required>
+                            <option value="">Seleccionar</option>
+                            <option value="generador">Generador de Residuos</option>
+                            <option value="reciclador">Reciclador/Comprador</option>
+                            <option value="ambos">Ambos</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="descripcion">Descripción de la Empresa</label>
+                    <textarea id="descripcion" name="descripcion" rows="3" placeholder="Breve descripción de tu empresa y actividades"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Materiales que Manejas</label>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.5rem; margin-top: 0.5rem;">
+                        <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: normal;">
+                            <input type="checkbox" name="materiales" value="Serrín"> Serrín
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: normal;">
+                            <input type="checkbox" name="materiales" value="Viruta"> Viruta
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: normal;">
+                            <input type="checkbox" name="materiales" value="Tarimas"> Tarimas
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: normal;">
+                            <input type="checkbox" name="materiales" value="Plástico PET"> Plástico PET
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: normal;">
+                            <input type="checkbox" name="materiales" value="Contenedores"> Contenedores
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: normal;">
+                            <input type="checkbox" name="materiales" value="Chatarra"> Chatarra
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: normal;">
+                            <input type="checkbox" name="materiales" value="Cartón"> Cartón
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: normal;">
+                            <input type="checkbox" name="materiales" value="Textiles"> Textiles
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: normal;">
+                            <input type="checkbox" name="materiales" value="Poliestireno"> Poliestireno
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" style="flex: 1;" onclick="closeModal('registerModal')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Registrar Empresa</button>
+                </div>
+            </form>
+            <div style="text-align: center; margin-top: 1rem;">
+                <p>¿Ya tienes cuenta? <a href="#" onclick="closeModal('registerModal'); showLoginModal();" style="color: #2c5530; font-weight: 600;">Inicia sesión aquí</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var API_BASE = '/api';
+
+        // --- CONSTANTES CALCULADORA ---
+        var COSTO_TRASLADO = 611.70;
+        var COSTO_DISPOSICION = 208.56;
+        var COSTO_TOTAL_UNITARIO = COSTO_TRASLADO + COSTO_DISPOSICION; // 820.26
+
+        function initCalculator() {
+            var tonsInput = document.getElementById('tonsInput');
+            var annualResultDisplay = document.getElementById('annualCostResult');
+
+            if (!tonsInput || !annualResultDisplay) {
+                return;
+            }
+
+            tonsInput.addEventListener('input', function () {
+                var tons = parseFloat(tonsInput.value);
+
+                if (!isNaN(tons) && tons > 0) {
+                    var totalAnual = tons * COSTO_TOTAL_UNITARIO;
+
+                    try {
+                        annualResultDisplay.textContent = new Intl.NumberFormat('es-MX', {
+                            style: 'currency',
+                            currency: 'MXN'
+                        }).format(totalAnual) + ' MXN';
+                    } catch (e) {
+                        // Por si Intl falla en algún navegador raro
+                        annualResultDisplay.textContent = '$' + totalAnual.toFixed(2) + ' MXN';
+                    }
+
+                    annualResultDisplay.style.color = '#FFB300';
+                } else {
+                    annualResultDisplay.textContent = '$0.00 MXN';
+                    annualResultDisplay.style.color = '#FFB300';
+                }
+            });
+        }
+        // --- FIN CALCULADORA ---
+
+        function showLoginModal() {
+            document.getElementById('loginModal').style.display = 'flex';
+            document.getElementById('loginAlert').innerHTML = '';
+        }
+
+        function showRegisterModal() {
+            document.getElementById('registerModal').style.display = 'flex';
+            document.getElementById('registerAlert').innerHTML = '';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        window.addEventListener('click', function(e) {
+            if (e.target.classList && e.target.classList.contains('modal')) {
+                e.target.style.display = 'none';
+            }
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            var formData = new FormData(this);
+            var data = {};
+            formData.forEach(function(value, key) {
+                data[key] = value;
+            });
+            
+            fetch(API_BASE + '/auth/login.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'include',
+                body: JSON.stringify(data)
+            })
+            .then(function(response) {
+                return response.json().catch(function() {
+                    throw new Error('JSON inválido');
+                });
+            })
+            .then(function(result) {
+                if (result.success) {
+                    showAlert('loginAlert', 'Inicio de sesión exitoso. Redirigiendo...', 'success');
+                    setTimeout(function() {
+                        window.location.href = result.redirect || '/dashboard.html';
+                    }, 1500);
+                } else {
+                    showAlert('loginAlert', result.error || 'Error en el inicio de sesión', 'error');
+                }
+            })
+            .catch(function(error) {
+                console.error('Error:', error);
+                showAlert('loginAlert', 'Error de conexión. Intenta nuevamente.', 'error');
+            });
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            var formData = new FormData(this);
+            var data = {};
+            formData.forEach(function(value, key) {
+                data[key] = value;
+            });
+            
+            var materialesCheckboxes = document.querySelectorAll('input[name="materiales"]:checked');
+            var materiales = [];
+            for (var i = 0; i < materialesCheckboxes.length; i++) {
+                materiales.push(materialesCheckboxes[i].value);
+            }
+            data.materiales = materiales;
+            
+            if (data.materiales.length === 0) {
+                showAlert('registerAlert', 'Debe seleccionar al menos un material', 'error');
+                return;
+            }
+            
+            fetch(API_BASE + '/auth/register.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'include',
+                body: JSON.stringify(data)
+            })
+            .then(function(response) {
+                return response.json().catch(function() {
+                    throw new Error('JSON inválido');
+                });
+            })
+            .then(function(result) {
+                if (result.success) {
+                    showAlert('registerAlert', 'Registro exitoso. Puedes iniciar sesión ahora.', 'success');
+                    setTimeout(function() {
+                        closeModal('registerModal');
+                        showLoginModal();
+                    }, 2000);
+                } else {
+                    showAlert('registerAlert', result.error || 'Error en el registro', 'error');
+                }
+            })
+            .catch(function(error) {
+                console.error('Error:', error);
+                showAlert('registerAlert', 'Error de conexión. Intenta nuevamente.', 'error');
+            });
+        });
+
+        function showAlert(containerId, message, type) {
+            var container = document.getElementById(containerId);
+            var alertClass = (type === 'success') ? 'alert-success' : 'alert-error';
+            
+            container.innerHTML = '<div class="alert ' + alertClass + '">' + message + '</div>';
+            
+            if (type === 'error') {
+                setTimeout(function() {
+                    container.innerHTML = '';
+                }, 5000);
+            }
+        }
+
+        // Scroll suave
+        (function() {
+            var anchors = document.querySelectorAll('a[href^="#"]');
+            for (var i = 0; i < anchors.length; i++) {
+                anchors[i].addEventListener('click', function(e) {
+                    var href = this.getAttribute('href');
+                    if (href && href !== '#') {
+                        e.preventDefault();
+                        var target = document.querySelector(href);
+                        if (target) {
+                            target.scrollIntoView({
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            }
+        })();
+
+        function toggleMobileMenu() {
+            var navLinks = document.querySelector('.nav-links');
+            if (!navLinks) return;
+            navLinks.style.display = (navLinks.style.display === 'flex') ? 'none' : 'flex';
+        }
+
+        var observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                }
+            });
+        }, observerOptions);
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializar calculadora
+            initCalculator();
+
+            // Animaciones
+            var animateElements = document.querySelectorAll('.feature-card, .step-card');
+            for (var i = 0; i < animateElements.length; i++) {
+                observer.observe(animateElements[i]);
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                var modals = document.querySelectorAll('.modal');
+                for (var i = 0; i < modals.length; i++) {
+                    modals[i].style.display = 'none';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

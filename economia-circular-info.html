@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Qué es la Economía Circular? - Futuro Circular</title>
+    <meta name="description" content="Conoce qué es la economía circular y cómo funciona este modelo sustentable">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♻️</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8fdf8;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #2c5530 0%, #4a8c57 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo::before {
+            content: "♻️";
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #FFB300;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: #2c5530;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: #FFB300;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #FF8F00;
+            transform: translateY(-2px);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #3b7642;
+            min-width: 280px;
+            box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+            z-index: 1;
+            padding: 0.5rem 0;
+            border-radius: 5px;
+            top: 100%;
+            left: 0;
+            list-style: none;
+        }
+
+        .dropdown-content a {
+            color: white;
+            padding: 10px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+            white-space: nowrap;
+            font-weight: 400;
+            font-size: 0.95rem;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #2c5530;
+            color: #FFB300;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #2c5530 0%, #4a8c57 50%, #6ba572 100%);
+            color: white;
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="20" cy="20" r="1" fill="rgba(255,255,255,0.05)"/><circle cx="80" cy="30" r="1.5" fill="rgba(255,255,255,0.08)"/></svg>');
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Content Section */
+        .content-section {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border: 1px solid rgba(44, 85, 48, 0.1);
+        }
+
+        .card h2 {
+            color: #2c5530;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .circular-economy {
+            background: linear-gradient(135deg, #e8f5e8, #d4f0d4);
+            padding: 3rem;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+        }
+
+        .circular-economy h2 {
+            color: #2c5530;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .eco-intro {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .eco-intro h3 {
+            color: #2c5530;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .eco-intro p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .eco-explanation {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .eco-explanation h3 {
+            color: #2c5530;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .eco-explanation p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 1.2rem;
+        }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .comparison-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .comparison-item h4 {
+            color: #2c5530;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .comparison-item p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .linear {
+            border-left: 4px solid #FF6B6B;
+        }
+
+        .circular {
+            border-left: 4px solid #4a8c57;
+        }
+
+        /* Environmental Procedures Section */
+        .procedures-section {
+            background: white;
+            padding: 4rem 2rem;
+            margin-top: 3rem;
+        }
+
+        .procedures-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            color: #2c5530;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: #666;
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .procedure-card {
+            background: linear-gradient(135deg, #f8fdf8, #e8f5e8);
+            padding: 2.5rem;
+            border-radius: 20px;
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(44, 85, 48, 0.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .procedure-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .procedure-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .procedure-icon {
+            background: #2c5530;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .procedure-title-group h3 {
+            color: #2c5530;
+            font-size: 1.8rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .procedure-dependency {
+            color: #666;
+            font-size: 0.95rem;
+            font-style: italic;
+        }
+
+        .procedure-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+        }
+
+        .procedure-content h4 {
+            color: #2c5530;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .procedure-content p {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .procedure-list {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .procedure-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .procedure-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4a8c57;
+            font-weight: bold;
+        }
+
+        .importance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .importance-item {
+            background: linear-gradient(135deg, #e8f5e8, #d4f0d4);
+            padding: 1.5rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .importance-item-icon {
+            color: #2c5530;
+            font-size: 1.5rem;
+        }
+
+        .importance-item-content h5 {
+            color: #2c5530;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .importance-item-content p {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* CTA Contact Section */
+        .cta-contact {
+            background: linear-gradient(135deg, #2c5530 0%, #4a8c57 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .cta-contact h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-contact p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-contact .btn {
+            font-size: 1.1rem;
+            padding: 1rem 2.5rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a3d1e;
+            color: white;
+            padding: 3rem 2rem 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #FFB300;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #FFB300;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            text-align: center;
+            color: #999;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .mission-vision {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+
+            .auth-buttons {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .auth-buttons .btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Futuro Circular</a>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html#inicio">Inicio</a></li>
+                    <li><a href="como-funciona.html">¿Cómo Funciona?</a></li>
+                    <li><a href="materiales.html">Materiales</a></li>
+                     <li><a href="circular-economy-carousel (4).html">Proyectos</a></li>
+                    <li class="dropdown">
+                        <a href="#">Biblioteca Ambiental</a>
+                        <ul class="dropdown-content">
+                           <li><a href="economia-circular-info.html#mia">Manifestación de Impacto Ambiental (MIA)</a></li>
+           <li><a href="economia-circular-info.html#lau">Licencia Ambiental Única (LAU)</a></li>
+           <li><a href="economia-circular-info.html#coa">Cédula de Operación Anual (COA)</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="economia-circular-info.html">Mision y vision</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="auth-buttons">
+                <a href="inicio-sesion.html" class="btn btn-outline">Iniciar Sesión</a>
+                <a href="registro.html" class="btn btn-primary">Registrarse</a>
+            </div>
+
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Conectando para un futuro Circular</h1>
+            <p>Descubre cómo la economía circular transforma la manera en que gestionamos los recursos, 
+            creando un sistema sostenible que beneficia tanto al medio ambiente como a las empresas.</p>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="content-section">
+        <!-- Mission & Vision -->
+        <div class="mission-vision">
+            <div class="card">
+                <h2>🎯 Misión</h2>
+                <p>Nuestra misión es ser una plataforma digital integral que facilite la gestión de residuos industriales y no industriales, al integrar a todos los actores involucrados en el proceso. Nos comprometemos a proporcionar un espacio donde empresas, consultores, transportistas etc. puedan interactuar de manera eficiente y transparente, promoviendo así la economía circular.</p>
+            </div>
+
+            <div class="card">
+                <h2>🔭 Visión</h2>
+                <p>Nos proyectamos como la plataforma digital Mexicana líder en la gestión de residuos industriales, destacando por nuestra capacidad para facilitar conexiones efectivas entre empresas, consultores especializados y cualquier parte que participe en el proceso de gestión de residuos. Nos esforzamos por ser reconocidos como un referente en la promoción de la economía circular y la adopción de prácticas sostenibles en el ámbito empresarial, contribuyendo así a la construcción de un futuro más limpio y respetuoso con el medio ambiente.</p>
+            </div>
+        </div>
+
+        <!-- Circular Economy Section -->
+        <div class="circular-economy">
+            <h2>¿Qué es la Economía Circular?</h2>
+
+            <div class="eco-intro">
+                <h3>🌱 Una explicación simple</h3>
+                <p><strong>¿Sabes qué hacen las plantas cuando crecen?</strong> Absorben agua y nutrientes del suelo y luego producen flores y frutas. Cuando las flores se marchitan o las frutas se comen, vuelven al suelo y se convierten en nutrientes para las plantas nuevamente. Eso es un poco como la economía circular. Tratamos de hacer que las cosas vuelvan a ser útiles cuando ya no las necesitamos, en lugar de tirarlas y desperdiciarlas.</p>
+            </div>
+
+            <div class="eco-explanation">
+                <h3>♻️ Definición</h3>
+                <p>La economía circular es un enfoque que busca minimizar el desperdicio y maximizar el uso eficiente de los recursos al reutilizar, reciclar y regenerar productos y materiales. Nace como una respuesta a los desafíos ambientales y económicos del modelo de economía lineal, que se basa en extraer, producir, consumir y desechar.</p>
+                
+                <p>La transición hacia la economía circular implica un cambio de paradigma en el que las empresas buscan diseñar productos de manera que puedan ser reutilizados, reparados o reciclados al final de su vida útil. Esto implica un enfoque en la innovación, la colaboración y la eficiencia en el uso de los recursos.</p>
+            </div>
+
+            <div class="comparison">
+                <div class="comparison-item linear">
+                    <h4>❌ Economía Lineal</h4>
+                    <p>En la economía lineal, los recursos se extraen, se convierten en productos y, una vez que se usan, se descartan como desechos. Este modelo genera una gran cantidad de residuos y agota los recursos naturales de manera insostenible.</p>
+                </div>
+
+                <div class="comparison-item circular">
+                    <h4>✅ Economía Circular</h4>
+                    <p>En la economía circular, los materiales se mantienen en uso el mayor tiempo posible. Los productos se diseñan para durar, repararse y reciclarse, creando un ciclo continuo que reduce el desperdicio y preserva los recursos naturales.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Environmental Procedures Section -->
+        <div class="procedures-section">
+            <div class="procedures-container">
+                <div class="section-header">
+                    <h2>📋 Orientación en Procedimientos Ambientales</h2>
+                    <p>Conoce los trámites ambientales más importantes para tu empresa y cómo pueden ayudarte a operar de manera legal y sustentable</p>
+                </div>
+
+                <!-- MIA -->
+               <div id="mia" class="procedure-card">
+                    <div class="procedure-header">
+                        <div class="procedure-icon">🌿</div>
+                        <div class="procedure-title-group">
+                            <h3>Manifestación de Impacto Ambiental (MIA)</h3>
+                            <p class="procedure-dependency">Dependencia: SEMARNAT</p>
+                        </div>
+                    </div>
+
+                    <div class="procedure-content">
+                        <h4>¿Qué es una MIA?</h4>
+                        <p>La Manifestación de Impacto Ambiental, o MIA, es un documento que explica cómo un proyecto o actividad podría afectar el medio ambiente. Piensa en ella como un informe detallado sobre los posibles "pros y contras" ecológicos de llevar a cabo tu idea.</p>
+
+                        <h4>¿Qué se presenta ante la SEMARNAT?</h4>
+                        <ul class="procedure-list">
+                            <li><strong>Descripción del proyecto:</strong> Detalles sobre lo que planeas hacer</li>
+                            <li><strong>Ubicación:</strong> Dónde se realizará el proyecto</li>
+                            <li><strong>Estudio del entorno:</strong> Información sobre el lugar y su ecología</li>
+                            <li><strong>Impactos ambientales:</strong> Predicciones sobre cómo tu proyecto podría afectar el aire, agua, suelo, flora y fauna</li>
+                            <li><strong>Medidas de mitigación:</strong> Estrategias para minimizar los daños ambientales</li>
+                        </ul>
+
+                        <h4>¿Cuándo necesitas una MIA?</h4>
+                        <p>Debes presentar una MIA antes de iniciar cualquier proyecto que pueda afectar significativamente el medio ambiente, como construcción de grandes edificios, instalación de fábricas, desarrollo de proyectos mineros, o construcción de carreteras o presas.</p>
+
+                        <h4>¿Por qué es importante?</h4>
+                        <div class="importance-grid">
+                            <div class="importance-item">
+                                <div class="importance-item-icon">🌍</div>
+                                <div class="importance-item-content">
+                                    <h5>Proteger el medio ambiente</h5>
+                                    <p>Asegura que los proyectos sean sostenibles y no dañen la naturaleza de manera irreversible</p>
+                                </div>
+                            </div>
+                            <div class="importance-item">
+                                <div class="importance-item-icon">👥</div>
+                                <div class="importance-item-content">
+                                    <h5>Informar a la comunidad</h5>
+                                    <p>Mantiene a la gente informada sobre los proyectos que podrían afectar su entorno</p>
+                                </div>
+                            </div>
+                            <div class="importance-item">
+                                <div class="importance-item-icon">⚖️</div>
+                                <div class="importance-item-content">
+                                    <h5>Cumplir con la ley</h5>
+                                    <p>Es un requisito legal en México para evitar multas y sanciones</p>
+                                </div>
+                            </div>
+                            <div class="importance-item">
+                                <div class="importance-item-icon">🤝</div>
+                                <div class="importance-item-content">
+                                    <h5>Promover la responsabilidad</h5>
+                                    <p>Fomenta prácticas responsables y sostenibles en las empresas</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LAU -->
+                <div id="lau" class="procedure-card">
+                    <div class="procedure-header">
+                        <div class="procedure-icon">📄</div>
+                        <div class="procedure-title-group">
+                            <h3>Licencia Ambiental Única (LAU)</h3>
+                            <p class="procedure-dependency">Dependencia: SEMARNAT/ASEA</p>
+                        </div>
+                    </div>
+
+                    <div class="procedure-content">
+                        <h4>¿Qué es una LAU?</h4>
+                        <p>La Licencia Ambiental Única, o LAU, es un permiso que obtienen las empresas para operar de manera legal y amigable con el medio ambiente. Este permiso asegura que las actividades de la empresa cumplan con todas las normativas ambientales.</p>
+
+                        <h4>¿Qué se presenta ante la SEMARNAT?</h4>
+                        <ul class="procedure-list">
+                            <li><strong>Descripción de las actividades:</strong> Detalles sobre lo que hace tu empresa</li>
+                            <li><strong>Ubicación de la empresa:</strong> Dirección y características del lugar donde operas</li>
+                            <li><strong>Impactos ambientales potenciales:</strong> Información sobre cómo tus actividades pueden afectar el entorno</li>
+                            <li><strong>Medidas de control:</strong> Estrategias para reducir y controlar los impactos negativos</li>
+                        </ul>
+
+                        <h4>¿Cuándo necesitas una LAU?</h4>
+                        <p>Debes solicitar una LAU si tu empresa realiza procesos industriales, genera residuos peligrosos, emite contaminantes al aire o descargas de agua, o usa sustancias químicas.</p>
+
+                        <h4>¿Por qué es importante?</h4>
+                        <div class="importance-grid">
+                            <div class="importance-item">
+                                <div class="importance-item-icon">🌱</div>
+                                <div class="importance-item-content">
+                                    <h5>Protege el medio ambiente</h5>
+                                    <p>Asegura que las actividades industriales no dañen el entorno natural</p>
+                                </div>
+                            </div>
+                            <div class="importance-item">
+                                <div class="importance-item-icon">✅</div>
+                                <div class="importance-item-content">
+                                    <h5>Cumple con la ley</h5>
+                                    <p>Es un requisito legal para operar sin enfrentar sanciones</p>
+                                </div>
+                            </div>
+                            <div class="importance-item">
+                                <div class="importance-item-icon">🎯</div>
+                                <div class="importance-item-content">
+                                    <h5>Fomenta la responsabilidad</h5>
+                                    <p>Promueve prácticas empresariales sostenibles y responsables</p>
+                                </div>
+                            </div>
+                            <div class="importance-item">
+                                <div class="importance-item-icon">💼</div>
+                                <div class="importance-item-content">
+                                    <h5>Mejora la imagen</h5>
+                                    <p>Muestra a tus clientes que te importa el medio ambiente</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COA -->
+                <div id="coa" class="procedure-card">
+                    <div class="procedure-header">
+                        <div class="procedure-icon">📊</div>
+                        <div class="procedure-title-group">
+                            <h3>Cédula de Operación Anual (COA)</h3>
+                            <p class="procedure-dependency">Dependencia: SEMARNAT</p>
+                        </div>
+                    </div>
+
+                    <div class="procedure-content">
+                        <h4>¿Qué es una COA?</h4>
+                        <p>La Cédula de Operación Anual, o COA, es un reporte que las empresas presentan cada año para informar sobre sus actividades y los posibles impactos ambientales que generan.</p>
+
+                        <h4>¿Qué se presenta ante la SEMARNAT?</h4>
+                        <ul class="procedure-list">
+                            <li><strong>Datos generales de la empresa:</strong> Información básica como nombre, dirección y actividad principal</li>
+                            <li><strong>Emisiones a la atmósfera:</strong> Cantidad y tipo de contaminantes liberados al aire</li>
+                            <li><strong>Descargas de aguas residuales:</strong> Volumen y calidad del agua descargada</li>
+                            <li><strong>Generación de residuos:</strong> Tipo y cantidad de residuos generados</li>
+                            <li><strong>Consumo de agua y energía:</strong> Información sobre el uso de recursos naturales</li>
+                        </ul>
+
+                        <h4>¿Cuándo necesitas presentar una COA?</h4>
+                        <p>Debes presentar una COA cada año si tu empresa realiza actividades industriales, genera residuos peligrosos, emite contaminantes al aire o al agua, o usa grandes cantidades de agua o energía.</p>
+
+                        <h4>¿Por qué es importante?</h4>
+                        <div class="importance-grid">
+                            <div class="importance-item">
+                                <div class="importance-item-icon">📈</div>
+                                <div class="importance-item-content">
+                                    <h5>Promueve la transparencia</h5>
+                                    <p>Mantiene a las empresas responsables ante la comunidad y el gobierno</p>
+                                </div>
+                            </div>
+                            <div class="importance-item">
+                                <div class="importance-item-icon">🌍</div>
+                                <div class="importance-item-content">
+                                    <h5>Protege el medio ambiente</h5>
+                                    <p>Ayuda a identificar y reducir impactos negativos</p>
+                                </div>
+                            </div>
+                            <div class="importance-item">
+                                <div class="importance-item-icon">⚖️</div>
+                                <div class="importance-item-content">
+                                    <h5>Cumple con la ley</h5>
+                                    <p>Es un requisito legal que evita multas y sanciones</p>
+                                </div>
+                            </div>
+                            <div class="importance-item">
+                                <div class="importance-item-icon">📋</div>
+                                <div class="importance-item-content">
+                                    <h5>Mejora la planificación</h5>
+                                    <p>Proporciona datos importantes para políticas ambientales</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Evaluación de Riesgo -->
+                <div class="procedure-card">
+                    <div class="procedure-header">
+                        <div class="procedure-icon">⚠️</div>
+                        <div class="procedure-title-group">
+                            <h3>Evaluación de Riesgo Ambiental</h3>
+                            <p class="procedure-dependency">Dependencia: SEMARNAT/ASEA</p>
+                        </div>
+                    </div>
+
+                    <div class="procedure-content">
+                        <h4>¿Qué es una Evaluación de Riesgo Ambiental?</h4>
+                        <p>Es un estudio que se realiza para identificar y evaluar los posibles riesgos que una actividad o proyecto puede tener sobre el medio ambiente y la salud humana.</p>
+
+                        <h4>¿Qué se presenta ante la SEMARNAT?</h4>
+                        <ul class="procedure-list">
+                            <li><strong>Descripción del proyecto:</strong> Información detallada sobre lo que se va a realizar</li>
+                            <li><strong>Identificación de riesgos:</strong> Listado de posibles riesgos ambientales asociados</li>
+                            <li><strong>Evaluación de impacto:</strong> Análisis de la gravedad y probabilidad de esos riesgos</li>
+                            <li><strong>Medidas de mitigación:</strong> Estrategias propuestas para minimizar los riesgos</li>
+                            <li><strong>Plan de monitoreo:</strong> Cómo se supervisarán los riesgos a lo largo del tiempo</li>
+                        </ul>
+
+                        <h4>¿Cuándo necesitas una Evaluación de Riesgo?</h4>
+                        <p>Si tu proyecto implica el uso de sustancias peligrosas, puede causar contaminación significativa, se desarrolla en áreas sensibles, o involucra procesos industriales con potenciales impactos negativos.</p>
+
+                        <h4>¿Por qué es importante?</h4>
+                        <div class="importance-grid">
+                            <div class="importance-item">
+                                <div class="importance-item-icon">🛡️</div>
+                                <div class="importance-item-content">
+                                    <h5>Protege el medio ambiente</h5>
+                                    <p>Identifica y reduce posibles daños antes de que ocurran</p>
+                                </div>
+                            </div>
+                            <div class="importance-item">
+                                <div class="importance-item-icon">👨‍⚕️</div>
+                                <div class="importance-item-content">
+                                    <h5>Salvaguarda la salud pública</h5>
+                                    <p>Asegura que los riesgos para las personas sean manejados</p>
+                                </div>
+                            </div>
+                            <div class="importance-item">
+                                <div class="importance-item-icon">📜</div>
+                                <div class="importance-item-content">
+                                    <h5>Cumple con la ley</h5>
+                                    <p>Evita problemas legales y sanciones</p>
+                                </div>
+                            </div>
+                            <div class="importance-item">
+                                <div class="importance-item-icon">♻️</div>
+                                <div class="importance-item-content">
+                                    <h5>Mejora la sostenibilidad</h5>
+                                    <p>Promueve prácticas responsables en las empresas</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certificación Ambiental -->
+                <div class="procedure-card">
+                    <div class="procedure-header">
+                        <div class="procedure-icon">🏆</div>
+                        <div class="procedure-title-group">
+                            <h3>Certificación Ambiental</h3>
+                            <p class="procedure-dependency">Dependencia: PROFEPA</p>
+                        </div>
+                    </div>
+
+                    <div class="procedure-content">
+                        <h4>¿Qué es la Certificación Ambiental?</h4>
+                        <p>Es un proceso en el que una empresa o proyecto demuestra que cumple con los estándares ambientales establecidos. Esta certificación es un reconocimiento oficial de que se están siguiendo buenas prácticas ambientales.</p>
+
+                        <h4>¿Qué se presenta ante la PROFEPA?</h4>
+                        <ul class="procedure-list">
+                            <li><strong>Solicitud formal:</strong> Formulario de solicitud completo</li>
+                            <li><strong>Documentación de cumplimiento:</strong> Evidencia de que cumples con las leyes y regulaciones</li>
+                            <li><strong>Informe de auditoría ambiental:</strong> Evaluación realizada por un auditor autorizado</li>
+                            <li><strong>Plan de manejo ambiental:</strong> Estrategias para gestionar y reducir el impacto</li>
+                            <li><strong>Programas de mejora continua:</strong> Planes para seguir mejorando</li>
+                        </ul>
+
+                        <h4>¿Cuándo necesitas obtener una certificación?</h4>
+                        <p>Si buscas cumplir con las normativas y evitar sanciones, quieres acceder a beneficios fiscales o incentivos, o deseas mejorar tu imagen corporativa.</p>
+
+                        <h4>¿Por qué es importante?</h4>
+                        <div class="importance-grid">
+                            <div class="importance-item">
+                                <div class="importance-item-icon">⚖️</div>
+                                <div class="importance-item-content">
+                                    <h5>Reduce riesgos legales</h5>
+                                    <p>Asegura el cumplimiento y evita multas y sanciones</p>
+                                </div>
+                            </div>
+                            <div class="importance-item">
+                                <div class="importance-item-icon">♻️</div>
+                                <div class="importance-item-content">
+                                    <h5>Promueve la sostenibilidad</h5>
+                                    <p>Fomenta prácticas que protegen el medio ambiente</p>
+                                </div>
+                            </div>
+                            <div class="importance-item">
+                                <div class="importance-item-icon">📈</div>
+                                <div class="importance-item-content">
+                                    <h5>Aumenta la eficiencia</h5>
+                                    <p>Mejora tus procesos, reduciendo costos y desperdicios</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA Contact -->
+                <div class="cta-contact">
+                    <h3>¿Vas a realizar algún trámite ambiental?</h3>
+                    <p>Regístrate aquí para obtener el contacto de consultores ambientales especializados</p>
+                    <a href="#" class="btn btn-primary">Contactar Consultores Ambientales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Futuro Circular</h3>
+                <p>Transformando residuos en oportunidades para un futuro más sustentable.</p>
+                <div style="margin-top: 1rem;">
+                    <strong>📍 Torreón, Coahuila</strong><br>
+                    <strong>📧 contacto@futurocircular.com</strong><br>
+                    <strong>📞 +52 (871) 447-5338</strong>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Plataforma</h3>
+                <a href="index.html#como-funciona">Cómo Funciona</a>
+                <a href="index.html#beneficios">Beneficios</a>
+                <a href="#">Registrarse</a>
+                <a href="#">Iniciar Sesión</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Soporte</h3>
+                <a href="preguntas-frecuentes.html">Preguntas Frecuentes</a>
+                <a href="contacto.html">Contacto</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <a href="terminos-condiciones.html">Términos de Servicio</a>
+                <a href="#">Política de Privacidad</a>
+                <a href="#">Cookies</a>
+                <a href="#">Transparencia</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Futuro Circular. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

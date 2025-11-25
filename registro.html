@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - Futuro Circular</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f8fdf8 0%, #e8f5e8 100%);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #2c5530 0%, #4a8c57 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo::before {
+            content: "♻️";
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: #FFB300;
+        }
+        .dropdown {
+        position: relative; 
+        display: inline-block;
+    }
+
+    /* El menú desplegable en sí */
+    .dropdown-content {
+        display: none; 
+        position: absolute;
+        background-color: #4a8c57; 
+        min-width: 250px; 
+        box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+        z-index: 1001; 
+        padding: 0.5rem 0;
+        border-radius: 0 0 5px 5px; 
+        list-style: none;
+        top: 100%;
+        left: 0;
+    }
+    /* Enlaces dentro del menú desplegable */
+    .dropdown-content li {
+        padding: 0;
+    }
+    
+    .dropdown-content a {
+        color: white;
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block; 
+        text-align: left;
+        font-weight: 400; 
+    }
+   
+    .dropdown-content a:hover {
+        background-color: #2c5530; 
+        color: #FFB300;
+    }
+
+    .dropdown:hover .dropdown-content {
+        display: block; 
+    }
+
+    .dropdown:hover > a {
+        color: #FFB300; 
+    }
+
+        .login-link {
+            color: #FFB300;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .login-link:hover {
+            color: white;
+        }
+
+        /* Main Container */
+        .main-container {
+            margin-top: 100px;
+            padding: 2rem 0;
+            min-height: calc(100vh - 100px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            width: 100%;
+        }
+
+        /* Registration Grid */
+        .registration-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        /* Info Panel */
+        .info-panel {
+            background: linear-gradient(135deg, #2c5530 0%, #4a8c57 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -50px;
+            width: 150px;
+            height: 100%;
+            background: rgba(255,255,255,0.1);
+            transform: skew(-20deg);
+        }
+
+        .info-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .info-panel h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-panel p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .benefits-list {
+            margin-bottom: 2rem;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .benefit-icon {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff6b35;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Registration Form */
+        .registration-form {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .form-header h2 {
+            color: #2c5530;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-header p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        /* Form Steps */
+        .form-steps {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            margin: 0 1rem;
+        }
+
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            color: #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .step.active .step-number {
+            background: #2c5530;
+            color: white;
+        }
+
+        .step.completed .step-number {
+            background: #FFB300;
+            color: white;
+        }
+
+        .step-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .step.active .step-label {
+            color: #2c5530;
+            font-weight: 600;
+        }
+
+        /* Form Sections */
+        .form-section {
+            display: none;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2c5530;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #2c5530;
+            transform: scale(1.02);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin-top: 0.25rem;
+        }
+
+        .checkbox-group label {
+            margin-bottom: 0;
+            font-weight: normal;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        /* Material Selection */
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .material-option {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .material-option:hover {
+            border-color: #2c5530;
+            transform: translateY(-2px);
+        }
+
+        .material-option.selected {
+            border-color: #2c5530;
+            background: #f8fdf8;
+        }
+
+        .material-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .material-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .material-desc {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        /* Buttons */
+        .form-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #666;
+        }
+
+        .btn-secondary:hover {
+            background: #d0d0d0;
+        }
+
+        .btn-primary {
+            background: #2c5530;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1a3d1e;
+            transform: translateY(-2px);
+        }
+
+        .btn-submit {
+            background: #FFB300;
+            color: white;
+            width: 100%;
+        }
+
+        .btn-submit:hover {
+            background: #FF8F00;
+            transform: translateY(-2px);
+        }
+
+        /* Success Message */
+        .success-section {
+            display: none;
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            color: #4CAF50;
+            margin-bottom: 1rem;
+        }
+
+        .success-title {
+            font-size: 2rem;
+            color: #2c5530;
+            margin-bottom: 1rem;
+        }
+
+        .success-message {
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .registration-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .info-panel {
+                order: 2;
+            }
+
+            .registration-form {
+                order: 1;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .materials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-steps {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .step {
+                margin: 0;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .form-section.active {
+            animation: slideIn 0.3s ease;
+        }
+
+        /* Loading */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e0e0e0;
+            border-top: 4px solid #2c5530;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Futuro Circular</a>
+           <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html#inicio">Inicio</a></li>
+                    <li><a href="como-funciona.html">Cómo Funciona</a></li>
+                    <li><a href="materiales.html">Materiales</a></li>
+                     <li><a href="circular-economy-carousel (4).html">Proyectos</a></li>
+                    <li class="dropdown">
+                        <a href="#">Biblioteca Ambiental</a>
+                        <ul class="dropdown-content">
+                           <li><a href="economia-circular-info.html#mia">Manifestación de Impacto Ambiental (MIA)</a></li>
+           <li><a href="economia-circular-info.html#lau">Licencia Ambiental Única (LAU)</a></li>
+           <li><a href="economia-circular-info.html#coa">Cédula de Operación Anual (COA)</a></li>
+                        </ul>
+                    </li>
+                     <li><a href="economia-circular-info.html">Mision y vision</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+            <div>
+                <a href="inicio-sesion.html" class="login-link">¿Ya tienes cuenta? Iniciar Sesión</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <div class="container">
+            <div class="registration-grid">
+                <!-- Info Panel -->
+                <div class="info-panel">
+                    <div class="info-content">
+                        <h2>Únete a la Revolución Circular</h2>
+                        <p>Transforma tus residuos en oportunidades de negocio y contribuye a un México más sustentable.</p>
+
+                        <div class="benefits-list">
+                            <div class="benefit-item">
+                                <div class="benefit-icon">💰</div>
+                                <div>
+                                    <strong>Reduce Costos</strong><br>
+                                    Ahorra en disposición de residuos
+                                </div>
+                            </div>
+
+                            <div class="benefit-item">
+                                <div class="benefit-icon">🌱</div>
+                                <div>
+                                    <strong>Impacto Ambiental</strong><br>
+                                    Contribuye a la economía circular
+                                </div>
+                            </div>
+
+                            <div class="benefit-item">
+                                <div class="benefit-icon">🤝</div>
+                                <div>
+                                    <strong>Nuevas Conexiones</strong><br>
+                                    Expande tu red de contactos
+                                </div>
+                            </div>
+
+                            <div class="benefit-item">
+                                <div class="benefit-icon">📊</div>
+                                <div>
+                                    <strong>Trazabilidad Completa</strong><br>
+                                    Monitorea todo el proceso
+                                </div>
+                            </div>
+                        </div>
+
+                        
+
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-label">Promueve la colaboración entre más de 50 empresas locales</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">Contribuye a fortalecer la red de economía circular en la Comarca Lagunera</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">Conoce de proyectos de Economía circular en la región</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">crea tu red de intercambio de residuos industriales de manejo especial</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Registration Form -->
+                <div class="registration-form">
+                    <div class="form-header">
+                        <h2>Registro de Empresa</h2>
+                        <p>Completa la información para comenzar a conectar</p>
+                    </div>
+
+                    <!-- Form Steps -->
+                    <div class="form-steps">
+                        <div class="step active" data-step="1">
+                            <div class="step-number">1</div>
+                            <div class="step-label">Información Básica</div>
+                        </div>
+                        <div class="step" data-step="2">
+                            <div class="step-number">2</div>
+                            <div class="step-label">Datos de Empresa</div>
+                        </div>
+                        <div class="step" data-step="3">
+                            <div class="step-number">3</div>
+                            <div class="step-label">Materiales</div>
+                        </div>
+                    </div>
+
+                    <form id="registrationForm">
+                        <!-- Step 1: Información Básica -->
+                        <div class="form-section active" data-section="1">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="nombre">Nombre *</label>
+                                    <input type="text" id="nombre" name="nombre" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="apellido">Apellido *</label>
+                                    <input type="text" id="apellido" name="apellido" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="email">Email *</label>
+                                    <input type="email" id="email" name="email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="telefono">Teléfono *</label>
+                                    <input type="tel" id="telefono" name="telefono" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="password">Contraseña *</label>
+                                <input type="password" id="password" name="password" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="confirmPassword">Confirmar Contraseña *</label>
+                                <input type="password" id="confirmPassword" name="confirmPassword" required>
+                            </div>
+
+                            <div class="form-buttons">
+                                <div></div>
+                                <button type="button" class="btn btn-primary" onclick="nextStep()">Siguiente</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Datos de Empresa -->
+                        <div class="form-section" data-section="2">
+                            <div class="form-group">
+                                <label for="empresaNombre">Nombre de la Empresa *</label>
+                                <input type="text" id="empresaNombre" name="empresaNombre" required>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="rfc">RFC *</label>
+                                    <input type="text" id="rfc" name="rfc" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="sector">Sector *</label>
+                                    <select id="sector" name="sector" required>
+                                        <option value="">Selecciona un sector</option>
+                                        <option value="manufactura">Manufactura</option>
+                                        <option value="construccion">Construcción</option>
+                                        <option value="alimentario">Alimentario</option>
+                                        <option value="textil">Textil</option>
+                                        <option value="automotriz">Automotriz</option>
+                                        <option value="electronico">Electrónico</option>
+                                        <option value="quimico">Químico</option>
+                                        <option value="maderero">Maderero</option>
+                                        <option value="otros">Otros</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="direccion">Dirección *</label>
+                                <input type="text" id="direccion" name="direccion" required>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="ciudad">Ciudad *</label>
+                                    <input type="text" id="ciudad" name="ciudad" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="estado">Estado *</label>
+                                    <select id="estado" name="estado" required>
+                                        <option value="">Selecciona un estado</option>
+                                        <option value="durango">Durango</option>
+                                        <option value="coahuila">Coahuila</option>
+                                        <option value="chihuahua">Chihuahua</option>
+                                        <option value="nuevo-leon">Nuevo León</option>
+                                        <option value="otros">Otros</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="empleados">Número de Empleados *</label>
+                                    <select id="empleados" name="empleados" required>
+                                        <option value="">Selecciona un rango</option>
+                                        <option value="1-10">1-10 empleados</option>
+                                        <option value="11-50">11-50 empleados</option>
+                                        <option value="51-200">51-200 empleados</option>
+                                        <option value="201-500">201-500 empleados</option>
+                                        <option value="500+">Más de 500 empleados</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="tipoEmpresa">Tipo de Empresa *</label>
+                                    <select id="tipoEmpresa" name="tipoEmpresa" required>
+                                        <option value="">Selecciona un tipo</option>
+                                        <option value="generador">Generador de Residuos</option>
+                                        <option value="reciclador">Empresa de Reciclaje</option>
+                                        <option value="ambos">Ambos</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-buttons">
+                                <button type="button" class="btn btn-secondary" onclick="prevStep()">Anterior</button>
+                                <button type="button" class="btn btn-primary" onclick="nextStep()">Siguiente</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Materiales -->
+                        <div class="form-section" data-section="3">
+                            <div class="form-group">
+                                <label>¿Qué tipos de materiales manejas? *</label>
+                                <p style="color: #666; font-size: 0.9rem; margin-bottom: 1rem;">Selecciona todos los que apliquen</p>
+                                
+                                <div class="materials-grid">
+                                    <div class="material-option" data-material="madera">
+                                        <div class="material-icon">🪵</div>
+                                        <div class="material-name">Madera</div>
+                                        <div class="material-desc">Viruta, serrín, tarimas</div>
+                                    </div>
+
+                                    <div class="material-option" data-material="plastico">
+                                        <div class="material-icon">♻️</div>
+                                        <div class="material-name">Plásticos</div>
+                                        <div class="material-desc">PET, PP, PE, PS</div>
+                                    </div>
+
+                                    <div class="material-option" data-material="metal">
+                                        <div class="material-icon">🔩</div>
+                                        <div class="material-name">Metales</div>
+                                        <div class="material-desc">Acero, aluminio, cobre</div>
+                                    </div>
+
+                                    <div class="material-option" data-material="papel">
+                                        <div class="material-icon">📄</div>
+                                        <div class="material-name">Papel/Cartón</div>
+                                        <div class="material-desc">Papel, cartón, archivo</div>
+                                    </div>
+
+                                    <div class="material-option" data-material="textil">
+                                        <div class="material-icon">👕</div>
+                                        <div class="material-name">Textiles</div>
+                                        <div class="material-desc">Retazos, ropa, fibras</div>
+                                    </div>
+
+                                    <div class="material-option" data-material="organico">
+                                        <div class="material-icon">🍃</div>
+                                        <div class="material-name">Orgánicos</div>
+                                        <div class="material-desc">Alimentos, podas, bio</div>
+                                    </div>
+
+                                    <div class="material-option" data-material="electronico">
+                                        <div class="material-icon">💻</div>
+                                        <div class="material-name">Electrónicos</div>
+                                        <div class="material-desc">RAEE, componentes</div>
+                                    </div>
+
+                                    <div class="material-option" data-material="quimico">
+                                        <div class="material-icon">🧪</div>
+                                        <div class="material-name">Químicos</div>
+                                        <div class="material-desc">Solventes, aceites</div>
+                                    </div>
+
+                                    <div class="material-option" data-material="vidrio">
+                                        <div class="material-icon">🪟</div>
+                                        <div class="material-name">Vidrio</div>
+                                        <div class="material-desc">Botellas, cristal, láminas</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="volumen">Volumen aproximado mensual *</label>
+                                <select id="volumen" name="volumen" required>
+                                    <option value="">Selecciona un rango</option>
+                                    <option value="menos-1">Menos de 1 tonelada</option>
+                                    <option value="1-5">1-5 toneladas</option>
+                                    <option value="5-20">5-20 toneladas</option>
+                                    <option value="20-100">20-100 toneladas</option>
+                                    <option value="mas-100">Más de 100 toneladas</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="descripcion">Descripción adicional</label>
+                                <textarea id="descripcion" name="descripcion" placeholder="Describe específicamente los materiales que generas o necesitas, procesos especiales, certificaciones, etc."></textarea>
+                            </div>
+
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="terminos" name="terminos" required>
+                                <label for="terminos">
+                                    Acepto los <a href="terminos-condiciones.html" style="color: #2c5530;">Términos y Condiciones</a> y la <a href="#" style="color: #2c5530;">Política de Privacidad</a> de Futuro Circular *
+                                </label>
+                            </div>
+
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="newsletter" name="newsletter">
+                                <label for="newsletter">
+                                    Deseo recibir información sobre nuevas oportunidades de negocio y actualizaciones de la plataforma
+                                </label>
+                            </div>
+
+                            <div class="form-buttons">
+                                <button type="button" class="btn btn-secondary" onclick="prevStep()">Anterior</button>
+                                <button type="submit" class="btn btn-submit">Crear Cuenta</button>
+                            </div>
+                        </div>
+
+                        <!-- Loading -->
+                        <div class="loading" id="loading">
+                            <div class="spinner"></div>
+                            <p>Creando tu cuenta...</p>
+                        </div>
+
+                        <!-- Success -->
+                        <div class="success-section" id="successSection">
+                            <div class="success-icon">🎉</div>
+                            <h2 class="success-title">¡Registro Exitoso!</h2>
+                            <div class="success-message">
+                                <p>Tu cuenta ha sido creada exitosamente. Hemos enviado un email de confirmación a tu dirección de correo.</p>
+                                <p>Ya puedes comenzar a explorar oportunidades de negocio y conectar con otras empresas.</p>
+                            </div>
+                            <div style="display: flex; gap: 1rem; justify-content: center;">
+                                <a href="#" class="btn btn-primary">Acceder a mi Dashboard</a>
+                                <a href="index.html" class="btn btn-secondary">Volver al Inicio</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        let selectedMaterials = [];
+
+        // Step navigation
+        function nextStep() {
+            if (validateCurrentStep()) {
+                if (currentStep < 3) {
+                    currentStep++;
+                    updateFormDisplay();
+                }
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateFormDisplay();
+            }
+        }
+
+        function updateFormDisplay() {
+            // Update step indicators
+            document.querySelectorAll('.step').forEach((step, index) => {
+                const stepNumber = index + 1;
+                step.classList.remove('active', 'completed');
+                
+                if (stepNumber === currentStep) {
+                    step.classList.add('active');
+                } else if (stepNumber < currentStep) {
+                    step.classList.add('completed');
+                }
+            });
+
+            // Update form sections
+            document.querySelectorAll('.form-section').forEach((section, index) => {
+                const sectionNumber = index + 1;
+                section.classList.remove('active');
+                
+                if (sectionNumber === currentStep) {
+                    section.classList.add('active');
+                }
+            });
+        }
+
+        // Validation
+        function validateCurrentStep() {
+            const currentSection = document.querySelector(`.form-section[data-section="${currentStep}"]`);
+            const requiredFields = currentSection.querySelectorAll('input[required], select[required]');
+            let isValid = true;
+
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    field.style.borderColor = '#f44336';
+                    isValid = false;
+                } else {
+                    field.style.borderColor = '#e0e0e0';
+                }
+            });
+
+            // Additional validations
+            if (currentStep === 1) {
+                const password = document.getElementById('password').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                
+                if (password !== confirmPassword) {
+                    document.getElementById('confirmPassword').style.borderColor = '#f44336';
+                    alert('Las contraseñas no coinciden');
+                    isValid = false;
+                }
+
+                const email = document.getElementById('email').value;
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    document.getElementById('email').style.borderColor = '#f44336';
+                    alert('Por favor ingresa un email válido');
+                    isValid = false;
+                }
+            }
+
+            if (currentStep === 3) {
+                if (selectedMaterials.length === 0) {
+                    alert('Por favor selecciona al menos un tipo de material');
+                    isValid = false;
+                }
+
+                const terminos = document.getElementById('terminos');
+                if (!terminos.checked) {
+                    alert('Debes aceptar los términos y condiciones');
+                    isValid = false;
+                }
+            }
+
+            return isValid;
+        }
+
+        // Material selection
+        document.querySelectorAll('.material-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const material = this.getAttribute('data-material');
+                
+                if (this.classList.contains('selected')) {
+                    this.classList.remove('selected');
+                    selectedMaterials = selectedMaterials.filter(m => m !== material);
+                } else {
+                    this.classList.add('selected');
+                    selectedMaterials.push(material);
+                }
+            });
+        });
+
+        // Form submission
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!validateCurrentStep()) {
+                return;
+            }
+
+            // Show loading
+            document.querySelectorAll('.form-section').forEach(section => {
+                section.style.display = 'none';
+            });
+            document.getElementById('loading').style.display = 'block';
+
+            // Simulate API call
+            setTimeout(() => {
+                // Hide loading
+                document.getElementById('loading').style.display = 'none';
+                
+                // Show success
+                document.getElementById('successSection').style.display = 'block';
+                
+                // In a real application, you would send the data to your server
+                const formData = new FormData(this);
+                const data = Object.fromEntries(formData);
+                data.materiales = selectedMaterials;
+                
+                console.log('Registration data:', data);
+            }, 2000);
+        });
+
+        // Real-time validation
+        document.querySelectorAll('input, select').forEach(field => {
+            field.addEventListener('blur', function() {
+                if (this.hasAttribute('required') && !this.value.trim()) {
+                    this.style.borderColor = '#f44336';
+                } else {
+                    this.style.borderColor = '#e0e0e0';
+                }
+            });
+
+            field.addEventListener('input', function() {
+                if (this.style.borderColor === 'rgb(244, 67, 54)') {
+                    this.style.borderColor = '#e0e0e0';
+                }
+            });
+        });
+
+        // Password strength indicator
+        document.getElementById('password').addEventListener('input', function() {
+            const password = this.value;
+            let strength = 0;
+            
+            if (password.length >= 8) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[a-z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+            
+            // You could add a visual strength indicator here
+        });
+
+        // Smooth animations
+        document.querySelectorAll('input, select, textarea').forEach(field => {
+            field.addEventListener('focus', function() {
+                this.style.transform = 'scale(1.02)';
+            });
+            
+            field.addEventListener('blur', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+
+        // Auto-format RFC
+        document.getElementById('rfc').addEventListener('input', function() {
+            this.value = this.value.toUpperCase();
+        });
+
+        // Phone formatting
+        document.getElementById('telefono').addEventListener('input', function() {
+            let value = this.value.replace(/\D/g, '');
+            if (value.length >= 10) {
+                value = value.replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3');
+            }
+            this.value = value;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Publicar Residuos - Futuro Circular</title>
+    <style>
+        /* [ESTILOS BASE (Copiados de dashboard.html)] */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8fdf8;
+        }
+
+        /* --- Header & Nav --- */
+        .header {
+            background: linear-gradient(135deg, #2c5530 0%, #4a8c57 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo::before {
+            content: "♻️";
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #FFB300;
+        }
+
+        .user-menu {
+            position: relative; /* Agregado para posicionar el dropdown */
+        }
+
+        .user-button {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            background: #FFB300;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* INICIO: Estilos para el Menú Desplegable (Copiados) */
+        .user-dropdown {
+            position: absolute;
+            top: 100%; /* Posiciona debajo del botón */
+            right: 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            min-width: 200px;
+            margin-top: 0.5rem;
+            padding: 0.5rem 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .user-dropdown.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .user-dropdown a {
+            display: block;
+            padding: 0.75rem 1rem;
+            text-decoration: none;
+            color: #333;
+            font-size: 0.9rem;
+            transition: background 0.2s ease;
+        }
+
+        .user-dropdown a:hover {
+            background: #f8fdf8;
+            color: #2c5530;
+        }
+        /* FIN: Estilos para el Menú Desplegable */
+
+        /* --- Layout --- */
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            color: #2c5530;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* --- Contenedor Principal de la Nueva Sección --- */
+        .publish-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr; /* Formulario ancho, Coincidencias angosto */
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .publish-form-container, .matches-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        /* --- Estilos de Formulario --- */
+        .form-title {
+            color: #2c5530;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 0.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            border-left: 4px solid #4a8c57;
+            background: #f8fdf8;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #2c5530;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .map-placeholder {
+            width: 100%; height: 150px; background: #e9ecef; border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            color: #666; border: 2px dashed #ccc; margin-top: 0.5rem;
+        }
+
+        /* Radio and Checkbox Styles */
+        .radio-group, .checkbox-group { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.5rem; }
+        .radio-label, .check-label {
+            display: flex; align-items: center; gap: 0.5rem;
+            background: #ffffff; padding: 0.75rem 1.25rem; border-radius: 25px;
+            cursor: pointer; border: 1px solid #c3e6cb; font-weight: normal;
+            transition: all 0.2s ease;
+        }
+        .radio-label:hover, .check-label:hover { background: #e8f5e9; border-color: #2c5530; }
+        .radio-label input[type="radio"], .check-label input[type="checkbox"] { display: none; }
+        .radio-label input[type="radio"]:checked + span, 
+        .check-label input[type="checkbox"]:checked + span { 
+            color: #2c5530; 
+            font-weight: bold; 
+            position: relative;
+        }
+        .radio-label input[type="radio"]:checked + span::before, 
+        .check-label input[type="checkbox"]:checked + span::before {
+            content: "✓";
+            color: #2c5530;
+            margin-right: 5px;
+            font-size: 1.2em;
+        }
+        
+        .btn { 
+            background: #2c5530; color: white; padding: 0.75rem 1.5rem; border: none; 
+            border-radius: 8px; cursor: pointer; font-size: 1rem; transition: background 0.3s ease; 
+        }
+        .btn:hover { background: #1e3a21; }
+
+        /* --- Estilos de Coincidencias --- */
+        .matches-container .match-title {
+            color: #2c5530;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .match-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+        .match-item:hover {
+            border-color: #4a8c57;
+            background: #f8fdf8;
+            cursor: pointer;
+        }
+        .match-info h4 { color: #2c5530; margin-bottom: 0.3rem; }
+        .match-tags { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+        .match-tag { 
+            font-size: 0.75rem; background: #eee; padding: 2px 8px; 
+            border-radius: 4px; color: #555; font-weight: 500;
+        }
+        .match-score { text-align: right; min-width: 80px; }
+        .score-value { font-size: 1.2rem; font-weight: bold; color: #2c5530; }
+        .score-label { font-size: 0.7rem; color: #666; }
+        .match-progress { height: 6px; width: 100%; background: #e0e0e0; border-radius: 3px; margin-top: 5px; }
+        .match-bar { height: 100%; background: #28a745; border-radius: 3px; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .publish-grid { grid-template-columns: 1fr; }
+            .radio-group, .checkbox-group { flex-direction: column; gap: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <a href="dashboard.html" class="logo">Futuro Circular</a>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="dasbhoarddd.html">Dashboard</a></li>
+                    <li><a href="explorar.html">Explorar</a></li>
+                    <li><a href="mensajes.html">Mensajes</a></li>
+                    <li><a href="transacciones.html">Transacciones</a></li>
+                    <li><a href="publicar_residuos.html" class="active">Publicar</a></li> 
+                </ul>
+            </nav>
+
+            <div class="user-menu" id="userMenu">
+                <div class="user-button" onclick="toggleMenu()">
+                    <div class="user-avatar" id="userAvatar">ME</div>
+                    <span id="userName">Mi Empresa</span>
+                </div>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="perfil-empresa.html">Configurar Perfil</a>
+                    <a href="index.html">Cerrar Sesión</a>
+                </div>
+            </div>
+            </div>
+    </header>
+
+    <div class="main-content">
+        <div class="page-header">
+            <h1 class="page-title">Publicación de Materiales</h1>
+            <p class="page-subtitle">Registra lo que generas o lo que necesitas e inicia el proceso de conexión circular.</p>
+        </div>
+
+        <div class="publish-grid">
+            
+            <div class="publish-form-container">
+                <h2 class="form-title">Registro de Residuos (5 Pasos)</h2>
+                
+                <form id="residueForm" onsubmit="handleFormSubmit(event)">
+                    
+                    <div class="form-group">
+                        <label>Paso 1: ¿Ofrece (Genera) o Requiere (Busca)?</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="operationType" value="ofrecer" required checked> 
+                                <span>Ofrecer (Yo genero este residuo)</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="operationType" value="requerir"> 
+                                <span>Requerir (Yo necesito este residuo)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="materialType">Paso 2: Seleccionar Tipo de Residuo</label>
+                        <select id="materialType" name="materialType" required>
+                            <option value="">Seleccionar material...</option>
+                            <option value="plastico">Plástico (PET, HDPE, etc.)</option>
+                            <option value="metal">Metal (Aluminio, Fierro)</option>
+                            <option value="papel">Papel y Cartón</option>
+                            <option value="organico">Orgánico</option>
+                            <option value="textil">Textil</option>
+                            <option value="vidrio">Vidrio</option>
+                            <option value="electronico">Electrónico (RAEE)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Paso 3: Cantidad, Frecuencia y Ubicación</label>
+                        <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                            <div style="flex:2;">
+                                <label for="quantity" style="font-weight:normal;">Cantidad (Toneladas)</label>
+                                <input type="number" id="quantity" name="quantity" min="0.1" step="0.1" placeholder="0.0" required>
+                            </div>
+                            <div style="flex:1;">
+                                <label for="frequency" style="font-weight:normal;">Frecuencia</label>
+                                <select id="frequency" name="frequency" required>
+                                    <option value="mensual">Mensual</option>
+                                    <option value="unica">Única vez</option>
+                                    <option value="semanal">Semanal</option>
+                                    <option value="anual">Anual</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <label for="location" style="font-weight:normal;">Ubicación de recolección/entrega</label>
+                        <input type="text" id="location" name="location" placeholder="Escribe la dirección" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Paso 4: Condiciones de Intercambio</label>
+                        <div class="checkbox-group">
+                            <label class="check-label"><input type="checkbox" name="condition" value="gratis"> <span>Gratis</span></label>
+                            <label class="check-label"><input type="checkbox" name="condition" value="venta"> <span>Venta</span></label>
+                            <label class="check-label"><input type="checkbox" name="condition" value="intercambio"> <span>Intercambio</span></label>
+                            <label class="check-label"><input type="checkbox" name="condition" value="negociable"> <span>Negociable</span></label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="document">Paso 5: Documento de Soporte (Opcional)</label>
+                        <input type="file" id="document" name="document" accept="image/*,.pdf">
+                        <small style="color:#666; display:block; margin-top:0.25rem;">Sube fotos del material o ficha técnica para aumentar la confianza.</small>
+                    </div>
+
+
+                    <div style="text-align: right; margin-top: 2rem;">
+                        <button type="submit" class="btn">Publicar y Buscar Coincidencias</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="matches-container">
+                <h3 class="match-title">Algoritmo de Coincidencias</h3>
+                <p style="color: #666; margin-bottom: 1.5rem; font-size: 0.9rem;">
+                    Conectamos tu publicación con empresas cercanas que ofrecen o requieren el mismo material.
+                </p>
+
+                <div id="matchesList">
+                    </div>
+
+                <div style="padding: 1rem; background: #e3f2fd; border: 1px solid #c3e6cb; border-radius: 8px; margin-top: 2rem; font-size: 0.9rem;">
+                    <strong>Criterios del Algoritmo:</strong>
+                    <ul>
+                        <li><span style="font-weight:bold;">Generador/Necesidad:</span> Quién ofrece vs. Quién requiere.</li>
+                        <li><span style="font-weight:bold;">Ubicación:</span> Radio de 20 km (configurable).</li>
+                        <li><span style="font-weight:bold;">Material:</span> Tipo de residuo exacto o similar.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        loadMatches();
+    });
+    
+    // --- Lógica del Algoritmo de Coincidencias (Simulada) ---
+    function loadMatches() {
+        const container = document.getElementById('matchesList');
+        
+        // Datos falsos que cumplen los criterios de tipo/rol/ubicación
+        const matches = [
+            {
+                empresa: "Reciclados del Norte S.A.",
+                tipo: "Plástico PET",
+                rol: "Requiere Plástico", 
+                distancia: "5 km",
+                compatibilidad: 95
+            },
+            {
+                empresa: "BioEnergía Sostenible",
+                tipo: "Residuos Orgánicos",
+                rol: "Requiere Orgánicos",
+                distancia: "12 km",
+                compatibilidad: 80
+            },
+            {
+                empresa: "Constructora EcoMetales",
+                tipo: "Chatarra de Acero",
+                rol: "Ofrece Metal", 
+                distancia: "8 km",
+                compatibilidad: 60
+            }
+        ];
+
+        let html = '';
+        matches.forEach(m => {
+            let color = m.compatibilidad > 80 ? '#28a745' : (m.compatibilidad > 60 ? '#ffc107' : '#6c757d');
+            
+            html += `
+            <div class="match-item">
+                <div class="match-info">
+                    <h4>${m.empresa}</h4>
+                    <div class="match-tags">
+                        <span class="match-tag">${m.tipo}</span>
+                        <span class="match-tag">${m.rol}</span>
+                        <span class="match-tag" style="background: #e3f2fd; color:#1976d2">📍 ${m.distancia}</span>
+                    </div>
+                </div>
+                <div class="match-score">
+                    <div class="score-value" style="color:${color}">${m.compatibilidad}%</div>
+                    <div class="score-label">Compatibilidad</div>
+                    <div class="match-progress">
+                        <div class="match-bar" style="width: ${m.compatibilidad}%; background: ${color}"></div>
+                    </div>
+                </div>
+            </div>
+            `;
+        });
+
+        container.innerHTML = html;
+    }
+
+    // --- Lógica de envío del Formulario ---
+    function handleFormSubmit(e) {
+        e.preventDefault();
+        
+        // Simulación de los datos enviados
+        const form = e.target;
+        const type = form.materialType.value;
+        const operation = form.operationType.value;
+        const tons = form.quantity.value;
+        const location = form.location.value;
+        
+        alert(`¡Publicación exitosa!
+        
+        - Material: ${type}
+        - Operación: ${operation.toUpperCase()}
+        - Cantidad: ${tons} Toneladas
+        - Ubicación: ${location}
+        
+        El sistema ha activado la búsqueda de coincidencias.`);
+        
+        // Opcional: limpiar el formulario después del envío
+        form.reset();
+        
+        // Recargar coincidencias si fueran dinámicas (Aquí solo recarga las simuladas)
+        loadMatches();
+    }
+    
+    // INICIO: Funciones para el Menú Desplegable (Copiadas)
+    function toggleMenu() {
+        document.getElementById('userDropdown').classList.toggle('show');
+    }
+
+    // Close user menu when clicking outside
+    window.addEventListener('click', function(e) {
+        const userMenu = document.getElementById('userMenu');
+        const userDropdown = document.getElementById('userDropdown');
+        
+        if (userMenu && userDropdown && !userMenu.contains(e.target)) {
+            userDropdown.classList.remove('show');
+        }
+    });
+
+    // Close user menu on escape
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            document.getElementById('userDropdown')?.classList.remove('show');
+        }
+    });
+    // FIN: Funciones para el Menú Desplegable
+</script>
+</body>
+</html>

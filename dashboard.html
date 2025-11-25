@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Futuro Circular</title>
+  <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8fdf8;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c5530 0%, #4a8c57 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo::before {
+            content: "♻️";
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #FFB300;
+        }
+
+        .user-menu {
+            position: relative;
+        }
+
+        .user-button {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            background: #FFB300;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            color: #2c5530;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(135deg, #FFB300, #FF8F00);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2c5530;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .stat-change {
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+        }
+
+        .stat-change.positive {
+            color: #28a745;
+        }
+
+        .stat-change.negative {
+            color: #dc3545;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .main-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .side-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .chart-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            padding: 1.5rem;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-title {
+            font-size: 1.3rem;
+            color: #2c5530;
+            font-weight: 600;
+        }
+
+        .chart-filters {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+        }
+
+        .filter-btn.active {
+            background: #2c5530;
+            color: white;
+            border-color: #2c5530;
+        }
+
+        .activity-list {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        .activity-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e0e0e0;
+            background: #f8fdf8;
+        }
+
+        .activity-title {
+            font-size: 1.3rem;
+            color: #2c5530;
+            font-weight: 600;
+        }
+
+        .activity-item {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: background 0.3s ease;
+        }
+
+        .activity-item:hover {
+            background: #f8fdf8;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .activity-icon.conexion {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .activity-icon.transaccion {
+            background: #e8f5e9;
+            color: #388e3c;
+        }
+
+        .activity-icon.mensaje {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-text {
+            color: #333;
+            margin-bottom: 0.25rem;
+        }
+
+        .activity-time {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .quick-actions {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            padding: 1.5rem;
+        }
+
+        .actions-title {
+            font-size: 1.3rem;
+            color: #2c5530;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            background: white;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            border-color: #2c5530;
+            background: #f8fdf8;
+            transform: translateX(5px);
+        }
+
+        .action-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #FFB300, #FF8F00);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: white;
+        }
+
+        .notifications {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        .notification-item {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+
+        .notification-item.unread {
+            background: #f8fdf8;
+            border-left: 4px solid #FFB300;
+        }
+
+        .notification-dot {
+            width: 8px;
+            height: 8px;
+            background: #FFB300;
+            border-radius: 50%;
+            margin-top: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-text {
+            color: #333;
+            margin-bottom: 0.25rem;
+            font-size: 0.9rem;
+        }
+
+        .notification-time {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            color: #666;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #2c5530;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin-right: 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+            right: 15px;
+            top: 10px;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        .modal-title {
+            color: #2c5530;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: #2c5530;
+        }
+
+        .btn {
+            background: #2c5530;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #1e3a21;
+        }
+
+        .btn-secondary {
+            background: #666;
+            margin-right: 1rem;
+        }
+
+        .btn-secondary:hover {
+            background: #555;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .main-content {
+                padding: 1rem;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-filters {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <a href="dashboard.html" class="logo">Futuro Circular</a>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="dasbhoarddd.html" class="active">Dashboard</a></li>
+                    <li><a href="explorar.html">Explorar</a></li>
+                    <li><a href="mensajes.html">Mensajes</a></li>
+                    <li><a href="transacciones.html">Transacciones</a></li>
+                    <li><a href="publicar_residuos.html">Publicar</a></li>
+                </ul>
+            </nav>
+
+            <div class="user-menu">
+                <div class="user-button" onclick="toggleUserMenu()">
+                    <div class="user-avatar" id="userAvatar">ME</div>
+                    <span id="userName">Mi Empresa</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+  <div class="main-content">
+    <div class="page-header">
+      <h1 class="page-title">Dashboard</h1>
+      <p class="page-subtitle">Resumen de tu actividad y estadísticas principales</p>
+    </div>
+
+    <div class="quick-stats">
+      <div class="stat-card">
+        <div class="stat-icon">🤝</div>
+        <div class="stat-value" id="conexionesActivas">...</div>
+        <div class="stat-label">Conexiones Activas</div>
+        <div class="stat-change positive" id="cambioConexiones"></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📦</div>
+        <div class="stat-value" id="transaccionesMes">...</div>
+        <div class="stat-label">Transacciones Este Mes</div>
+        <div class="stat-change positive" id="cambioTransacciones"></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">💰</div>
+        <div class="stat-value" id="ingresosMes">...</div>
+        <div class="stat-label">Ingresos Este Mes</div>
+        <div class="stat-change positive" id="cambioIngresos"></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🌱</div>
+        <div class="stat-value" id="co2Evitado">...</div>
+        <div class="stat-label">Toneladas CO₂ Evitado</div>
+        <div class="stat-change positive" id="cambioCO2"></div>
+      </div>
+    </div>
+
+    <div class="dashboard-grid">
+      <div class="main-panel">
+        <div class="chart-container">
+          <div class="chart-header">
+            <h3 class="chart-title">Transacciones Recientes</h3>
+            <div class="chart-filters">
+              <button class="filter-btn active" onclick="filterChart('week')">7 días</button>
+              <button class="filter-btn" onclick="filterChart('month')">30 días</button>
+              <button class="filter-btn" onclick="filterChart('quarter')">3 meses</button>
+            </div>
+          </div>
+          <div id="chartContainer">
+            <canvas id="transactionsChart" width="400" height="200"></canvas>
+          </div>
+        </div>
+
+        <div class="activity-list">
+          <div class="activity-header">
+            <h3 class="activity-title">Actividad Reciente</h3>
+          </div>
+          <div id="activityContainer">
+            <div class="loading" id="activityLoading">
+              <div class="spinner"></div>
+              <span>Cargando actividad...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-panel">
+                <div class="quick-actions">
+                    <h3 class="actions-title">Acciones Rápidas</h3>
+                    <div class="action-buttons">
+                        <a href="explorar.html" class="action-btn">
+                            <div class="action-icon">🔍</div>
+                            <div>
+                                <strong>Explorar Empresas</strong><br>
+                                <span style="font-size: 0.8rem; color: #666;">Encuentra nuevas conexiones</span>
+                            </div>
+                        </a>
+                        <a href="#" onclick="showNewTransactionModal()" class="action-btn">
+                            <div class="action-icon">📦</div>
+                            <div>
+                                <strong>Nueva Transacción</strong><br>
+                                <span style="font-size: 0.8rem; color: #666;">Iniciar intercambio</span>
+                            </div>
+                        </a>
+                        <a href="mensajes.html" class="action-btn">
+                            <div class="action-icon">💬</div>
+                            <div>
+                                <strong>Ver Mensajes</strong><br>
+                                <span style="font-size: 0.8rem; color: #666;">Comunicarte con empresas</span>
+                            </div>
+                        </a>
+                        <a href="perfil-empresa.html" class="action-btn">
+                            <div class="action-icon">⚙️</div>
+                            <div>
+                                <strong>Configurar Perfil</strong><br>
+                                <span style="font-size: 0.8rem; color: #666;">Actualizar información</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="notifications">
+                    <div class="activity-header">
+                        <h3 class="activity-title">Notificaciones</h3>
+                    </div>
+                    <div id="notificationsContainer">
+                        <div class="notification-item unread">
+                            <div class="notification-dot"></div>
+                            <div class="notification-content">
+                                <div class="notification-text">Bienvenido a Futuro Circular</div>
+                                <div class="notification-time">Hoy</div>
+                            </div>
+                        </div>
+                        <div class="notification-item unread">
+                            <div class="notification-dot"></div>
+                            <div class="notification-content">
+                                <div class="notification-text">Nueva conexión con Reciclados del Norte</div>
+                                <div class="notification-time">Hace 1 día</div>
+                            </div>
+                        </div>
+                        <div class="notification-item">
+                            <div style="width: 8px;"></div>
+                            <div class="notification-content">
+                                <div class="notification-text">Transacción completada con Granja Ecológica</div>
+                                <div class="notification-time">Hace 2 días</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+  </div>
+
+    <div id="transactionModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeTransactionModal()">&times;</span>
+            <h2 class="modal-title">Nueva Transacción</h2>
+            <form id="transactionForm">
+                <div class="form-group">
+                    <label for="transactionType">Tipo de Transacción</label>
+                    <select id="transactionType" name="transactionType" required>
+                        <option value="">Seleccionar tipo</option>
+                        <option value="ofrecer">Ofrecer Residuos</option>
+                        <option value="solicitar">Solicitar Residuos</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="materialType">Tipo de Material</label>
+                    <select id="materialType" name="materialType" required>
+                        <option value="">Seleccionar material</option>
+                        <option value="plastico">Plástico</option>
+                        <option value="metal">Metal</option>
+                        <option value="papel">Papel</option>
+                        <option value="organico">Orgánico</option>
+                        <option value="textil">Textil</option>
+                        <option value="vidrio">Vidrio</option>
+                        <option value="electronico">Electrónico</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="quantity">Cantidad (kg)</label>
+                    <input type="number" id="quantity" name="quantity" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="transactionDescription">Descripción</label>
+                    <textarea id="transactionDescription" name="transactionDescription" rows="3" required></textarea>
+                </div>
+                <div style="text-align: right;">
+                    <button type="button" class="btn btn-secondary" onclick="closeTransactionModal()">Cancelar</button>
+                    <button type="submit" class="btn">Crear Transacción</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+  <script>
+    let chartInstance = null;
+
+    async function loadDashboardSummary() {
+      try {
+        const res = await fetch('/api/dashboard/get_dashboard_summary.php', {
+          credentials: 'include'
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Error al obtener resumen');
+
+        document.getElementById('conexionesActivas').textContent = data.conexiones_activas;
+        document.getElementById('transaccionesMes').textContent = data.transacciones_mes;
+        document.getElementById('ingresosMes').textContent = `$${data.ingresos_mes}`;
+        document.getElementById('co2Evitado').textContent = `${data.co2_ahorrado}T`;
+      } catch (e) {
+        console.error('Error en resumen:', e);
+      }
+    }
+
+    async function loadRecentActivity() {
+      try {
+        const res = await fetch('/api/dashboard/get_recent_activity.php', {
+          credentials: 'include'
+        });
+        const data = await res.json();
+        const container = document.getElementById('activityContainer');
+        container.innerHTML = '';
+
+        if (!res.ok) throw new Error(data.error || 'Error de actividad');
+        if (data.length === 0) {
+          container.innerHTML = '<p style="padding: 1rem; color: #666;">No hay actividad reciente.</p>';
+          return;
+        }
+
+        for (const item of data) {
+          const div = document.createElement('div');
+          div.className = 'activity-item';
+          div.innerHTML = `
+            <div class="activity-icon ${item.tipo}">${item.emoji}</div>
+            <div class="activity-content">
+              <div class="activity-text">
+                <strong>${item.empresa}</strong> - ${item.mensaje}
+              </div>
+              <div class="activity-time">${item.fecha}</div>
+            </div>
+          `;
+          container.appendChild(div);
+        }
+      } catch (e) {
+        console.error('Actividad reciente:', e);
+      }
+    }
+
+    async function initChart() {
+      await renderChart('week');
+    }
+
+    async function renderChart(period) {
+      try {
+        const res = await fetch(`/api/dashboard/get_chart_data.php?period=${period}`, {
+          credentials: 'include'
+        });
+        const result = await res.json();
+
+        if (!res.ok) throw new Error(result.error || 'Error desconocido');
+
+        const ctx = document.getElementById('transactionsChart').getContext('2d');
+
+        if (chartInstance) chartInstance.destroy();
+
+        chartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: result.labels,
+            datasets: [{
+              label: 'Transacciones',
+              data: result.data,
+              backgroundColor: '#4a8c57',
+              borderRadius: 10,
+            }]
+          },
+          options: {
+            responsive: true,
+            scales: {
+              y: {
+                beginAtZero: true,
+                ticks: {
+                  precision: 0,
+                  stepSize: 1
+                }
+              }
+            },
+            plugins: {
+              legend: {
+                display: false
+              }
+            }
+          }
+        });
+
+        document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelector(`.filter-btn[onclick="filterChart('${period}')"]`)?.classList.add('active');
+
+      } catch (error) {
+        console.error('Error al cargar gráfico:', error);
+      }
+    }
+
+    function filterChart(period) {
+      renderChart(period);
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await loadDashboardSummary();
+      await initChart();
+      await loadRecentActivity();
+    });
+  </script>
+</body>
+</html>
+
+
+
+

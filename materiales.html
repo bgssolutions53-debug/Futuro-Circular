@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materiales - Futuro Circular</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #2c5530 0%, #4a8c57 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo::before {
+            content: "♻️";
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #FFB300;
+        }
+        .dropdown {
+            position: relative; 
+            display: inline-block; 
+        }
+
+        .dropdown-content {
+            display: none; 
+            position: absolute; 
+            background-color: #38703d; 
+            min-width: 250px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.3);
+            z-index: 2000; 
+            padding: 0;
+            list-style: none; 
+            top: 100%; 
+            left: 0;
+            border-radius: 0 0 5px 5px;
+            overflow: hidden; 
+        }
+
+        .dropdown-content a {
+            color: white; 
+            padding: 10px 15px;
+            text-decoration: none;
+            display: block; 
+            transition: background-color 0.3s ease;
+            font-weight: 400;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #5d9d61; 
+            color: #FFB300;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block; 
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #FFB300;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #FF8F00;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #2c5530;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #2c5530 0%, #4a8c57 100%);
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: white;
+            padding: 2rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 80px;
+            z-index: 100;
+        }
+
+        .filter-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid #2c5530;
+            background: white;
+            color: #2c5530;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: #2c5530;
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 80px 0;
+            background: #f8fdf8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Materials Grid */
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .material-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            opacity: 1;
+        }
+
+        .material-card.hidden {
+            display: none;
+        }
+
+        .material-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .material-header {
+            background: linear-gradient(135deg, #FFB300, #FF8F00);
+            color: white;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .material-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -50px;
+            width: 100px;
+            height: 100%;
+            background: rgba(255,255,255,0.1);
+            transform: skew(-20deg);
+        }
+
+        .material-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .material-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .material-category {
+            background: rgba(255,255,255,0.2);
+            padding: 0.3rem 1rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            display: inline-block;
+        }
+
+        .material-content {
+            padding: 2rem;
+        }
+
+        .material-description {
+            margin-bottom: 1.5rem;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .uses-list {
+            margin-bottom: 1.5rem;
+        }
+
+        .uses-list h4 {
+            color: #2c5530;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .uses-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .uses-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .uses-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4a8c57;
+            font-weight: bold;
+        }
+
+        .material-stats {
+            display: flex;
+            justify-content: space-between;
+            background: #f8fdf8;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c5530;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .contact-btn {
+            width: 100%;
+            background: #2c5530;
+            color: white;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .contact-btn:hover {
+            background: #1a3d1e;
+        }
+
+        /* Info Section */
+        .info-section {
+            background: white;
+            padding: 80px 0;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #2c5530 0%, #4a8c57 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .info-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: #2c5530;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #FFB300;
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #FFB300 0%, #FF8F00 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        .cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+        /* Footer */
+        .footer {
+            background: #1a3d1e;
+            color: white;
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #a8d5aa;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .materials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .material-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* Search */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #2c5530;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Futuro Circular</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="como-funciona.html">¿Cómo funciona?</a></li>
+                    <li><a href="materiales.html" class="active">Materiales</a></li>
+                     <li><a href="circular-economy-carousel (4).html">Proyectos</a></li>
+                    <li class="dropdown">
+        <a href="#">Biblioteca Ambiental</a>
+        <ul class="dropdown-content">
+           <li><a href="economia-circular-info.html#mia">Manifestación de Impacto Ambiental (MIA)</a></li>
+           <li><a href="economia-circular-info.html#lau">Licencia Ambiental Única (LAU)</a></li>
+           <li><a href="economia-circular-info.html#coa">Cédula de Operación Anual (COA)</a></li>
+        </ul>
+    </li>
+                    <li><a href="economia-circular-info.html">Mision y vision</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+            <div class="cta-buttons">
+                <a href="#" class="btn btn-secondary">Iniciar Sesión</a>
+                <a href="registro.html" class="btn btn-primary">Registrarse</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Catálogo de Materiales</h1>
+            <p class="hero-subtitle">Descubre todos los tipos de residuos que pueden transformarse en recursos valiosos a través de nuestra plataforma</p>
+            
+            <div class="search-container">
+                <div class="search-icon">🔍</div>
+                <input type="text" class="search-input" placeholder="Buscar materiales..." id="searchInput">
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="filter-container">
+            <button class="filter-btn active" data-filter="all">Todos</button>
+            <button class="filter-btn" data-filter="organico">Orgánicos</button>
+            <button class="filter-btn" data-filter="plastico">Plásticos</button>
+            <button class="filter-btn" data-filter="madera">Madera</button>
+            <button class="filter-btn" data-filter="metal">Metales</button>
+            <button class="filter-btn" data-filter="textil">Textiles</button>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container">
+            <div class="materials-grid" id="materialsGrid">
+                <!-- Viruta y Serrín -->
+                <div class="material-card" data-category="madera">
+                    <div class="material-header">
+                        <div class="material-icon">🪵</div>
+                        <div class="material-title">Viruta y Serrín de Madera</div>
+                        <div class="material-category">Residuo Orgánico</div>
+                    </div>
+                    <div class="material-content">
+                        <p class="material-description">
+                            Subproductos de la industria maderera con alto potencial de aprovechamiento en diversas aplicaciones industriales y comerciales.
+                        </p>
+                        
+                        <div class="material-stats">
+                            <div class="stat">
+                                <div class="stat-value">85%</div>
+                                <div class="stat-label">Tasa de reciclaje</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">12</div>
+                                <div class="stat-label">Usos diferentes</div>
+                            </div>
+                           
+                        </div>
+
+                        <div class="uses-list">
+                            <h4>Principales Usos:</h4>
+                            <ul>
+                                <li>Tableros aglomerados y de fibra de densidad media</li>
+                                <li>Lecho para animales en granjas</li>
+                                <li>Briquetas para estufas y calderas de biomasa</li>
+                                <li>Cobertura en jardinería para conservar humedad</li>
+                                <li>Compost y abono orgánico</li>
+                            </ul>
+                        </div>
+                        <a href="registro.html">
+                        <button class="contact-btn">Conectar con Proveedores</button>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Llantas Usadas -->
+                <div class="material-card" data-category="plastico">
+                    <div class="material-header">
+                        <div class="material-icon">🛞</div>
+                        <div class="material-title">Llantas Usadas</div>
+                        <div class="material-category">Residuo Especial</div>
+                    </div>
+                    <div class="material-content">
+                        <p class="material-description">
+                            Neumáticos fuera de uso que representan un desafío ambiental pero con múltiples alternativas de aprovechamiento industrial.
+                        </p>
+                        
+                        <div class="material-stats">
+                            <div class="stat">
+                                <div class="stat-value">78%</div>
+                                <div class="stat-label">Tasa de reciclaje</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">8</div>
+                                <div class="stat-label">Usos diferentes</div>
+                            </div>
+                          
+                        </div>
+
+                        <div class="uses-list">
+                            <h4>Principales Usos:</h4>
+                            <ul>
+                                <li>Combustible derivado de llantas (CDL)</li>
+                                <li>Obras de ingeniería civil</li>
+                                <li>Hule molido para asfaltos mejorados</li>
+                                <li>Superficies deportivas y recreativas</li>
+                                <li>Sistemas de drenaje y filtración</li>
+                            </ul>
+                        </div>
+                        <a href="registro.html">
+                        <button class="contact-btn">Conectar con Proveedores</button>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Solventes y Aceites -->
+                <div class="material-card" data-category="quimico">
+                    <div class="material-header">
+                        <div class="material-icon">🛢️</div>
+                        <div class="material-title">Solventes y Aceites Usados</div>
+                        <div class="material-category">Residuo Peligroso</div>
+                    </div>
+                    <div class="material-content">
+                        <p class="material-description">
+                            Líquidos industriales que pueden ser regenerados mediante procesos especializados, reduciendo la demanda de nuevos solventes.
+                        </p>
+                        
+                        <div class="material-stats">
+                            <div class="stat">
+                                <div class="stat-value">92%</div>
+                                <div class="stat-label">Tasa de reciclaje</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">6</div>
+                                <div class="stat-label">Usos diferentes</div>
+                            </div>
+                            
+                        </div>
+
+                        <div class="uses-list">
+                            <h4>Principales Usos:</h4>
+                            <ul>
+                                <li>Regeneración mediante destilación</li>
+                                <li>Procesos de filtración avanzada</li>
+                                <li>Reutilización en aplicaciones industriales</li>
+                                <li>Base para nuevos productos químicos</li>
+                                <li>Combustible alternativo industrial</li>
+                            </ul>
+                        </div>
+                        <a href="registro.html">
+                        <button class="contact-btn">Conectar con Proveedores</button>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Poliestireno (Unicel) -->
+                <div class="material-card" data-category="plastico">
+                    <div class="material-header">
+                        <div class="material-icon">📦</div>
+                        <div class="material-title">Poliestireno Expandido (Unicel)</div>
+                        <div class="material-category">Plástico Especial</div>
+                    </div>
+                    <div class="material-content">
+                        <p class="material-description">
+                            Material expandido difícil de reciclar convencionalmente, pero con potencial para ser reincorporado en nuevos productos.
+                        </p>
+                        
+                        <div class="material-stats">
+                            <div class="stat">
+                                <div class="stat-value">45%</div>
+                                <div class="stat-label">Tasa de reciclaje</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">7</div>
+                                <div class="stat-label">Usos diferentes</div>
+                            </div>
+                            
+                        </div>
+
+                        <div class="uses-list">
+                            <h4>Principales Usos:</h4>
+                            <ul>
+                                <li>Nuevos artículos plásticos</li>
+                                <li>Aislantes térmicos para construcción</li>
+                                <li>Mobiliario urbano compactado</li>
+                                <li>Marcos decorativos y molduras</li>
+                                <li>Materiales de construcción ligeros</li>
+                            </ul>
+                        </div>
+                        <a href="registro.html">
+                        <button class="contact-btn">Conectar con Proveedores</button>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Plásticos Industriales -->
+                <div class="material-card" data-category="plastico">
+                    <div class="material-header">
+                        <div class="material-icon">🏗️</div>
+                        <div class="material-title">Plásticos Industriales</div>
+                        <div class="material-category">Plástico Rígido</div>
+                    </div>
+                    <div class="material-content">
+                        <p class="material-description">
+                            Tarimas, contenedores y otros plásticos de alta resistencia que pueden ser reprocesados para nuevas aplicaciones.
+                        </p>
+                        
+                        <div class="material-stats">
+                            <div class="stat">
+                                <div class="stat-value">88%</div>
+                                <div class="stat-label">Tasa de reciclaje</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">10</div>
+                                <div class="stat-label">Usos diferentes</div>
+                            </div>
+                          
+                        </div>
+
+                        <div class="uses-list">
+                            <h4>Principales Usos:</h4>
+                            <ul>
+                                <li>Nuevos contenedores y tarimas</li>
+                                <li>Tuberías de drenaje y alcantarillado</li>
+                                <li>Piezas automotrices no críticas</li>
+                                <li>Pavimento plástico para exteriores</li>
+                                <li>Mobiliario urbano resistente</li>
+                            </ul>
+                        </div>
+                        <a href="registro.html">
+                        <button class="contact-btn">Conectar con Proveedores</button>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Residuos Textiles -->
+                <div class="material-card" data-category="textil">
+                    <div class="material-header">
+                        <div class="material-icon">👕</div>
+                        <div class="material-title">Residuos Textiles</div>
+                        <div class="material-category">Fibras Mixtas</div>
+                    </div>
+                    <div class="material-content">
+                        <p class="material-description">
+                            Retazos, ropa usada y desechos de la industria textil que pueden ser transformados en nuevos productos.
+                        </p>
+                        
+                        <div class="material-stats">
+                            <div class="stat">
+                                <div class="stat-value">65%</div>
+                                <div class="stat-label">Tasa de reciclaje</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">9</div>
+                                <div class="stat-label">Usos diferentes</div>
+                            </div>
+                            
+                        </div>
+
+                        <div class="uses-list">
+                            <h4>Principales Usos:</h4>
+                            <ul>
+                                <li>Fibras recicladas para nuevos textiles</li>
+                                <li>Material de relleno para muebles</li>
+                                <li>Aislantes térmicos y acústicos</li>
+                                <li>Trapos industriales de limpieza</li>
+                                <li>Productos de tapicería</li>
+                            </ul>
+                        </div>
+                        <a href="registro.html">
+                        <button class="contact-btn">Conectar con Proveedores</button>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Residuos Electrónicos -->
+                <div class="material-card" data-category="metal">
+                    <div class="material-header">
+                        <div class="material-icon">💻</div>
+                        <div class="material-title">Residuos Electrónicos</div>
+                        <div class="material-category">Materiales Mixtos</div>
+                    </div>
+                    <div class="material-content">
+                        <p class="material-description">
+                            Equipos electrónicos en desuso que contienen metales preciosos y materiales valiosos para la industria.
+                        </p>
+                        
+                        <div class="material-stats">
+                            <div class="stat">
+                                <div class="stat-value">75%</div>
+                                <div class="stat-label">Tasa de reciclaje</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">15</div>
+                                <div class="stat-label">Usos diferentes</div>
+                            </div>
+                           
+                        </div>
+
+                        <div class="uses-list">
+                            <h4>Principales Usos:</h4>
+                            <ul>
+                                <li>Recuperación de metales preciosos</li>
+                                <li>Componentes reutilizables</li>
+                                <li>Plásticos especiales de alta calidad</li>
+                                <li>Tierras raras para nuevos equipos</li>
+                                <li>Refabricación de componentes</li>
+                            </ul>
+                        </div>
+                        <a href="registro.html">
+                        <button class="contact-btn">Conectar con Proveedores</button>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Residuos Orgánicos -->
+                <div class="material-card" data-category="organico">
+                    <div class="material-header">
+                        <div class="material-icon">🍃</div>
+                        <div class="material-title">Residuos Orgánicos</div>
+                        <div class="material-category">Materia Biodegradable</div>
+                    </div>
+                    <div class="material-content">
+                        <p class="material-description">
+                            Desechos alimentarios, podas y residuos agrícolas que pueden convertirse en compost y energía renovable.
+                        </p>
+                        
+                        <div class="material-stats">
+                            <div class="stat">
+                                <div class="stat-value">95%</div>
+                                <div class="stat-label">Tasa de reciclaje</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">8</div>
+                                <div class="stat-label">Usos diferentes</div>
+                            </div>
+                          
+                        </div>
+
+                        <div class="uses-list">
+                            <h4>Principales Usos:</h4>
+                            <ul>
+                                <li>Compost y abonos orgánicos</li>
+                                <li>Biogás para energía renovable</li>
+                                <li>Alimento para ganado procesado</li>
+                                <li>Biomasa para combustible</li>
+                                <li>Mejoradores de suelo agrícola</li>
+                            </ul>
+                        </div>
+                        <a href="registro.html">
+                        <button class="contact-btn">Conectar con Proveedores</button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Section -->
+    <section class="info-section">
+        <div class="container">
+            <h2 class="section-title">Gestión Integral de Residuos</h2>
+            <p class="section-subtitle">
+                Siguiendo la jerarquía establecida por la Ley General para la Prevención y Gestión Integral de los Residuos (LGPGIR)
+            </p>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon">🛡️</div>
+                    <h3>Prevención</h3>
+                    <p>Reducir la generación de residuos desde el origen mediante mejores prácticas y diseño sostenible</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">📉</div>
+                    <h3>Minimización</h3>
+                    <p>Optimizar procesos para generar la menor cantidad posible de residuos en las actividades productivas</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">🔄</div>
+                    <h3>Reúso</h3>
+                    <p>Dar una segunda vida a materiales sin transformarlos, extendiendo su utilidad original</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">♻️</div>
+                    <h3>Reciclaje</h3>
+                    <p>Transformar residuos en nuevos productos mediante procesos industriales especializados</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">⚡</div>
+                    <h3>Valorización Energética</h3>
+                    <p>Aprovechar el contenido energético de residuos que no pueden ser reciclados</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">🏗️</div>
+                    <h3>Disposición Final</h3>
+                    <p>Manejo seguro y controlado de residuos que no pueden ser aprovechados de otra manera</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>¿Tu Material No Está Listado?</h2>
+            <p>Contáctanos para evaluar el potencial de aprovechamiento de cualquier tipo de residuo</p>
+            <div class="cta-buttons">
+                <a href="contacto.html" class="btn btn-secondary" style="border-color: white; color: white;">Consultar Material</a>
+                <a href="registro.html" class="btn btn-primary" style="background: white; color: #FFB300;">Registrar Empresa</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="index.html">Inicio</a>
+                <a href="como-funciona.html">¿Cómo funciona?</a>
+                <a href="materiales.html">Materiales</a>
+                <a href="contacto.html">Contacto</a>
+                <a href="terminos-condiciones.html">Términos y Condiciones</a>
+                <a href="#">Política de Privacidad</a>
+            </div>
+            <p>&copy; 2025 Futuro Circular. Transformando residuos en oportunidades para un México más sustentable.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Filter functionality
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const materialCards = document.querySelectorAll('.material-card');
+        const searchInput = document.getElementById('searchInput');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterBtns.forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                const filter = btn.getAttribute('data-filter');
+                
+                materialCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 50);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // Search functionality
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            
+            materialCards.forEach(card => {
+                const title = card.querySelector('.material-title').textContent.toLowerCase();
+                const description = card.querySelector('.material-description').textContent.toLowerCase();
+                const uses = card.querySelector('.uses-list').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || description.includes(searchTerm) || uses.includes(searchTerm)) {
+                    card.style.display = 'block';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 50);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 300);
+                }
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(44, 85, 48, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.background = 'linear-gradient(135deg, #2c5530 0%, #4a8c57 100%)';
+                header.style.backdropFilter = 'none';
+            }
+        });
+
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards
+        document.querySelectorAll('.material-card, .info-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Contact button functionality
+        document.querySelectorAll('.contact-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                alert('¡Funcionalidad próximamente! Te conectaremos con proveedores de este material.');
+            });
+        });
+    </script>
+</body>
+</html>

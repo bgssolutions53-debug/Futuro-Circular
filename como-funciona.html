@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cómo Funciona - Futuro Circular</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #2c5530 0%, #4a8c57 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo::before {
+            content: "♻️";
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #FFB300;
+        }
+      .dropdown {
+            position: relative; 
+            display: inline-block; 
+        }
+
+        .dropdown-content {
+            display: none; 
+            position: absolute; 
+            background-color: #38703d; 
+            min-width: 250px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.3);
+            z-index: 2000; 
+            padding: 0;
+            list-style: none; 
+            top: 100%; 
+            left: 0;
+            border-radius: 0 0 5px 5px;
+            overflow: hidden; 
+        }
+
+        .dropdown-content a {
+            color: white; 
+            padding: 10px 15px;
+            text-decoration: none;
+            display: block; 
+            transition: background-color 0.3s ease;
+            font-weight: 400;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #5d9d61; 
+            color: #FFB300;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block; 
+        }
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #FFB300;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #FF8F00;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #2c5530;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #2c5530 0%, #4a8c57 100%);
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 80px 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #2c5530;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #FFB300;
+            border-radius: 2px;
+        }
+
+        /* Steps Section */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .step-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .step-number {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ff6b35;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .step-icon {
+            font-size: 3rem;
+            margin: 1rem 0;
+        }
+
+        .step-card h3 {
+            color: #2c5530;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        /* Flow Section */
+        .flow-section {
+            background: #f8fdf8;
+            padding: 80px 0;
+            margin: 80px 0;
+        }
+
+        .flow-diagram {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .flow-item {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            position: relative;
+        }
+
+        .flow-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2c5530, #4a8c57);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1rem;
+            box-shadow: 0 10px 30px rgba(44, 85, 48, 0.3);
+        }
+
+        .flow-arrow {
+            position: absolute;
+            top: 50%;
+            right: -30px;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            color: #FFB300;
+            z-index: 1;
+        }
+
+        .flow-item:last-child .flow-arrow {
+            display: none;
+        }
+
+        /* Benefits Section */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .benefit-card {
+            background: linear-gradient(135deg, #FFB300 0%, #FF8F00 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .benefit-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        /* Match Section */
+        .match-section {
+            background: linear-gradient(135deg, #2c5530 0%, #4a8c57 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .match-demo {
+            max-width: 800px;
+            margin: 3rem auto;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .company-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .match-icon {
+            font-size: 4rem;
+            margin: 1rem 0;
+            color: #ff6b35;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: #f0f9f0;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            color: #2c5530;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #666;
+        }
+            .cta-buttons { 
+            display: flex; /* 1. Habilita Flexbox */
+            justify-content: center; /* 2. Centra los elementos horizontalmente */
+            gap: 1.5rem; /* 3. Crea espacio entre los botones */
+            margin-top: 2rem; /* Espacio arriba de los botones, si lo necesitas */
+         }
+
+        
+
+        /* Footer */
+        .footer {
+            background: #1a3d1e;
+            color: white;
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #a8d5aa;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .flow-arrow {
+                display: none;
+            }
+
+            .flow-diagram {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .match-demo {
+                flex-direction: column;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Futuro Circular</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="como-funciona.html" class="active">¿Cómo funciona?</a></li>
+                    <li><a href="materiales.html">Materiales</a></li>
+                     <li><a href="circular-economy-carousel (4).html">Proyectos</a></li>
+                    <li class="dropdown">
+        <a href="#">Biblioteca Ambiental</a>
+        <ul class="dropdown-content">
+           <li><a href="economia-circular-info.html#mia">Manifestación de Impacto Ambiental (MIA)</a></li>
+           <li><a href="economia-circular-info.html#lau">Licencia Ambiental Única (LAU)</a></li>
+           <li><a href="economia-circular-info.html#coa">Cédula de Operación Anual (COA)</a></li>
+        </ul>
+    </li>
+ <li><a href="economia-circular-info.html">Mision y vision</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+            <div class="cta-buttons">
+                <a href="inicio-sesion.html" class="btn btn-secondary">Iniciar Sesión</a>
+                <a href="registro.html" class="btn btn-primary">Registrarse</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>¿Cómo Funciona Futuro Circular?</h1>
+            <p class="hero-subtitle">Descubre cómo nuestra plataforma transforma la gestión de residuos en oportunidades de negocio sostenibles</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container">
+            <!-- Steps Section -->
+            <section class="section">
+                <h2 class="section-title">Proceso Simple en 4 Pasos</h2>
+                
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <div class="step-icon">📝</div>
+                        <h3>Registra tu Empresa</h3>
+                        <p>Crea tu perfil empresarial indicando el tipo de residuos que generas o los materiales que necesitas. Completa tu información de contacto y ubicación.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <div class="step-icon">🔍</div>
+                        <h3>Explora Oportunidades</h3>
+                        <p>Navega por los perfiles de otras empresas, filtra por tipo de material, ubicación y cantidad. Encuentra las mejores opciones para tu negocio.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <div class="step-icon">🤝</div>
+                        <h3>Conecta y Negocia</h3>
+                        <p>Envía solicitudes de conexión, chatea directamente con otras empresas y negocia términos, precios y condiciones de entrega.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <div class="step-icon">🚛</div>
+                        <h3>Ejecuta y Rastrea</h3>
+                        <p>Coordina la recolección y entrega de materiales. Utiliza nuestro sistema de trazabilidad para seguir el proceso completo.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Flow Section -->
+        <section class="flow-section">
+            <div class="container">
+                <h2 class="section-title">Flujo de Materiales</h2>
+                
+                <div class="flow-diagram">
+                    <div class="flow-item">
+                        <div class="flow-circle">🏭</div>
+                        <h3>Empresa Generadora</h3>
+                        <p>Publica residuos disponibles</p>
+                        <div class="flow-arrow">→</div>
+                    </div>
+
+                    <div class="flow-item">
+                        <div class="flow-circle">🔄</div>
+                        <h3>Matching Inteligente</h3>
+                        <p>Algoritmo conecta empresas compatibles</p>
+                        <div class="flow-arrow">→</div>
+                    </div>
+
+                    <div class="flow-item">
+                        <div class="flow-circle">🏢</div>
+                        <h3>Empresa Receptora</h3>
+                        <p>Recibe notificación de materiales</p>
+                        <div class="flow-arrow">→</div>
+                    </div>
+
+                    <div class="flow-item">
+                        <div class="flow-circle">♻️</div>
+                        <h3>Nueva Vida</h3>
+                        <p>Residuo se convierte en recurso</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
+            <!-- Benefits Section -->
+            <section class="section">
+                <h2 class="section-title">Beneficios de Usar Futuro Circular</h2>
+                
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">💰</div>
+                        <h3>Ahorro Económico</h3>
+                        <p>Reduce costos de disposición y genera ingresos adicionales vendiendo tus residuos</p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🌱</div>
+                        <h3>Impacto Ambiental</h3>
+                        <p>Contribuye a la reducción de residuos en rellenos sanitarios y disminuye la contaminación</p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <div class="benefit-icon">📊</div>
+                        <h3>Trazabilidad Completa</h3>
+                        <p>Rastrea el destino de tus residuos y obtén reportes detallados para cumplimiento normativo</p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🏆</div>
+                        <h3>Certificación Ambiental</h3>
+                        <p>Mejora tu imagen corporativa con prácticas sostenibles certificadas</p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🔗</div>
+                        <h3>Red de Contactos</h3>
+                        <p>Construye relaciones comerciales duraderas con empresas afines</p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <div class="benefit-icon">⚡</div>
+                        <h3>Proceso Eficiente</h3>
+                        <p>Automatiza la gestión de residuos y optimiza tiempo y recursos</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Match Section -->
+        <section class="match-section">
+            <div class="container">
+                <h2 class="section-title" style="color: white;">Matching Inteligente</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 3rem; opacity: 0.9;">
+                    Nuestro algoritmo conecta automáticamente empresas compatibles
+                </p>
+
+                <div class="match-demo">
+                    <div class="company-card">
+                        <h3>Carpintería Los Pinos</h3>
+                        <p>Genera: 500kg serrín/mes</p>
+                        <div class="match-icon">🪵</div>
+                    </div>
+
+                    <div class="company-card">
+                        <div style="font-size: 3rem; color: #FFB300;">💫</div>
+                        <h3>¡Match!</h3>
+                        <p>Compatibilidad: 95%</p>
+                    </div>
+
+                    <div class="company-card">
+                        <h3>Granja Ecológica</h3>
+                        <p>Necesita: 400kg serrín/mes</p>
+                        <div class="match-icon">🐄</div>
+                    </div>
+                </div>
+
+                <p style="margin-top: 2rem; opacity: 0.9;">
+                    El sistema considera ubicación, cantidad, calidad y necesidades específicas para encontrar las mejores conexiones
+                </p>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="container">
+                <h2>¿Listo para Comenzar?</h2>
+                <p>Únete a cientos de empresas que ya están transformando sus residuos en oportunidades</p>
+                <div class="cta-buttons">
+                    <a href="registro.html" class="btn btn-primary">Registrar mi Empresa</a>
+                    <a href="materiales.html" class="btn btn-secondary" style="color: #2c5530; border-color: #2c5530;">Ver Materiales</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="index.html">Inicio</a>
+                <a href="como-funciona.html">¿Cómo funciona?</a>
+                <a href="materiales.html">Materiales</a>
+                <a href="contacto.html">Contacto</a>
+                <a href="terminos-condiciones.html">Términos y Condiciones</a>
+                <a href="#">Política de Privacidad</a>
+            </div>
+            <p>&copy; 2025 Futuro Circular. Transformando residuos en oportunidades para un México más sustentable.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(44, 85, 48, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.background = 'linear-gradient(135deg, #2c5530 0%, #4a8c57 100%)';
+                header.style.backdropFilter = 'none';
+            }
+        });
+
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards
+        document.querySelectorAll('.step-card, .benefit-card, .company-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

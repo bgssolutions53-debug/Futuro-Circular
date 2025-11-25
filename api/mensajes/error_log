@@ -1,0 +1,27 @@
+[23-Jun-2025 18:33:02 America/Mexico_City] Error obteniendo conversaciones: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'm.nombre' in 'field list'
+[23-Jun-2025 18:33:23 America/Mexico_City] Error obteniendo conversaciones: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'm.nombre' in 'field list'
+[23-Jun-2025 18:33:34 America/Mexico_City] Error obteniendo conversaciones: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'm.nombre' in 'field list'
+[23-Jun-2025 18:34:04 America/Mexico_City] Error obteniendo conversaciones: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'm.nombre' in 'field list'
+[23-Jun-2025 18:34:34 America/Mexico_City] Error obteniendo conversaciones: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'm.nombre' in 'field list'
+[23-Jun-2025 18:35:04 America/Mexico_City] Error obteniendo conversaciones: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'm.nombre' in 'field list'
+[23-Jun-2025 18:35:34 America/Mexico_City] Error obteniendo conversaciones: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'm.nombre' in 'field list'
+[23-Jun-2025 18:36:04 America/Mexico_City] Error obteniendo conversaciones: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'm.nombre' in 'field list'
+[23-Jun-2025 18:36:34 America/Mexico_City] Error obteniendo conversaciones: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'm.nombre' in 'field list'
+[23-Jun-2025 18:37:26 America/Mexico_City] Error obteniendo conversaciones: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'm.nombre' in 'field list'
+[23-Jun-2025 18:38:26 America/Mexico_City] Error obteniendo conversaciones: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'm.nombre' in 'field list'
+[23-Jun-2025 18:39:26 America/Mexico_City] Error obteniendo conversaciones: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'm.nombre' in 'field list'
+[23-Jun-2025 18:39:44 America/Mexico_City] Error obteniendo conversaciones: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'm.nombre' in 'field list'
+[23-Jun-2025 18:39:50 America/Mexico_City] Error obteniendo conversaciones: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'm.nombre' in 'field list'
+[23-Jun-2025 18:40:17 America/Mexico_City] Error obteniendo conversaciones: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'm.nombre' in 'field list'
+[23-Jun-2025 18:41:25 America/Mexico_City] Error obteniendo conversaciones: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'm.nombre' in 'field list'
+[23-Jun-2025 18:44:51 America/Mexico_City] Error obteniendo conversaciones: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'm.nombre' in 'field list'
+[23-Jun-2025 18:45:20 America/Mexico_City] Error obteniendo conversaciones: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'm.nombre' in 'field list'
+[24-Jun-2025 09:22:56 America/Mexico_City] Error obteniendo conversaciones: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'm.nombre' in 'field list'
+[24-Jun-2025 09:23:26 America/Mexico_City] Error obteniendo conversaciones: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'm.nombre' in 'field list'
+[24-Jun-2025 09:23:56 America/Mexico_City] Error obteniendo conversaciones: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'm.nombre' in 'field list'
+[24-Jun-2025 09:24:26 America/Mexico_City] Error obteniendo conversaciones: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'm.nombre' in 'field list'
+[26-Jun-2025 12:52:16 America/Mexico_City] PHP Warning:  require_once(../../config/database.php): Failed to open stream: No such file or directory in /home3/bingarci/futurocircular.bingarcia.com/api/mensajes/get_conversations.php on line 3
+[26-Jun-2025 12:52:16 America/Mexico_City] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/database.php' (include_path='.:/opt/cpanel/ea-php82/root/usr/share/pear') in /home3/bingarci/futurocircular.bingarcia.com/api/mensajes/get_conversations.php:3
+Stack trace:
+#0 {main}
+  thrown in /home3/bingarci/futurocircular.bingarcia.com/api/mensajes/get_conversations.php on line 3

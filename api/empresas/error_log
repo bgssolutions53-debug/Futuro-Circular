@@ -1,0 +1,22 @@
+[24-Jun-2025 09:44:44 America/Mexico_City] PHP Parse error:  syntax error, unexpected token "<", expecting end of file in /home3/bingarci/futurocircular.bingarcia.com/api/empresas/search.php on line 114
+[24-Jun-2025 09:45:30 America/Mexico_City] PHP Parse error:  syntax error, unexpected token "<", expecting end of file in /home3/bingarci/futurocircular.bingarcia.com/api/empresas/search.php on line 114
+[24-Jun-2025 09:46:20 America/Mexico_City] PHP Parse error:  syntax error, unexpected token "<", expecting end of file in /home3/bingarci/futurocircular.bingarcia.com/api/empresas/search.php on line 114
+[24-Jun-2025 09:46:23 America/Mexico_City] PHP Parse error:  syntax error, unexpected token "<", expecting end of file in /home3/bingarci/futurocircular.bingarcia.com/api/empresas/search.php on line 114
+[24-Jun-2025 09:46:24 America/Mexico_City] PHP Parse error:  syntax error, unexpected token "<", expecting end of file in /home3/bingarci/futurocircular.bingarcia.com/api/empresas/search.php on line 114
+[24-Jun-2025 09:46:25 America/Mexico_City] PHP Parse error:  syntax error, unexpected token "<", expecting end of file in /home3/bingarci/futurocircular.bingarcia.com/api/empresas/search.php on line 114
+[24-Jun-2025 09:46:25 America/Mexico_City] PHP Parse error:  syntax error, unexpected token "<", expecting end of file in /home3/bingarci/futurocircular.bingarcia.com/api/empresas/search.php on line 114
+[24-Jun-2025 09:46:25 America/Mexico_City] PHP Parse error:  syntax error, unexpected token "<", expecting end of file in /home3/bingarci/futurocircular.bingarcia.com/api/empresas/search.php on line 114
+[24-Jun-2025 09:46:25 America/Mexico_City] PHP Parse error:  syntax error, unexpected token "<", expecting end of file in /home3/bingarci/futurocircular.bingarcia.com/api/empresas/search.php on line 114
+[24-Jun-2025 09:46:25 America/Mexico_City] PHP Parse error:  syntax error, unexpected token "<", expecting end of file in /home3/bingarci/futurocircular.bingarcia.com/api/empresas/search.php on line 114
+[24-Jun-2025 09:46:27 America/Mexico_City] PHP Parse error:  syntax error, unexpected token "<", expecting end of file in /home3/bingarci/futurocircular.bingarcia.com/api/empresas/search.php on line 114
+[24-Jun-2025 10:20:02 America/Mexico_City] PHP Parse error:  syntax error, unexpected token "<", expecting end of file in /home3/bingarci/futurocircular.bingarcia.com/api/empresas/search.php on line 114
+[26-Jun-2025 12:51:58 America/Mexico_City] PHP Warning:  require_once(../../config/database.php): Failed to open stream: No such file or directory in /home3/bingarci/futurocircular.bingarcia.com/api/empresas/search.php on line 3
+[26-Jun-2025 12:51:58 America/Mexico_City] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/database.php' (include_path='.:/opt/cpanel/ea-php82/root/usr/share/pear') in /home3/bingarci/futurocircular.bingarcia.com/api/empresas/search.php:3
+Stack trace:
+#0 {main}
+  thrown in /home3/bingarci/futurocircular.bingarcia.com/api/empresas/search.php on line 3
+[26-Jun-2025 12:52:13 America/Mexico_City] PHP Warning:  require_once(../../config/database.php): Failed to open stream: No such file or directory in /home3/bingarci/futurocircular.bingarcia.com/api/empresas/search.php on line 3
+[26-Jun-2025 12:52:13 America/Mexico_City] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/database.php' (include_path='.:/opt/cpanel/ea-php82/root/usr/share/pear') in /home3/bingarci/futurocircular.bingarcia.com/api/empresas/search.php:3
+Stack trace:
+#0 {main}
+  thrown in /home3/bingarci/futurocircular.bingarcia.com/api/empresas/search.php on line 3
